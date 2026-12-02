@@ -2,6 +2,20 @@
 
 This document is the working list of known remaining tasks as of September 5, 2026. `AUTOMATION.md` describes the architecture and completed capabilities; this file tracks unfinished work.
 
+## Roll UI Safety Pass (3.17.3)
+
+- [x] Live-check required-target rejection before a roll, Focus spend, or chat creation; target-free checks remain supported.
+- [x] Explain that targets are captured when the action starts: cancel, select targets, and reopen to change them.
+- [x] Reject a blank difficulty through the actual dialog; resolve the existing Fantastic roll as failure/success by updating difficulty without rerolling.
+- [x] Verify visible primary-action labels and tooltip/title/accessible-label coverage, with no action-panel overflow or button overlap at 260px and 420px.
+- [x] Live-test seeded Razorwebs damage and bleeding: 100 to 72 Health, duplicate damage controls removed, separate damage/condition undo, and Health restored to 100.
+- [x] Verify Undo Damage is absent before application and after undo; both undo transaction states persist after browser reload.
+- [x] Remove only tracked test actors/messages and restore the original 108 actors and 123 messages.
+- [x] Pass 336 automated tests, full build, and lint (zero errors; one existing unused-variable warning).
+- [ ] Complete the every-power and two-client player/GM permission/socket matrices; representative gates do not certify every game rule.
+- [ ] Investigate target-state/range revalidation after dialog confirmation, without silently changing captured targets.
+- [ ] Clean up the existing 1,698 unknown live effect-profile references and finish external visual gates.
+
 ## Next Session
 
 - [x] Live-gate **Memory Blip** against a valid target.

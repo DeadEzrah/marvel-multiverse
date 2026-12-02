@@ -128,6 +128,10 @@
     "UndoConditions": "Undo Conditions",
     "ApplyPowerOutcomes": "Apply Power Outcomes",
     "UndoPowerOutcomes": "Undo Power Outcomes",
+    "PowerOutcomesApplied": "Power outcomes applied.",
+    "PowerOutcomesUndone": "Power outcomes undone.",
+    "PowerOutcomesApplyFailed": "No power outcomes could be applied.",
+    "PowerOutcomesUndoFailed": "No power outcomes could be undone.",
     "FocusSpent": "Spent Focus.",
     "FocusSpendFailed": "Focus spend failed.",
     "FocusPaid": "Focus Paid",
@@ -171,6 +175,11 @@
       "OpposedTie": "Tied"
     },
     "ActionRoll": {
+      "ConfigureHint": "Review the ability, modifiers, targets, and Focus cost before rolling. Leave Target Number blank only when the Narrator will set the difficulty afterward.",
+      "TargetSelectionHint": "Targets are captured when this action starts. To change them, cancel, select the intended targets, and reopen the action. Selecting tokens later does not retarget an existing roll.",
+      "UnresolvedHint": "Next: use Set Difficulty to enter the Narrator's difficulty and resolve this existing roll; no reroll is needed.",
+      "DamageControlsHint": "Damage is calculated from this power's rules, including any Fantastic effect. Half, double, and custom damage are Narrator overrides. Undo Damage does not refund Focus or remove conditions; use their separate undo controls.",
+      "OpposedHint": "Opposing roll comparison is optional, unverified automation. The Narrator decides the procedure and ties.",
       "DialogTitle": "Configure Roll",
       "Ability": "Ability",
       "CheckModifier": "Check Modifier",

@@ -28,6 +28,37 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
 
 ## Runtime Flow
 
+### Player Workflow
+
+1. Select your character and target the intended token(s) before using an attack power.
+   Required-target attacks stop before rolling if no valid target exists. Targets are
+   captured at action start: cancel, change targets, and reopen to retarget. Selecting
+   another token after the roll does not change the stored recipients.
+2. In **Configure Roll**, review the ability, modifiers, targets, and Focus cost.
+   Attack targets normally supply their defense. For a Narrator-called check, enter
+   the difficulty now or leave it blank and use **Set Difficulty** on the chat card.
+3. Read the resolved outcome. Setting or updating difficulty compares the existing
+   roll; it does not reroll the dice. Fantastic does not turn a failed check into a hit.
+4. Check whether damage was already applied before using **Apply Damage**. The
+   calculated amount follows the power's structured rules, including its specific
+   Fantastic behavior. Half, double, and custom damage are manual Narrator overrides,
+   not extra automatic Fantastic multipliers.
+5. Apply eligible conditions or other structured events with **Apply Power Outcomes**
+   where offered. A condition may require a hit, Fantastic success, or damage actually
+   dealt; follow the power's trigger rather than assuming every hit causes it.
+6. To reverse an action, use the appropriate separate controls: **Undo Damage**,
+   **Undo Power Outcomes** or condition undo, and **Refund Focus**. Undo Damage alone
+   does not reverse the other parts of an action.
+
+Pending expansion candidates cannot execute. Subjective or unsupported effects remain
+manual reminders. Optional opposed-roll comparison is unverified automation, not a
+claim that the system implements every official opposed-check procedure.
+
+The automated suite checks targeting, damage, Focus, condition triggers, duration,
+duplicate prevention, and undo across the existing power families. Representative
+live checks do not certify every book rule, power, module combination, or player/GM
+permission path; outstanding gates are tracked in `BACKLOG.md`.
+
 The action workflow creates an `EffectProfileSession` for the item and plays configured phases as the action progresses.
 
 1. Read `system.effectProfile` and `system.effectProfiles`.

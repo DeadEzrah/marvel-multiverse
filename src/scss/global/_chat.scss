@@ -44,5 +44,33 @@
       white-space: nowrap;
       border: 0;
     }
+
+    &[data-action="resolveAction"],
+    &[data-action="applyDamage"],
+    &[data-action="undoDamage"],
+    &[data-action="setDifficulty"],
+    &[data-action="applyPowerOutcomes"],
+    &[data-action="undoPowerOutcomes"] {
+      flex: 0 1 auto;
+      max-width: 100%;
+
+      span {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+      }
+    }
   }
+
+}
+
+.marvel-multiverse.action-help,
+.action-roll-next-step {
+  margin: 4px 0;
+  font-size: 0.85em;
+  line-height: 1.35;
 }

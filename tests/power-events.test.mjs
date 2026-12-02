@@ -596,9 +596,11 @@ test("undo without a transaction id reverses every applied target outcome", asyn
   ]);
   const originalFromUuidSync = globalThis.fromUuidSync;
   globalThis.fromUuidSync = (uuid) => actors.get(uuid) ?? null;
+  const scopeFlags = { resolution: { eventTransactions: transactions } };
+  let persistedFlags;
   const message = {
-    getFlag: (_scope, key) => key === "resolution" ? { eventTransactions: transactions } : null,
-    update: async () => {}
+    getFlag: (_scope, key) => key ? scopeFlags[key] : scopeFlags,
+    update: async (payload) => { persistedFlags = structuredClone(payload.flags["marvel-multiverse"]); }
   };
 
   try {
@@ -607,7 +609,8 @@ test("undo without a transaction id reverses every applied target outcome", asyn
     assert.equal(result.success, true);
     assert.equal(result.transactions.length, 2);
     assert.deepEqual(deleted.sort(), ["effect-a", "effect-b"]);
-    assert.equal(transactions.every((entry) => entry.undone), true);
+    assert.equal(transactions.every((entry) => !entry.undone), true);
+    assert.equal(persistedFlags.resolution.eventTransactions.every((entry) => entry.undone), true);
   } finally {
     globalThis.fromUuidSync = originalFromUuidSync;
   }
@@ -633,8 +636,9 @@ test("concurrent duration sweeps delete an expired effect only once", async () =
     }
   };
   const message = {
-    getFlag: (_scope, key) => key === "resolution" ? { eventTransactions: [transaction] } : null,
-    update: async () => {}
+    flags: { "marvel-multiverse": { resolution: { eventTransactions: [transaction] } } },
+    getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+    async update(payload) { this.flags = structuredClone(payload.flags); }
   };
   const originalGame = globalThis.game;
   const originalFromUuidSync = globalThis.fromUuidSync;
@@ -654,7 +658,8 @@ test("concurrent duration sweeps delete an expired effect only once", async () =
     ]);
 
     assert.deepEqual(deleted, ["effect-a"]);
-    assert.equal(transaction.undone, true);
+    assert.equal(transaction.undone, false);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
     assert.equal(results[0].sweptCount + results[1].sweptCount, 1);
   } finally {
     globalThis.game = originalGame;
@@ -680,8 +685,9 @@ test("duration sweeps close stale transactions whose effects are already gone", 
     }
   };
   const message = {
-    getFlag: (_scope, key) => key === "resolution" ? { eventTransactions: [transaction] } : null,
-    update: async () => {}
+    flags: { "marvel-multiverse": { resolution: { eventTransactions: [transaction] } } },
+    getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+    async update(payload) { this.flags = structuredClone(payload.flags); }
   };
   const originalGame = globalThis.game;
   const originalFromUuidSync = globalThis.fromUuidSync;
@@ -699,7 +705,8 @@ test("duration sweeps close stale transactions whose effects are already gone", 
 
     assert.equal(result.sweptCount, 1);
     assert.equal(deleteCalls, 0);
-    assert.equal(transaction.undone, true);
+    assert.equal(transaction.undone, false);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
   } finally {
     globalThis.game = originalGame;
     globalThis.fromUuidSync = originalFromUuidSync;

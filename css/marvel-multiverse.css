@@ -281,6 +281,26 @@
   white-space: nowrap;
   border: 0;
 }
+.marvel-multiverse.action-panel .action-button[data-action=resolveAction], .marvel-multiverse.action-panel .action-button[data-action=applyDamage], .marvel-multiverse.action-panel .action-button[data-action=undoDamage], .marvel-multiverse.action-panel .action-button[data-action=setDifficulty], .marvel-multiverse.action-panel .action-button[data-action=applyPowerOutcomes], .marvel-multiverse.action-panel .action-button[data-action=undoPowerOutcomes] {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+.marvel-multiverse.action-panel .action-button[data-action=resolveAction] span, .marvel-multiverse.action-panel .action-button[data-action=applyDamage] span, .marvel-multiverse.action-panel .action-button[data-action=undoDamage] span, .marvel-multiverse.action-panel .action-button[data-action=setDifficulty] span, .marvel-multiverse.action-panel .action-button[data-action=applyPowerOutcomes] span, .marvel-multiverse.action-panel .action-button[data-action=undoPowerOutcomes] span {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+.marvel-multiverse.action-help,
+.action-roll-next-step {
+  margin: 4px 0;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
 
 .mm-action-roll-dialog,
 .mm-guided-resolution-dialog,

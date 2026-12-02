@@ -78,7 +78,7 @@ import {
   previewPowerOutcomes,
   undoPowerOutcomes,
 } from "./lib/services/power-events.mjs";
-import { applyCheckDifficulty, applyOpposedCheck, getCheckResolution } from "./lib/check-resolution.mjs";
+import { applyCheckDifficulty, applyOpposedCheck, getCheckResolution, parseCheckTotal } from "./lib/check-resolution.mjs";
 import { refreshActionRollResultBanners } from "./lib/services/action-roll.mjs";
 import {
   attachClickHandler,
@@ -1556,6 +1556,7 @@ class ChatMessageMarvel extends ChatMessage {
       if (attackConfirmedNoHit && damageApplyActions.has(entry.action)) return false;
       if (alreadyAppliedDamage && damageApplyActions.has(entry.action)) return false;
       if (entry.action === "resolveAction") return hasAutomation || hasDamage;
+      if (entry.action === "undoDamage") return alreadyAppliedDamage;
       if (!hasDamage) return entry.action === "resolveAction";
       return true;
     });
@@ -1580,6 +1581,15 @@ class ChatMessageMarvel extends ChatMessage {
     }).join("");
     this._prepareActionButtons(container);
     buttonGroup.appendChild(container);
+    if (hasDamage && !attackConfirmedNoHit) {
+      const hint = document.createElement("p");
+      hint.classList.add("marvel-multiverse", "action-help");
+      hint.textContent = this._localizeOrFallback(
+        "MARVEL_MULTIVERSE.ActionRoll.DamageControlsHint",
+        "Damage is calculated from this power's rules, including any Fantastic effect. Half, double, and custom damage are Narrator overrides. Undo Damage does not refund Focus or remove conditions; use their separate undo controls.",
+      );
+      buttonGroup.appendChild(hint);
+    }
 
     for (const button of container.querySelectorAll("button[data-action]")) {
       button.addEventListener("click", (event) => this._onDamageActionButton(event, message));
@@ -1935,6 +1945,7 @@ class ChatMessageMarvel extends ChatMessage {
     const content = `
       <form class="mm-difficulty-dialog">
         <p class="mm-difficulty-dialog__hint">${hint}</p>
+        ${opposedEnabled ? `<p class="mm-difficulty-dialog__hint">${this._localizeOrFallback("MARVEL_MULTIVERSE.ActionRoll.OpposedHint", "Opposing roll comparison is optional, unverified automation. The Narrator decides the procedure and ties.")}</p>` : ""}
         ${opposedEnabled ? `
         <div class="form-group">
           <label for="mm-check-mode">${modeLabel}</label>
@@ -1991,14 +2002,20 @@ class ChatMessageMarvel extends ChatMessage {
       callback: (root) => {
         const mode = root.querySelector("#mm-check-mode")?.value || "difficulty";
         if (mode === "opposed") {
-          const opponentTotal = Number(root.querySelector("#mm-check-opponent-total")?.value);
-          if (!Number.isFinite(opponentTotal)) return null;
+          const opponentTotal = parseCheckTotal(root.querySelector("#mm-check-opponent-total")?.value);
+          if (opponentTotal === null) {
+            ui.notifications.warn(this._localizeOrFallback("MARVEL_MULTIVERSE.DifficultyInvalid", "Enter a valid numeric difficulty."));
+            return null;
+          }
           const opponentIsFantastic = Boolean(root.querySelector("#mm-check-opponent-fantastic")?.checked);
           const opponentLabel = root.querySelector("#mm-check-opponent-label")?.value?.trim() || null;
           return { mode: "opposed", opponentTotal, opponentIsFantastic, opponentLabel };
         }
-        const value = Number(root.querySelector("#mm-check-difficulty")?.value);
-        if (!Number.isFinite(value)) return null;
+        const value = parseCheckTotal(root.querySelector("#mm-check-difficulty")?.value);
+        if (value === null) {
+          ui.notifications.warn(this._localizeOrFallback("MARVEL_MULTIVERSE.DifficultyInvalid", "Enter a valid numeric difficulty."));
+          return null;
+        }
         const against = root.querySelector("#mm-check-against")?.value || null;
         const resolvedAgainstLabel = against ? (abilityOptions.find((entry) => entry.key === against)?.label ?? against) : null;
         return { mode: "difficulty", difficulty: value, against, againstLabel: resolvedAgainstLabel };

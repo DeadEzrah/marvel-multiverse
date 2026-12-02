@@ -4,6 +4,19 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.17.3] - 2026-12-02
+
+### Changed
+- Added localized roll-configuration and unresolved-check guidance, visible labels on primary chat actions, and explicit explanations for manual damage overrides and separate damage/condition/Focus undo controls.
+- Labeled optional opposed-roll comparison as unverified, Narrator-adjudicated automation.
+- Hide Undo Damage until damage has actually been applied.
+
+### Fixed
+- Reject blank, nonnumeric, and fractional difficulty/opponent totals instead of coercing missing input to zero. Explicit zero remains valid.
+- Remove obsolete Set Difficulty guidance after a check is resolved, including opposed ties.
+- Persist damage and power-outcome undo transactions without mutating document flags before the save, so undone states survive reload and chat controls refresh correctly.
+- Translate power-outcome success/failure notifications in all four supported locales.
+
 ## [3.17.2] - 2026-12-02
 
 ### Added
