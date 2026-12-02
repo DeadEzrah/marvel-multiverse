@@ -1,0 +1,21 @@
+{
+  "_id": "KwrnhnXOlOX41M4B",
+  "name": "Asgardian Transformation",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!KwrnhnXOlOX41M4B",
+  "img": "icons/commodities/tech/cog-copper.webp"
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "AGyIECEhjkSuLUs8",
+  "name": "Jet-Ram",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!AGyIECEhjkSuLUs8",
+  "img": "icons/skills/melee/stabbing-knife.webp"
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "YckqXg4oXXTncw8f",
+  "name": "Glider",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!YckqXg4oXXTncw8f",
+  "img": "icons/commodities/tech/fuel-tank-tech-red-green.webp"
+}

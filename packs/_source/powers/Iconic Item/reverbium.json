@@ -1,0 +1,21 @@
+{
+  "_id": "U5W3Pzr9itpqOycr",
+  "name": "Reverbium",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!U5W3Pzr9itpqOycr",
+  "img": "icons/commodities/tech/plating-metal-armor-piston-tech-red.webp"
+}

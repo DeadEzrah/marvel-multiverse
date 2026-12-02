@@ -1,0 +1,21 @@
+{
+  "_id": "v9WmHEMO9HeEhMnx",
+  "name": "Quick Slam",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!v9WmHEMO9HeEhMnx",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp"
+}

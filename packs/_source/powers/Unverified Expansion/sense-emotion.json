@@ -1,0 +1,21 @@
+{
+  "_id": "56aWZ6xnLyTyl8TF",
+  "name": "Sense Emotion",
+  "type": "power",
+  "system": {
+    "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Telepathy",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "N4Ad5BoFiOAyZ609",
+  "_key": "!items!56aWZ6xnLyTyl8TF",
+  "img": "icons/magic/perception/orb-eye-scrying.webp"
+}

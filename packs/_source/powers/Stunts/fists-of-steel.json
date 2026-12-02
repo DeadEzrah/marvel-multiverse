@@ -1,0 +1,21 @@
+{
+  "_id": "MUTSdIlayhGIgo4r",
+  "name": "Fists of Steel",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!MUTSdIlayhGIgo4r",
+  "img": "icons/equipment/chest/breastplate-banded-steel.webp"
+}

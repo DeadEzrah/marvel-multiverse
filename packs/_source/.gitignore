@@ -4,3 +4,11 @@
 !.gitignore
 !destructibles/
 !destructibles/**
+# Expansion power scaffolds (canonical sources; unpacker churn stays ignored)
+!powers/
+!powers/Stunts/
+!powers/Stunts/**
+!powers/Iconic Item/
+!powers/Iconic Item/**
+!powers/Unverified Expansion/
+!powers/Unverified Expansion/**

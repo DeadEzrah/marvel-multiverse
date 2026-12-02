@@ -1,0 +1,21 @@
+{
+  "_id": "80Fv6Fe7Ysr9yDzO",
+  "name": "Arrow Pin",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!80Fv6Fe7Ysr9yDzO",
+  "img": "icons/magic/time/arrows-circling-pink.webp"
+}

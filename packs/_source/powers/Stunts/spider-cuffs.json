@@ -1,0 +1,21 @@
+{
+  "_id": "Dzu7ehbgm8273niM",
+  "name": "Spider-Cuffs",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!Dzu7ehbgm8273niM",
+  "img": "icons/creatures/webs/web-spider-caught-hand-purple.webp"
+}

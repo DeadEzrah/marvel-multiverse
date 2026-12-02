@@ -1,0 +1,21 @@
+{
+  "_id": "A3UcwypR0HbFxVlF",
+  "name": "Instant Shield Return",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!A3UcwypR0HbFxVlF",
+  "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-blue.webp"
+}

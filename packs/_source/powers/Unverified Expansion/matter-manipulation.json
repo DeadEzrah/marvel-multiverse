@@ -1,0 +1,21 @@
+{
+  "_id": "BDm0hm3KHFvlCUNu",
+  "name": "Matter Manipulation",
+  "type": "power",
+  "system": {
+    "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Narrative",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "N4Ad5BoFiOAyZ609",
+  "_key": "!items!BDm0hm3KHFvlCUNu",
+  "img": "icons/magic/time/arrows-circling-green.webp"
+}

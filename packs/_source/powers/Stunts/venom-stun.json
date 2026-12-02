@@ -1,0 +1,21 @@
+{
+  "_id": "qDZp5Az15rk2ukBG",
+  "name": "Venom Stun",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!qDZp5Az15rk2ukBG",
+  "img": "icons/creatures/abilities/fang-tooth-venomous.webp"
+}

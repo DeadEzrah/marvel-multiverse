@@ -1,0 +1,21 @@
+{
+  "_id": "7Sop8JGSyeKz6B6K",
+  "name": "Mysterium",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!7Sop8JGSyeKz6B6K",
+  "img": "icons/commodities/tech/fuel-tank-tech-red-green.webp"
+}

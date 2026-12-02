@@ -1,0 +1,21 @@
+{
+  "_id": "Ss5OpaY3vQTbm5QK",
+  "name": "Symbiote Slash",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!Ss5OpaY3vQTbm5QK",
+  "img": "icons/skills/melee/strike-slashes-orange.webp"
+}

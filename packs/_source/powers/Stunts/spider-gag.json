@@ -1,0 +1,21 @@
+{
+  "_id": "V3S5ThjLrEnLath5",
+  "name": "Spider-Gag",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!V3S5ThjLrEnLath5",
+  "img": "icons/creatures/invertebrates/spider-skull-green.webp"
+}

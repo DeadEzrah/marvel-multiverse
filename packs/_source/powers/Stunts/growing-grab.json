@@ -1,0 +1,21 @@
+{
+  "_id": "cC03ZlDmTRUFx5St",
+  "name": "Growing Grab",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!cC03ZlDmTRUFx5St",
+  "img": "icons/skills/melee/weapons-crossed-daggers-orange.webp"
+}

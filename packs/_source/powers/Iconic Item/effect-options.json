@@ -1,0 +1,21 @@
+{
+  "_id": "wX8Qfa95RAwy9Hts",
+  "name": "Effect Options",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!wX8Qfa95RAwy9Hts",
+  "img": "icons/commodities/tech/pipe-tube-glass-brass.webp"
+}

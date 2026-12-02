@@ -1,0 +1,21 @@
+{
+  "_id": "3rpm8DnGzUMI3lWE",
+  "name": "Attunable",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!3rpm8DnGzUMI3lWE",
+  "img": "icons/commodities/tech/transmission.webp"
+}

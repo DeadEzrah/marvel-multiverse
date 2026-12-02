@@ -1,0 +1,21 @@
+{
+  "_id": "2Df8PR5jTlRfwE18",
+  "name": "Entangled",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!2Df8PR5jTlRfwE18",
+  "img": "icons/magic/nature/root-vine-fire-entangled-hand.webp"
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "Wdm5B62r5YlWzNdL",
+  "name": "Reduced Focus",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!Wdm5B62r5YlWzNdL",
+  "img": "icons/magic/holy/meditation-chi-focus-blue.webp"
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "RkFbgYRV3V9p7PfO",
+  "name": "Unkillable",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!RkFbgYRV3V9p7PfO",
+  "img": "icons/commodities/tech/antenna-powered-purple.webp"
+}

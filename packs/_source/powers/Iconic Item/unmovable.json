@@ -1,0 +1,21 @@
+{
+  "_id": "KwI8l1MKuUDk87xE",
+  "name": "Unmovable",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!KwI8l1MKuUDk87xE",
+  "img": "icons/commodities/tech/conduit-transmission-red.webp"
+}

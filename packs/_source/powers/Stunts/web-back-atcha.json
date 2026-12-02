@@ -1,0 +1,21 @@
+{
+  "_id": "8aLcs10WXvyG4VqF",
+  "name": "Web-Back-Atcha",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!8aLcs10WXvyG4VqF",
+  "img": "icons/sundries/books/book-backed-wood-tan.webp"
+}

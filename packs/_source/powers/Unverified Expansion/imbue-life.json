@@ -1,0 +1,21 @@
+{
+  "_id": "TjQ3byWxBf1S7TGj",
+  "name": "Imbue Life",
+  "type": "power",
+  "system": {
+    "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Narrative",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "N4Ad5BoFiOAyZ609",
+  "_key": "!items!TjQ3byWxBf1S7TGj",
+  "img": "icons/magic/unholy/strike-body-life-soul-purple.webp"
+}

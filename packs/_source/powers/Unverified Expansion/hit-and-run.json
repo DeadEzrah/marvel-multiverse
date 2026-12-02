@@ -1,0 +1,21 @@
+{
+  "_id": "jitFN3USG0h3D32f",
+  "name": "Hit & Run",
+  "type": "power",
+  "system": {
+    "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Melee Weapons",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "N4Ad5BoFiOAyZ609",
+  "_key": "!items!jitFN3USG0h3D32f",
+  "img": "icons/weapons/swords/machete.webp"
+}

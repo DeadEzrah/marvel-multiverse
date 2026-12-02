@@ -1,0 +1,21 @@
+{
+  "_id": "Ewml5NHD2sNyvFSw",
+  "name": "Spider-Zap Chain",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!Ewml5NHD2sNyvFSw",
+  "img": "icons/creatures/invertebrates/spider-dotted-green.webp"
+}

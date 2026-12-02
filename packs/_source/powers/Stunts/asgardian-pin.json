@@ -1,0 +1,21 @@
+{
+  "_id": "4LLpwIuCTinoF12j",
+  "name": "Asgardian Pin",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!4LLpwIuCTinoF12j",
+  "img": "icons/skills/melee/shield-damaged-broken-gold.webp"
+}

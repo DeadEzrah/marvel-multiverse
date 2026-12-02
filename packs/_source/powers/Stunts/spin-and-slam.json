@@ -1,0 +1,21 @@
+{
+  "_id": "NRu5oDMW1NjP1tWS",
+  "name": "Spin & Slam",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!NRu5oDMW1NjP1tWS",
+  "img": "icons/magic/unholy/hand-grasping-green.webp"
+}

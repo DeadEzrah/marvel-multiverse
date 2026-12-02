@@ -1,0 +1,21 @@
+{
+  "_id": "LbrQ5aHQ38xTa8Oh",
+  "name": "Weapon",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!LbrQ5aHQ38xTa8Oh",
+  "img": "icons/magic/nature/hand-weapon-wood-bark-brown.webp"
+}

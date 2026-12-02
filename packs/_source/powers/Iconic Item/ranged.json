@@ -1,0 +1,21 @@
+{
+  "_id": "3X4PxleGIiU5ar8H",
+  "name": "Ranged",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!3X4PxleGIiU5ar8H",
+  "img": "icons/commodities/tech/cog-rough-stone.webp"
+}

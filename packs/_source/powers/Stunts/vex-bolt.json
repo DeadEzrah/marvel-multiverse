@@ -1,0 +1,21 @@
+{
+  "_id": "cRGo8K6uxJEVKNl7",
+  "name": "Vex Bolt",
+  "type": "power",
+  "system": {
+    "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Stunts",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "ZiYcgvVteP9DaN4u",
+  "_key": "!items!cRGo8K6uxJEVKNl7",
+  "img": "icons/magic/lightning/bolt-strike-explosion-purple.webp"
+}

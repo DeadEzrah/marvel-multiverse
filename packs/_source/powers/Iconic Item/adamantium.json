@@ -1,0 +1,21 @@
+{
+  "_id": "lCJPoQiUTKEM3ndQ",
+  "name": "Adamantium",
+  "type": "power",
+  "system": {
+    "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
+    "powerSet": "Iconic Item",
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "",
+    "range": "",
+    "cost": "",
+    "effect": ""
+  },
+  "flags": {},
+  "effects": [],
+  "folder": "XGgDlfXSV7bAw23U",
+  "_key": "!items!lCJPoQiUTKEM3ndQ",
+  "img": "icons/commodities/tech/sensor-yellow.webp"
+}
