@@ -84,6 +84,8 @@ const POWER_SET_FOLDERS = {
   "Teleportation": "magic/movement",
   "Translation": "sundries/books",
   "Weather Control": "magic/lightning",
+  "Stunts": "skills/melee",
+  "Iconic Item": "commodities/tech",
 };
 
 // Name tokens that would match the wrong imagery too eagerly.

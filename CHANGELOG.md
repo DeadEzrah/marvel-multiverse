@@ -5,7 +5,8 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 ## [Unreleased]
 
 ### Added
-- Added `scripts/assign-power-icons.mjs`, which deterministically assigns themed icons from Foundry's bundled CC-licensed icon library to power records, using curated concept rules, name-token matching, element mapping, and power-set fallbacks.
+- Scaffolded 90 expansion powers from public-index metadata into three new compendium folders (Stunts, Iconic Item, Unverified Expansion) with original placeholder text, correct power-set assignments, and themed icons; structured mechanics follow book-by-book verification.
+- Added `scripts/scaffold-expansion-powers.mjs` (rerun-safe scaffolder) and `scripts/assign-power-icons.mjs`, which deterministically assigns themed icons from Foundry's bundled CC-licensed icon library to power records, using curated concept rules, name-token matching, element mapping, and power-set fallbacks.
 
 ### Changed
 - Replaced the generic shared power icon on 233 compendium powers with themed Foundry core icons (fire, webs, shields, crosshairs, flight, and so on); the 151 powers that already had custom icons are untouched.
