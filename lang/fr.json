@@ -62,7 +62,9 @@
     "Item": {
       "Power": {
         "PowerSET": "{set}",
-        "AddPWR": "Pouvoir"
+        "AddPWR": "Pouvoir",
+        "PendingLabel": "Règles à vérifier",
+        "PendingNotice": "Règles à vérifier : ce pouvoir ne peut pas être utilisé avant la mise en place de ses mécaniques."
       }
     },
     "Effect": {

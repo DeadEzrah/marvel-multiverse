@@ -46,6 +46,9 @@
                 data-roll-type="item" data-item-id="{{item._id}}"
               {{/if}}
               <span>{{item.name}}</span>
+              {{#if item.system.implementationPending}}
+                <span>{{localize "MARVEL_MULTIVERSE.Item.Power.PendingLabel"}}</span>
+              {{/if}}
               {{#if item.system.cost }}
                 <span>Cost: {{item.system.cost}}</span>
               {{/if}}

@@ -3,6 +3,7 @@
   "name": "Power Cosmic",
   "type": "power",
   "system": {
+    "implementationPending": true,
     "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
     "powerSet": "Basic",
     "prerequisites": "",

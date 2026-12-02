@@ -3,6 +3,7 @@
   "name": "Spider-Pummel",
   "type": "power",
   "system": {
+    "implementationPending": true,
     "description": "Expansion combat stunt. Structured mechanics pending verification against the owned sourcebook.",
     "powerSet": "Stunts",
     "prerequisites": "",

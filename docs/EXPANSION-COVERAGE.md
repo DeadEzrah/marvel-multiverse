@@ -120,6 +120,23 @@ The **campaign frameworks** milestone is complete at the generic system-support 
 
 ## Verification Checklist Requiring Owned Books
 
+### Pending power candidates
+
+The 90 public-index candidates in the Stunts (29), Iconic Item (35), and
+Unverified Expansion (26) compendium folders are metadata scaffolds, not completed
+automation or a verified Secret Wars-only list. Their `system.implementationPending`
+field blocks item rolls, sheet formula clicks, action-roll requests, and utility
+activation. Sheets display the pending status and the quick-actions HUD disables use.
+Previously imported records with the original placeholder descriptions are also blocked.
+
+After verifying a candidate's source, category, and mechanics, replace its placeholder
+description with an original authorized summary, implement and test the structured rules,
+then clear `system.implementationPending`. Clearing the marker alone does not enable a
+record that still has one of the original placeholder descriptions.
+
+Private intake and candidate notes remain under `.private-content/secret-wars/`;
+normal builds and tests must not depend on those notes.
+
 Do not infer these lists from marketing copy:
 
 - Every new power and its power-set assignment

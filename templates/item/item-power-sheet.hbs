@@ -7,6 +7,9 @@
       </div>
     </div>
   </header>
+  {{#if system.implementationPending}}
+    <p class="power-config-note" role="status">{{localize "MARVEL_MULTIVERSE.Item.Power.PendingNotice"}}</p>
+  {{/if}}
 
   {{!-- Sheet Tab Navigation --}}
   <nav class="sheet-tabs tabs mm-tabs -three" data-group="primary">
@@ -21,6 +24,12 @@
     {{!-- Attributes Tab --}}
     <div class="tab power-attributes flexcol -gap-sm" data-group="primary" data-tab="attributes">
       <h3 class="power-config-heading">Power Details</h3>
+      <div class="mm-styled-field -fill -checkbox">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Item.Power.PendingLabel"}}</span></label>
+        <div class="mm-styled-input">
+          <input type="checkbox" name="system.implementationPending" {{checked system.implementationPending}} />
+        </div>
+      </div>
       <div class="mm-styled-field -fill -checkbox">
         <label class="mm-styled-label -align-left"><span>Elemental Power</span></label>
         <div class="mm-styled-input">

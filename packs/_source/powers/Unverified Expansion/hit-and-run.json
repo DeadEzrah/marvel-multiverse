@@ -3,6 +3,7 @@
   "name": "Hit & Run",
   "type": "power",
   "system": {
+    "implementationPending": true,
     "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
     "powerSet": "Melee Weapons",
     "prerequisites": "",

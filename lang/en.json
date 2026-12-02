@@ -62,7 +62,9 @@
     "Item": {
       "Power": {
         "PowerSET": "{set}",
-        "AddPWR": "Power"
+        "AddPWR": "Power",
+        "PendingLabel": "Pending rules verification",
+        "PendingNotice": "Pending rules verification: this power cannot be used until its mechanics are implemented."
       }
     },
     "Effect": {

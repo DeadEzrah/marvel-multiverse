@@ -3,6 +3,7 @@
   "name": "Sense Emotion",
   "type": "power",
   "system": {
+    "implementationPending": true,
     "description": "Expansion power. Structured mechanics pending verification against the owned sourcebook.",
     "powerSet": "Telepathy",
     "prerequisites": "",

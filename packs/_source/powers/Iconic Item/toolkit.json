@@ -3,6 +3,7 @@
   "name": "Toolkit",
   "type": "power",
   "system": {
+    "implementationPending": true,
     "description": "Iconic-item power. Structured mechanics pending verification against the owned sourcebook.",
     "powerSet": "Iconic Item",
     "prerequisites": "",

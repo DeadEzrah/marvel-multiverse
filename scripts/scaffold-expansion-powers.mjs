@@ -95,6 +95,7 @@ for (const [name, slug, icon, action] of candidates) {
     type: "power",
     system: {
       description: PLACEHOLDER[powerSet] ?? PLACEHOLDER.default,
+      implementationPending: true,
       powerSet,
       prerequisites: "",
       action: action && action !== "--" ? action : "",

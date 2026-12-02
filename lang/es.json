@@ -62,7 +62,9 @@
     "Item": {
       "Power": {
         "PowerSET": "{set}",
-        "AddPWR": "Poder"
+        "AddPWR": "Poder",
+        "PendingLabel": "Reglas pendientes de verificación",
+        "PendingNotice": "Reglas pendientes de verificación: este poder no se puede usar hasta implementar sus mecánicas."
       }
     },
     "Effect": {
