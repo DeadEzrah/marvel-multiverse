@@ -137,6 +137,7 @@ The 13 weapon records are structured locally but still require complete live gat
 - [x] Verify every icon action has a Foundry tooltip, native title, and accessible label.
   - Statically verified: all eight chat-card button injection sites run `_prepareActionButtons`, which applies `data-tooltip`, `title`, and `aria-label` from each button's label; HUD buttons set both attributes explicitly. Added the missing Foundry tooltip to the chat context-menu anchor and labeled thirteen icon-only sheet controls (campaign framework and headquarters remove/open/unlink/adjust buttons). A template scan now reports zero unlabeled icon-only controls.
 - [x] Verify action cards rerender correctly after apply, undo, spend, refund, resolve, and concentration changes.
+  - Added automated banner regressions for repeated success/failure/Fantastic/tie/unresolved updates, including tone, icon, label, accessible text, and whole-message enrichment. These do not replace the remaining player/GM or viewport live gates.
   - Live-verified 2026-12-02: spend/refund flip the Focus button and restore exact values; Set Difficulty resolution swaps to Update Difficulty and shows the success banner; a targeted Vicious Attack auto-applied 13 damage, undo restored exact Health and re-exposed the apply buttons, and reapply/undo cycled cleanly; concentration markers create and remove correctly. Found and fixed a rerender bug in the process: resolved cards kept the flavor's static "Result: Unresolved" banner next to the resolved outcome (3.17.1).
 
 ## Validation And Test Coverage

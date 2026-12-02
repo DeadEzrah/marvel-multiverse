@@ -9,8 +9,12 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 - Added `scripts/scaffold-expansion-powers.mjs` (rerun-safe scaffolder) and `scripts/assign-power-icons.mjs`, which deterministically assigns themed icons from Foundry's bundled CC-licensed icon library to power records, using curated concept rules, name-token matching, element mapping, and power-set fallbacks.
 
 ### Changed
+- Updated expansion coverage to distinguish the 384 existing powers from the 90 blocked candidates and reflect the implemented generic frameworks.
 - Marked all 90 expansion placeholders as pending rules verification. Item rolls, sheet formula clicks, action-roll APIs, utility activation, and the quick-actions HUD block their use before any gameplay side effects. Existing imported placeholders are recognized during data migration.
 - Replaced the generic shared power icon on 233 compendium powers with themed Foundry core icons (fire, webs, shields, crosshairs, flight, and so on); the 151 powers that already had custom icons are untouched.
+
+### Fixed
+- Kept action-roll result banners synchronized after repeated resolution changes, including opposed ties: labels, accessible text, tone, and icons now update together instead of retaining stale results.
 
 ## [3.17.1] - 2026-12-02
 

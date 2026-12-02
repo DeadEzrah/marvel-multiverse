@@ -2,7 +2,7 @@
 
 This audit compares the system's distributable data and rule support with the publicly advertised features of the X-Men, Spider-Verse, Avengers, and Secret Wars expansions. It records feature categories and implementation status only. It does not reproduce sourcebook rules, character profiles, or other licensed text.
 
-Audit date: November 6, 2026.
+Updated: December 2, 2026.
 
 ## Status Definitions
 
@@ -16,7 +16,7 @@ Audit date: November 6, 2026.
 
 | Category | Records | Coverage note |
 |---|---:|---|
-| Powers | 384 | All records belong to one or more of 26 configured power sets. Expansion attribution is not stored. |
+| Powers | 474 | 384 existing records plus 90 non-executable expansion candidates. Candidate categories and source attribution require verification. |
 | Traits | 75 | Includes expansion-related options, but sourcebook attribution is not stored. |
 | Tags | 57 | Includes Alternate Form, Clone, Headquarters, Krakoan, Villainous, X-Gene, and other expansion-related tags. |
 | Origins | 38 | Includes mutant, symbiote, high-tech, battle-suit, and related variants. |
@@ -30,8 +30,8 @@ The configured power sets are Basic, Elemental Control, Healing, Illusion, Luck,
 
 | Feature | Status | Repository evidence | Required work |
 |---|---|---|---|
-| Ordinary powers | Supported | Power Item model, 384 records, action and utility workflows | Verify each expansion's complete power list from the owned books. |
-| Narrative powers | Partial | Narrative power set with three records | Verify expansion records and add any Narrative Limitations framework required by Secret Wars. |
+| Ordinary powers | Supported | Power Item model, 384 existing records, action and utility workflows; 90 additional records are pending and blocked | Verify each expansion's complete power list from the owned books. |
+| Narrative powers | Partial | Three existing Narrative records plus pending expansion candidates | Verify expansion records and add any Narrative Limitations framework required by Secret Wars. |
 | Traits, tags, origins, occupations | Partial | Dedicated Item models and compendiums | Compare exact names and restrictions against each owned book. |
 | Team maneuvers | Supported | Characters and NPCs retain legacy type/level fields while adding alignment, participant UUIDs, eligibility, individual/pooled spending, duration/effect metadata, transaction records, and safe undo | Author verified maneuver definitions without copying licensed rules text. |
 | Equipment and gear | Supported | Structured `gear` records coexist with legacy `item` records | Add authorized compendium records as they are verified. |
@@ -62,7 +62,7 @@ Public feature lists identify new powers, Narrative Powers, origins, traits, tag
 | Mental combat | Partial; Focus damage and opposed checks exist, but the book's complete framework requires verification. |
 | Mutant reputation and schooling | Supported by generic reputation and progression tracks; exact labels and procedures require verification. |
 | Headquarters and mapped bases | Generic Headquarters records and Scene links are supported; licensed maps and setting entries are out of scope. |
-| Vehicles and equipment | Partial; generic destructible vehicles do not implement vehicle operation. |
+| Vehicles and equipment | Partial; generic vehicle operation and structured Gear are supported, but book-specific records and procedures require verification. |
 
 ### Spider-Verse Expansion
 
@@ -74,7 +74,7 @@ Public feature lists identify Spider-focused character options, Symbiote and clo
 | Symbiote and clone options | Partial; related origins and tags exist, but the complete expansion rules require verification. |
 | Personal Responsibilities | Supported by generic linked responsibility records; licensed examples remain out of scope. |
 | Sinister Plot points | Supported as an author-defined bounded resource with transaction history and safe undo. |
-| Equipment, gadgets, and vehicles | Partial; no expansion-specific inventory or operational vehicle model exists. |
+| Equipment, gadgets, and vehicles | Partial; generic Gear and operational vehicles are supported, but expansion-specific inventory requires verification. |
 | Team maneuvers | Supported by the generic executable workflow; exact book definitions require verification. |
 
 ### Avengers Expansion
@@ -83,7 +83,7 @@ Public feature lists identify Iconic Items, Battle Suits, alternate forms, headq
 
 | Area | Status |
 |---|---|
-| Iconic Items | Missing as a dedicated framework. |
+| Iconic Items | Partial; structured Gear supports Iconic Item metadata, but ownership/transfer behavior and verified book records remain outstanding. |
 | Battle Suits | Partial; an origin exists without suit records or equip behavior. |
 | Alternate forms | Partial; a tag exists without linked-form transitions. |
 | Headquarters | Supported by generic reusable Headquarters records; licensed profiles remain out of scope. |
@@ -97,12 +97,12 @@ Marvel's official preview identifies Rank X, powers, traits and tags, Iconic Ite
 
 | Area | Status |
 |---|---|
-| Rank X | Missing and structurally incompatible with the current numeric-only rank field. |
+| Rank X | Supported through separate rank identity and author-controlled numerical scaling; book-specific profiles require verification. |
 | Narrative and Omniversal content | Partial; both power sets exist, but exact Secret Wars coverage requires book verification. |
-| Iconic Items, Battle Suits, and Narrative Items | Missing or partial; no dedicated item frameworks exist. |
+| Iconic Items, Battle Suits, and Narrative Items | Partial; dedicated structured Gear metadata exists, but verified records and some operational behavior remain outstanding. |
 | Hero and villain Team Maneuvers | Supported through aligned generic definitions, shared eligibility and spending, transaction records, and safe undo. |
 | Equipment and headquarters | Generic structured Gear and Headquarters records are supported. |
-| Vehicles and starships | Vehicles are partial; starships are missing. |
+| Vehicles and starships | Partial; operational vehicle and space-category foundations exist, but book-specific records, collision, chase, and starship-only procedures require verification. |
 | Battleworld events, domains, and licensed setting content | Out of scope for the distributable system. Generic event support can live in companion modules. |
 
 ## Recommended Implementation Order

@@ -79,6 +79,7 @@ import {
   undoPowerOutcomes,
 } from "./lib/services/power-events.mjs";
 import { applyCheckDifficulty, applyOpposedCheck, getCheckResolution } from "./lib/check-resolution.mjs";
+import { refreshActionRollResultBanners } from "./lib/services/action-roll.mjs";
 import {
   attachClickHandler,
   buildGuidedResolutionStepper,
@@ -950,19 +951,8 @@ class ChatMessageMarvel extends ChatMessage {
         }
         content.insertAdjacentElement("afterbegin", chatCard);
 
-        // The roll flavor bakes a "Result: Unresolved" pending banner into the message at
-        // creation time. Once a check/attack resolution exists, refresh that static banner so
-        // the card never shows a stale Unresolved next to the resolved outcome. The flavor
-        // renders in the message header, outside .message-content, so search the whole card.
-        if (outcomeStatus && outcomeStatus.tone !== "pending") {
-          for (const banner of html.querySelectorAll(".action-roll-card .difficulty-banner.is-pending")) {
-            banner.classList.remove("is-pending");
-            banner.classList.add(`is-${outcomeStatus.tone}`);
-            banner.setAttribute("aria-label", `Result: ${outcomeStatus.label}`);
-            const bannerText = banner.querySelector(".difficulty-banner__text");
-            if (bannerText) bannerText.textContent = outcomeStatus.label;
-          }
-        }
+        // Flavor is rendered in the header, outside .message-content.
+        refreshActionRollResultBanners(html, outcomeStatus);
       }
 
       const flavorText = html.querySelector("span.flavor-text");
