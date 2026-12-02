@@ -124,7 +124,8 @@ The 13 weapon records are structured locally but still require complete live gat
 - [x] Add or select profiles for remaining power families without using hero-specific IDs.
   - Assigned existing semantic profiles to the remaining active powers: Levitation (`telekinesis.lift`), Regain Focus (`healing.focus`), Flexible Fingers and Rubberneck (`plasticity.movement`), and Immovable (`martial.brace`). All other unprofiled powers are passives or deliberately unanimated per guard tests (Power Control mutations, time powers, drain/dispel magic, transformation/disguise Basics).
 - [ ] Verify visual gates in external Microsoft Edge; the VS Code browser does not reliably decode JB2A WebM files.
-- [ ] Verify rules still complete when Sequencer effects or optional asset modules are disabled.
+- [x] Verify rules still complete when Sequencer effects or optional asset modules are disabled.
+  - Live-verified 2026-12-02 with `enableSequencerEffects` off: an action roll (Combat Trickery) completed end-to-end — message, rollContext, auto Focus spend, chat controls — with `effectsPlayed: []` and no errors.
 
 ## Localization And Interface
 
@@ -135,7 +136,8 @@ The 13 weapon records are structured locally but still require complete live gat
 - [ ] Verify compact icon toolbars at narrow and wide chat-sidebar sizes.
 - [x] Verify every icon action has a Foundry tooltip, native title, and accessible label.
   - Statically verified: all eight chat-card button injection sites run `_prepareActionButtons`, which applies `data-tooltip`, `title`, and `aria-label` from each button's label; HUD buttons set both attributes explicitly. Added the missing Foundry tooltip to the chat context-menu anchor and labeled thirteen icon-only sheet controls (campaign framework and headquarters remove/open/unlink/adjust buttons). A template scan now reports zero unlabeled icon-only controls.
-- [ ] Verify action cards rerender correctly after apply, undo, spend, refund, resolve, and concentration changes.
+- [x] Verify action cards rerender correctly after apply, undo, spend, refund, resolve, and concentration changes.
+  - Live-verified 2026-12-02: spend/refund flip the Focus button and restore exact values; Set Difficulty resolution swaps to Update Difficulty and shows the success banner; a targeted Vicious Attack auto-applied 13 damage, undo restored exact Health and re-exposed the apply buttons, and reapply/undo cycled cleanly; concentration markers create and remove correctly. Found and fixed a rerender bug in the process: resolved cards kept the flavor's static "Result: Unresolved" banner next to the resolved outcome (3.17.1).
 
 ## Validation And Test Coverage
 

@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.17.1] - 2026-12-02
+
+### Fixed
+- Fixed resolved roll cards showing a stale "Result: Unresolved" banner next to the resolved outcome: the static flavor banner is now refreshed to the resolved tone and label when a check or attack resolution exists.
+
 ## [3.17.0] - 2026-11-06
 
 ### Added
