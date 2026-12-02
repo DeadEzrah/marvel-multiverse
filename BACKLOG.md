@@ -134,6 +134,7 @@ The 13 weapon records are structured locally but still require complete live gat
 - [x] Audit chat-card localization calls so missing keys never appear as `MARVEL_MULTIVERSE.*` text.
   - Added missing live keys (`Initiative`, `Issues`, `Wiki`, `TargetRequired`, `ActionRoll.FocusCost`, `ActionRoll.AreaTargetRequired`, `MarvelResult.M`/`.6`) to all four locales and wrapped literal template `title` attributes in `{{localize}}`. Remaining unresolved keys exist only in the unloaded legacy `module/` tree.
 - [ ] Verify compact icon toolbars at narrow and wide chat-sidebar sizes.
+  - 2026-12-02 layout smoke: cloned an existing rendered nine-button chat card at 260px and 420px; all three action panels had zero overflow, overlapping buttons, or missing tooltip/title/accessible labels. Full sidebar interaction remains an open live gate.
 - [x] Verify every icon action has a Foundry tooltip, native title, and accessible label.
   - Statically verified: all eight chat-card button injection sites run `_prepareActionButtons`, which applies `data-tooltip`, `title`, and `aria-label` from each button's label; HUD buttons set both attributes explicitly. Added the missing Foundry tooltip to the chat context-menu anchor and labeled thirteen icon-only sheet controls (campaign framework and headquarters remove/open/unlink/adjust buttons). A template scan now reports zero unlabeled icon-only controls.
 - [x] Verify action cards rerender correctly after apply, undo, spend, refund, resolve, and concentration changes.
@@ -388,6 +389,7 @@ The 13 weapon records are structured locally but still require complete live gat
 - [x] Add tests for power-event trigger matching, duplicate status prevention, duration, and undo.
   - Trigger matching, duration sweeps, and undo were already covered in `tests/power-events.test.mjs`; added the missing duplicate-status stacking test (default stacking skips an already-present status).
 - [ ] Run each migrated power through no-target, invalid-target, success, failure, Fantastic success, insufficient-Focus, apply, and undo gates as applicable.
+  - 3.17.2 installed smoke on disposable actors: Do This All Day spent 7 Focus and healed exactly 14 Health; undo and refund restored the exact starting values with effects disabled. A deterministically resolved Fantastic Razorwebs attack applied 28 Health damage and bleeding, rejected duplicate damage, and undid both. All created actors/messages were removed; the original world remained at 108 actors and 123 messages. These representative checks do not complete the per-power matrix.
 - [ ] Repeat permission-sensitive workflows with a player connected to a GM.
 - [x] Make the full ESLint run clean or explicitly baseline documented legacy findings.
   - `npm run lint` now reports zero problems. Fixed live errors (duplicate `runspeed` key, useless regex escapes, out-of-scope `result` in the undo-conditions handler), removed dead private code and unused imports, underscore-prefixed intentional unused parameters, and baselined the unloaded legacy `module/` tree in `eslint.config.mjs` with a documented ignore.
@@ -418,7 +420,10 @@ The 13 weapon records are structured locally but still require complete live gat
 - [x] Address the `template.json` deprecation before Foundry V16.
   - Declared all Actor/Item types via `documentTypes` in `system.json` (every type already had a registered DataModel), removed `template.json`, and updated the tests and release script that referenced it.
 - [ ] Remove diagnostic effects, temporary test items, tokens, Regions, and stale actor-specific profiles before release.
-- [ ] Back up the world before final migration and perform one clean install/sync smoke test.
+- [x] Back up the world before final migration and perform one clean install/sync smoke test.
+  - 2026-12-02: closed Foundry, backed up the world and installed system with matching SHA-256 file hashes, and retained Foundry's additional pre-migration world backup. Synced the 3.17.2 compiled runtime and built packs without private/development content, restarted, and verified `game.ready`, the system API, the Campaign Framework model, a 474-record power index, and 90 blocked pending candidates.
+  - Final source checks: 328 tests pass, full build succeeds, 465 effect references and all 210 Sequencer references validate. ESLint has zero errors and one pre-existing unused `ASCII` warning in `lib/hooks.mjs`.
+  - Existing stale world effect-profile references remain unresolved. Two core Foundry notification errors (`#postNotification`, null `hidden`) were logged during the live mutation test; gameplay assertions and cleanup passed. Do not interpret the startup smoke as an error-free full-world audit.
 
 ## Per-Power Definition Of Done
 

@@ -25,3 +25,8 @@ Before publishing or committing changes:
 4. Export personal records directly to a private Foundry world or a separately maintained local-only module.
 
 The public system must never require files from `.private-content/`.
+
+`npm run sync:foundry` installs only the runtime build, public documentation, and
+built compendiums. It excludes private research, development files, and pack sources,
+and refuses to replace the installed system while Foundry is running or build output
+is missing. Back up the world and installed system before syncing.

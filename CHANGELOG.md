@@ -4,9 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.17.2] - 2026-12-02
+
 ### Added
 - Scaffolded 90 expansion candidates from public-index metadata into three new compendium folders (Stunts, Iconic Item, Unverified Expansion) with original placeholder text, inferred power-set assignments, and themed icons; source attribution and structured mechanics require book-by-book verification.
-- Added `scripts/scaffold-expansion-powers.mjs` (rerun-safe scaffolder) and `scripts/assign-power-icons.mjs`, which deterministically assigns themed icons from Foundry's bundled CC-licensed icon library to power records, using curated concept rules, name-token matching, element mapping, and power-set fallbacks.
+- Added `scripts/scaffold-expansion-powers.mjs` (rerun-safe scaffolder) and `scripts/assign-power-icons.mjs`, which deterministically assigns paths to themed Foundry bundled icons, using curated concept rules, name-token matching, element mapping, and power-set fallbacks. No icon files are copied from Demiplane.
 
 ### Changed
 - Updated expansion coverage to distinguish the 384 existing powers from the 90 blocked candidates and reflect the implemented generic frameworks.
@@ -14,7 +16,13 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 - Replaced the generic shared power icon on 233 compendium powers with themed Foundry core icons (fire, webs, shields, crosshairs, flight, and so on); the 151 powers that already had custom icons are untouched.
 
 ### Fixed
+- Restricted Foundry sync to runtime build files and built compendiums, excluding private research and development files. Missing build entries stop sync before the installed system is replaced.
 - Kept action-roll result banners synchronized after repeated resolution changes, including opposed ties: labels, accessible text, tone, and icons now update together instead of retaining stale results.
+
+### Validation
+- Passed 328 automated tests, full build, release metadata checks, semantic effect validation, and all 210 Sequencer database references. Foundry 14.365 boots with the installed 3.17.2 build.
+- Live-verified Focus spending/refund, healing/undo, damage plus bleeding/undo, duplicate-damage rejection, pending-power blocking, and narrow/wide chat-card layout using disposable test data.
+- Full per-power/player-GM/visual gates and stale world-profile cleanup remain outstanding; see `BACKLOG.md` for the live-test caveats.
 
 ## [3.17.1] - 2026-12-02
 
