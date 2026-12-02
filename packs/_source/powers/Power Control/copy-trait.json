@@ -2,7 +2,7 @@
   "_id": "OREzBrmLivjDM1Dn",
   "name": "Copy Trait",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/holy/saint-glass-portrait-halo.webp",
   "system": {
     "description": "The character duplicates another character's trait.",
     "powerSet": "Power Control",

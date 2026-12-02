@@ -2,7 +2,7 @@
   "_id": "KNjS0hnwRaOYE8ts",
   "name": "Hurled Shield Deflection",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/melee/shield-block-bash-yellow.webp",
   "system": {
     "description": "The character hurls their mighty shield to save an ally from an attack.",
     "powerSet": "Shield Bearer",

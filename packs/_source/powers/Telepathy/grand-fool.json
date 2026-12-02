@@ -2,7 +2,7 @@
   "_id": "EaL7zZSPtIiLsU6L",
   "name": "Grand Fool",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/hand-eye-fire-blue.webp",
   "system": {
     "description": "The character mentally makes the group they're with appear to be like other people.",
     "powerSet": "Telepathy",
@@ -20,7 +20,9 @@
       "range": 10,
       "willing": true
     },
-    "effectProfiles": { "activation": "telepathy.mirage" },
+    "effectProfiles": {
+      "activation": "telepathy.mirage"
+    },
     "events": [
       {
         "id": "grand-fool-rules",

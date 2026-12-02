@@ -2,7 +2,7 @@
   "_id": "JMmHEYPPqXfKkwlB",
   "name": "Jump 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/fist/fist-knuckles-stone.webp",
   "system": {
     "description": "The character can leap about like a frog.",
     "powerSet": "Super-Strength",

@@ -2,7 +2,7 @@
   "_id": "dZJ9Q6BqakCiVjGY",
   "name": "Telespot",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/trail-streak-zigzag-teal.webp",
   "system": {
     "description": "The character can create small teleportals.",
     "powerSet": "Teleportation",

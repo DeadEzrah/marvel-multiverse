@@ -2,7 +2,7 @@
   "_id": "AixXhTboaPGt1ZjM",
   "name": "Telekinetic Protection 4",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/debuff-chains-blue.webp",
   "system": {
     "description": "The character's mind protects them like a fortress.",
     "powerSet": "Telekinesis",

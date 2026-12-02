@@ -2,7 +2,7 @@
   "_id": "uXEh42PCsVE2X8Po",
   "name": "Grow 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/nature/root-vines-grow-brown.webp",
   "system": {
     "description": "The character becomes even bigger!",
     "powerSet": "Resize",

@@ -2,7 +2,7 @@
   "_id": "BxD7F1yfUKtqWdUV",
   "name": "Venom Bash",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/abilities/fang-tooth-venomous.webp",
   "system": {
     "description": "The character charges up their fist for a bioelectric punch.",
     "powerSet": "Spider-Powers",

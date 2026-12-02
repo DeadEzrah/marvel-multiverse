@@ -2,7 +2,7 @@
   "_id": "LftdGKbdZQqQXkoI",
   "name": "Copy Psyche",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
   "system": {
     "description": "The character can move whole minds around.",
     "powerSet": "Telepathy",
@@ -18,12 +18,27 @@
       "target": "optional",
       "maxTargets": 1
     },
-    "effectProfiles": { "activation": "telepathy.memory" },
+    "effectProfiles": {
+      "activation": "telepathy.memory"
+    },
     "events": [
-      { "id": "copy-psyche-declared", "trigger": "action-declared", "recipient": "source", "outcomes": [
-        { "id": "copy-psyche-choice-reminder", "type": "manual", "label": "Choose to copy, transmit or erase a psyche. Confirm required Telepathic Links and the capacity limit of one stored extra mind per rank. Track the chosen psyche and host manually." },
-        { "id": "copy-psyche-daily-reminder", "type": "manual", "label": "While carrying extra minds, make the required daily Resilience vs TN 10 check. Failed-check Focus loss remains unavailable until all extra minds are removed. Resolve deletion, unwilling transfer and demoralized takeover checks manually." }
-      ] }
+      {
+        "id": "copy-psyche-declared",
+        "trigger": "action-declared",
+        "recipient": "source",
+        "outcomes": [
+          {
+            "id": "copy-psyche-choice-reminder",
+            "type": "manual",
+            "label": "Choose to copy, transmit or erase a psyche. Confirm required Telepathic Links and the capacity limit of one stored extra mind per rank. Track the chosen psyche and host manually."
+          },
+          {
+            "id": "copy-psyche-daily-reminder",
+            "type": "manual",
+            "label": "While carrying extra minds, make the required daily Resilience vs TN 10 check. Failed-check Focus loss remains unavailable until all extra minds are removed. Resolve deletion, unwilling transfer and demoralized takeover checks manually."
+          }
+        ]
+      }
     ]
   },
   "flags": {},

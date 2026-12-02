@@ -2,7 +2,7 @@
   "_id": "aJK1lFLcA37cZC5u",
   "name": "Spider-Pheromones",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-white-green.webp",
   "system": {
     "description": "The character exudes pheromones that affect those nearby.",
     "powerSet": "Spider-Powers",

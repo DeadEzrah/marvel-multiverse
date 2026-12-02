@@ -2,7 +2,7 @@
   "_id": "4VONBF8NIzNb7KTd",
   "name": "Webgrabbing",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-white-green.webp",
   "system": {
     "description": "The character snares a foe in a web.",
     "powerSet": "Spider-Powers",

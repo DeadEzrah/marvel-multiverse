@@ -2,7 +2,7 @@
   "_id": "LYbCFkz7lIQNPEGX",
   "name": "Sturdy 4",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/equipment/chest/bullet-proof-vest-kevlar.webp",
   "system": {
     "description": "The character is protected like a battleship.",
     "powerSet": "Basic",

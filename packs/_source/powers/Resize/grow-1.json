@@ -2,7 +2,7 @@
   "_id": "ARp7PZPZOSmO8GS7",
   "name": "Grow 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
   "system": {
     "description": "The character sizes up!",
     "powerSet": "Resize",

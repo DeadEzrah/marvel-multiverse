@@ -2,7 +2,7 @@
   "_id": "cqeheSqQsI2QgOHA",
   "name": "Rally on Me",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/flags/banner-blue.webp",
   "system": {
     "description": "The character rallies their friends around them.",
     "powerSet": "Tactics",

@@ -2,7 +2,7 @@
   "_id": "ZughvwBl1xGSpx6Q",
   "name": "Detect Lie",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/books/book-backed-silver-red.webp",
   "system": {
     "description": "The character can tell if you're telling the truth.",
     "powerSet": "Translation",
@@ -17,7 +17,9 @@
     "attackTarget": "ego",
     "attackKind": "ranged",
     "attack": true,
-    "damage": { "enabled": false },
+    "damage": {
+      "enabled": false
+    },
     "targeting": {
       "required": true,
       "count": 1,
@@ -35,7 +37,11 @@
         "trigger": "target-hit",
         "recipient": "target",
         "outcomes": [
-          { "id": "detect-lie-reveal", "type": "manual", "label": "Reveal whether this communicator knowingly lied. This does not reveal the truth." }
+          {
+            "id": "detect-lie-reveal",
+            "type": "manual",
+            "label": "Reveal whether this communicator knowingly lied. This does not reveal the truth."
+          }
         ]
       },
       {
@@ -43,7 +49,11 @@
         "trigger": "target-fantastic-hit",
         "recipient": "target",
         "outcomes": [
-          { "id": "detect-lie-reveal-motive", "type": "manual", "label": "Fantastic success: if possible, also reveal why this communicator knowingly lied." }
+          {
+            "id": "detect-lie-reveal-motive",
+            "type": "manual",
+            "label": "Fantastic success: if possible, also reveal why this communicator knowingly lied."
+          }
         ]
       }
     ]

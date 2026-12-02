@@ -2,7 +2,7 @@
   "_id": "fd3AyzufIQFe4TqS",
   "name": "Return Fire",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/death/projectile-skull-fire-green.webp",
   "system": {
     "description": "The character responds to an assault with a hail of shots.",
     "powerSet": "Ranged Weapons",

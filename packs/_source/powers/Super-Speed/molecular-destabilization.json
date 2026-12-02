@@ -2,7 +2,7 @@
   "_id": "S2XOLo1hmGeyPR8v",
   "name": "Molecular Destabilization",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/movement/feet-spurred-boots-brown.webp",
   "system": {
     "description": "The character has lightning-fast moves.",
     "powerSet": "Super-Speed",

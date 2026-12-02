@@ -2,7 +2,7 @@
   "_id": "DJXEOEEiYV7HT5Xa",
   "name": "Discipline 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
   "system": {
     "description": "The character works to hone their power.",
     "powerSet": "Basic",

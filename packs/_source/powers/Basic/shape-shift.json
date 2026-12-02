@@ -2,7 +2,7 @@
   "_id": "OsAk3mhZAtvGrl4e",
   "name": "Shape-Shift",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/abilities/mouth-teeth-misshapen-pink.webp",
   "system": {
     "description": "The character can change forms.",
     "powerSet": "Basic",

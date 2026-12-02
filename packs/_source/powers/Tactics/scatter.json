@@ -2,7 +2,7 @@
   "_id": "ZuG8VGoLf8zsQtGz",
   "name": "Scatter",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/flags/banner-flag-pirate-swords.webp",
   "system": {
     "description": "The character warns allies to take evasive action.",
     "powerSet": "Tactics",

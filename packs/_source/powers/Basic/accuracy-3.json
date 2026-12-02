@@ -2,7 +2,7 @@
   "_id": "npV8Dk1lFzYww3mB",
   "name": "Accuracy 3",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/targeting/crosshair-mark-rough-pink.webp",
   "system": {
     "description": "The character could hit a fly at one hundred paces.",
     "powerSet": "Basic",

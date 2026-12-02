@@ -2,7 +2,7 @@
   "_id": "UTTdPifPgsvPH09T",
   "name": "Snap Shooting",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/gun-blunderbuss-bronze.webp",
   "system": {
     "description": "The character shoots from the hip with deadly speed.",
     "powerSet": "Ranged Weapons",

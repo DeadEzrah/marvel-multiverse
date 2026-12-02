@@ -2,7 +2,7 @@
   "_id": "PvXIGZdzrBsLyW6g",
   "name": "Sniping",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/rifle-sniper-heavy-short.webp",
   "system": {
     "description": "The character takes aim and shoots with deadly accuracy.",
     "powerSet": "Ranged Weapons",

@@ -2,7 +2,7 @@
   "_id": "SNtfVa6AmiTOSv9L",
   "name": "Machine Telepathy",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/machine-pistol-silver-orange.webp",
   "system": {
     "description": "The character can communicate with machines with their mind.",
     "powerSet": "Telepathy",
@@ -21,7 +21,9 @@
       "required": false,
       "count": 1
     },
-    "effectProfiles": { "cast": "telepathy.machine" },
+    "effectProfiles": {
+      "cast": "telepathy.machine"
+    },
     "events": [
       {
         "id": "machine-telepathy-requirements",

@@ -2,7 +2,7 @@
   "_id": "wV9HsaX8zr2U8ybW",
   "name": "Telekinetic Protection 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/control-influence-puppet.webp",
   "system": {
     "description": "The character toughens their mind against physical damage.",
     "powerSet": "Telekinesis",

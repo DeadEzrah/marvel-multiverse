@@ -2,7 +2,7 @@
   "_id": "mwPsFUHZIK5L4zYC",
   "name": "Advance",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/flags/banner-flag-white-mountain.webp",
   "system": {
     "description": "The character can advance their allies on the battlefield.",
     "powerSet": "Tactics",

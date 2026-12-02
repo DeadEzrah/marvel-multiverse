@@ -2,7 +2,7 @@
   "_id": "5gMWbznecfi1IuYa",
   "name": "Edit Memory",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/holy/meditation-chi-focus-blue.webp",
   "system": {
     "description": "The character alters someone's memory.",
     "powerSet": "Telepathy",
@@ -16,18 +16,49 @@
     "automationPreset": "check.opposed.single",
     "ability": "log",
     "attackTarget": "log",
-    "targeting": { "defense": "log" },
-    "effectProfiles": { "cast": "telepathy.memory" },
+    "targeting": {
+      "defense": "log"
+    },
+    "effectProfiles": {
+      "cast": "telepathy.memory"
+    },
     "events": [
-      { "id": "edit-memory-declared", "trigger": "action-declared", "recipient": "source", "outcomes": [
-        { "id": "edit-memory-complexity-reminder", "type": "manual", "label": "Confirm an established Telepathic Link and describe the edit. The Narrator may adjust the Logic target number for the memory's complexity and compatibility." }
-      ] },
-      { "id": "edit-memory-success", "trigger": "target-hit", "recipient": "target", "outcomes": [
-        { "id": "edit-memory-recovery-reminder", "type": "manual", "label": "The memory is altered permanently. When given good reason to doubt it, the target may make a Logic check to recover both versions." }
-      ] },
-      { "id": "edit-memory-fantastic", "trigger": "target-fantastic-hit", "recipient": "target", "outcomes": [
-        { "id": "edit-memory-fantastic-reminder", "type": "manual", "label": "Fantastic success: the target has Trouble on future checks to refute the edited memory. A Fantastic recovery identifies who altered it." }
-      ] }
+      {
+        "id": "edit-memory-declared",
+        "trigger": "action-declared",
+        "recipient": "source",
+        "outcomes": [
+          {
+            "id": "edit-memory-complexity-reminder",
+            "type": "manual",
+            "label": "Confirm an established Telepathic Link and describe the edit. The Narrator may adjust the Logic target number for the memory's complexity and compatibility."
+          }
+        ]
+      },
+      {
+        "id": "edit-memory-success",
+        "trigger": "target-hit",
+        "recipient": "target",
+        "outcomes": [
+          {
+            "id": "edit-memory-recovery-reminder",
+            "type": "manual",
+            "label": "The memory is altered permanently. When given good reason to doubt it, the target may make a Logic check to recover both versions."
+          }
+        ]
+      },
+      {
+        "id": "edit-memory-fantastic",
+        "trigger": "target-fantastic-hit",
+        "recipient": "target",
+        "outcomes": [
+          {
+            "id": "edit-memory-fantastic-reminder",
+            "type": "manual",
+            "label": "Fantastic success: the target has Trouble on future checks to refute the edited memory. A Fantastic recovery identifies who altered it."
+          }
+        ]
+      }
     ]
   },
   "flags": {},

@@ -2,7 +2,7 @@
   "_id": "fXqNhRTCpKGO9qyx",
   "name": "Flight 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
   "system": {
     "description": "The character can zoom across the sky.",
     "powerSet": "Basic",

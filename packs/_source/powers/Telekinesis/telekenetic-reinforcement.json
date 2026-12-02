@@ -2,7 +2,7 @@
   "_id": "F5Gn0inlZrUXXYvR",
   "name": "Telekinetic Reinforcement",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/debuff-chains-ropes-net-white.webp",
   "system": {
     "description": "The character reinforces their defenses with their mind.",
     "powerSet": "Telekinesis",

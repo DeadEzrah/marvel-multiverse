@@ -2,7 +2,7 @@
   "_id": "WpErC2aBVVJjvt7d",
   "name": "Jump 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/fist/fist-knuckles-teeth.webp",
   "system": {
     "description": "The character can leap around with dazzling speed.",
     "powerSet": "Super-Strength",

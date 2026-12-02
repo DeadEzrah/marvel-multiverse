@@ -2,7 +2,7 @@
   "_id": "UvENT4K4L5O6J5R8",
   "name": "Shrink 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
   "system": {
     "description": "The character becomes even smaller!",
     "powerSet": "Resize",

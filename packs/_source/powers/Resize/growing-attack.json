@@ -2,7 +2,7 @@
   "_id": "REycjx8WtqE07N5m",
   "name": "Growing Attack",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/debuff-chains-ropes-net-green.webp",
   "system": {
     "description": "The character attacks as they grow.",
     "powerSet": "Resize",

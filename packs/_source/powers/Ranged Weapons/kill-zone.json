@@ -2,7 +2,7 @@
   "_id": "K6nJnrQ41nJ4w0e4",
   "name": "Kill Zone",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/gun-pistol-brass.webp",
   "system": {
     "description": "The character shoots at every target that moves through their kill zone.",
     "powerSet": "Ranged Weapons",

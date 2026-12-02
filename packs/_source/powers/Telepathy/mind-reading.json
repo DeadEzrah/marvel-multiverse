@@ -2,7 +2,7 @@
   "_id": "EdyvYROMR3IP1T99",
   "name": "Mind Reading",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/trades/academics-study-reading-book.webp",
   "system": {
     "description": "The character can read thoughts.",
     "powerSet": "Telepathy",
@@ -27,7 +27,9 @@
         }
       ]
     },
-    "effectProfiles": { "cast": "telepathy.sense" },
+    "effectProfiles": {
+      "cast": "telepathy.sense"
+    },
     "events": [
       {
         "id": "mind-reading-link-reminder",

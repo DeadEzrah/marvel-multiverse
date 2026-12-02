@@ -2,7 +2,7 @@
   "_id": "2jcIdwe70jBOLfL3",
   "name": "Mighty 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/fist/fist-knuckles-spiked-brown.webp",
   "system": {
     "description": "The character is superhumanly strong.",
     "powerSet": "Basic",

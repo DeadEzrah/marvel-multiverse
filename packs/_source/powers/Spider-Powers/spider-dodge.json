@@ -2,7 +2,7 @@
   "_id": "xcAIS7tsxb4uo29Z",
   "name": "Spider-Dodge",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/invertebrates/spider-beetle-runed-green.webp",
   "system": {
     "description": "The character dodges with spider-like reflexes.",
     "powerSet": "Spider-Powers",

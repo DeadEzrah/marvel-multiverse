@@ -2,7 +2,7 @@
   "_id": "yKJfBUm62kFOAY2U",
   "name": "Webcasting",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-pink.webp",
   "system": {
     "description": "The character can snare a target in a web.",
     "powerSet": "Spider-Powers",

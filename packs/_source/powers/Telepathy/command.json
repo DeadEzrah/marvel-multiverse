@@ -2,7 +2,7 @@
   "_id": "Omskaflo1U5WfALk",
   "name": "Command",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/hand-eye-black.webp",
   "system": {
     "description": "The character forces someone to follow an order.",
     "powerSet": "Telepathy",
@@ -19,7 +19,9 @@
     "targeting": {
       "defense": "log"
     },
-    "effectProfiles": { "cast": "telepathy.command" },
+    "effectProfiles": {
+      "cast": "telepathy.command"
+    },
     "events": [
       {
         "id": "command-requirements",

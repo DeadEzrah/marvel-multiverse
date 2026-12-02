@@ -2,7 +2,7 @@
   "_id": "AkwpcM4sApe8FTCX",
   "name": "Weather Warm",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/air/weather-sunlight-sky.webp",
   "system": {
     "description": "The character heats things up.",
     "powerSet": "Weather Control",

@@ -2,7 +2,7 @@
   "_id": "NczUFvLkm22WSzlq",
   "name": "Grand Mirage",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
   "system": {
     "description": "The character can make a mirage appear in a group's mind.",
     "powerSet": "Telepathy",
@@ -19,7 +19,9 @@
       "maxTargetsPerRank": 5,
       "willing": true
     },
-    "effectProfiles": { "activation": "telepathy.mirage" },
+    "effectProfiles": {
+      "activation": "telepathy.mirage"
+    },
     "events": [
       {
         "id": "grand-mirage-rules",

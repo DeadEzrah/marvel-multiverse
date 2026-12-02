@@ -2,7 +2,7 @@
   "_id": "OUnWsLp4rRXvnWvu",
   "name": "Webslinging",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-sparse-pink.webp",
   "system": {
     "description": "The character can swing through the city on their webs.",
     "powerSet": "Spider-Powers",

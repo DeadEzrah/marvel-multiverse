@@ -2,7 +2,7 @@
   "_id": "eZtqCWG1xMol2wec",
   "name": "Understand Unusual Communication",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/commodities/tech/communications-dish-tan.webp",
   "system": {
     "description": "The character can get what someone is saying.",
     "powerSet": "Translation",
@@ -16,8 +16,13 @@
     "ability": "log",
     "targetNumber": 13,
     "attack": false,
-    "damage": { "enabled": false },
-    "translation": { "kind": "unusual-communication", "permanentOnFantastic": true },
+    "damage": {
+      "enabled": false
+    },
+    "translation": {
+      "kind": "unusual-communication",
+      "permanentOnFantastic": true
+    },
     "rollModifiers": [
       {
         "id": "related-language",
@@ -27,14 +32,20 @@
         "label": "Edge: knows another version of this communication"
       }
     ],
-    "effectProfiles": { "activation": "translation.comprehend" },
+    "effectProfiles": {
+      "activation": "translation.comprehend"
+    },
     "events": [
       {
         "id": "unusual-communication-understood",
         "trigger": "source-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "unusual-communication-record", "type": "manual", "label": "Record the unusual communication understood for this use." }
+          {
+            "id": "unusual-communication-record",
+            "type": "manual",
+            "label": "Record the unusual communication understood for this use."
+          }
         ]
       },
       {
@@ -42,7 +53,11 @@
         "trigger": "source-fantastic-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "unusual-communication-record-permanent", "type": "manual", "label": "Fantastic success: record permanent understanding and use of this communication." }
+          {
+            "id": "unusual-communication-record-permanent",
+            "type": "manual",
+            "label": "Fantastic success: record permanent understanding and use of this communication."
+          }
         ]
       }
     ]

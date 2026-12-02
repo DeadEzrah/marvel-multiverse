@@ -2,7 +2,7 @@
   "_id": "hMqJO6IadE92wPVq",
   "name": "Environmental Protection",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/symbols/cog-shield-white-blue.webp",
   "system": {
     "description": "Environmental effects don't bother the character.",
     "powerSet": "Basic",

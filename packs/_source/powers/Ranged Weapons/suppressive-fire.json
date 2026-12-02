@@ -2,7 +2,7 @@
   "_id": "PGzLVF1dCQPTILej",
   "name": "Suppressive Fire",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/fire/explosion-fireball-large-purple-pink.webp",
   "system": {
     "description": "The character forces their foes to keep their heads down.",
     "powerSet": "Ranged Weapons",

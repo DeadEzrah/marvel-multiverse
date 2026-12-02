@@ -2,7 +2,7 @@
   "_id": "7tD1eHitRB9sVZuw",
   "name": "Jump 3",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/fist/glove-spiked.webp",
   "system": {
     "description": "The character can leap into the sky with a single bound.",
     "powerSet": "Super-Strength",

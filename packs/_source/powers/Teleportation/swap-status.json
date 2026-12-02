@@ -2,7 +2,7 @@
   "_id": "nk06JRiSPGiYgnI7",
   "name": "Swap Status",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/trail-streak-impact-blue.webp",
   "system": {
     "description": "The character swaps status with someone else.",
     "powerSet": "Teleportation",

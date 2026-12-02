@@ -2,7 +2,7 @@
   "_id": "lPOjxlvu0CXXalJ1",
   "name": "Wallcrawling",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-pink.webp",
   "system": {
     "description": "The character can climb like a spider.",
     "powerSet": "Spider-Powers",

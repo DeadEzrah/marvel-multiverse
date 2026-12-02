@@ -2,7 +2,7 @@
   "_id": "TiXc0q4DZHlp8UPc",
   "name": "Fool",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
   "system": {
     "description": "The character makes people believe they are someone else.",
     "powerSet": "Telepathy",
@@ -17,7 +17,9 @@
       "mode": "utility",
       "target": "none"
     },
-    "effectProfiles": { "activation": "telepathy.mirage" },
+    "effectProfiles": {
+      "activation": "telepathy.mirage"
+    },
     "events": [
       {
         "id": "fool-rules",

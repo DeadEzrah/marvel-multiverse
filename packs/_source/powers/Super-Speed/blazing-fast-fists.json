@@ -2,7 +2,7 @@
   "_id": "aJk0RuuAOQjkSWW7",
   "name": "Blazing Fast Fists",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
   "system": {
     "description": "The character can attack superfast.",
     "powerSet": "Super-Speed",
@@ -31,8 +31,7 @@
       "disabled": false,
       "origin": "Item.aJk0RuuAOQjkSWW7",
       "_id": "a6c22c4d01b95c70",
-      "changes": [
-      ],
+      "changes": [],
       "flags": {
         "marvel-multiverse": {
           "actionRollModifier": {

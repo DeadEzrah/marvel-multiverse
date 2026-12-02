@@ -2,7 +2,7 @@
   "_id": "xU0g0C5AEocqXkXq",
   "name": "Grow 4",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
   "system": {
     "description": "The character can tackle kaiju!",
     "powerSet": "Resize",

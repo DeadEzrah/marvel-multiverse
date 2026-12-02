@@ -2,7 +2,7 @@
   "_id": "7lgGWVhxbNObX6qt",
   "name": "Orders",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/hand-eye-black.webp",
   "system": {
     "description": "The character forces someone to follow a complex set of orders.",
     "powerSet": "Telepathy",
@@ -33,7 +33,9 @@
         }
       ]
     },
-    "effectProfiles": { "cast": "telepathy.command" },
+    "effectProfiles": {
+      "cast": "telepathy.command"
+    },
     "events": [
       {
         "id": "orders-requirements",

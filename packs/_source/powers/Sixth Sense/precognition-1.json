@@ -2,7 +2,7 @@
   "_id": "FstckWSfAHGeKgrv",
   "name": "Precognition 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-slit-orange.webp",
   "system": {
     "description": "The character can see the near future.",
     "powerSet": "Sixth Sense",

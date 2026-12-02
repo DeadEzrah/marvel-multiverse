@@ -2,7 +2,7 @@
   "_id": "Othed8thHWHpaI3o",
   "name": "Control Fog",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/lightning/bolts-forked-large-teal-purple.webp",
   "system": {
     "description": "The character can create or dispel a thick fog.",
     "powerSet": "Weather Control",

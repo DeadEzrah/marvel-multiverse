@@ -2,7 +2,7 @@
   "_id": "6xMTrUYWuhTRP3Jq",
   "name": "Telepathic Network",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
   "system": {
     "description": "The character can speak telepathically with a group of people.",
     "powerSet": "Telepathy",
@@ -20,7 +20,9 @@
       "maxTargetsPerRank": 5,
       "willing": true
     },
-    "effectProfiles": { "activation": "telepathy.link" },
+    "effectProfiles": {
+      "activation": "telepathy.link"
+    },
     "events": [
       {
         "id": "telepathic-network-requirements",

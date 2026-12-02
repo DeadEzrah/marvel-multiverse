@@ -2,7 +2,7 @@
   "_id": "CkqFsZADhKMOoezY",
   "name": "Teleport Together",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
   "system": {
     "description": "The character can teleport someone they are touching.",
     "powerSet": "Teleportation",

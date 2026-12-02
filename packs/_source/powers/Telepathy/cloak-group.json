@@ -2,7 +2,7 @@
   "_id": "6vBqlJymmuLoKMyk",
   "name": "Cloak Group",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
   "system": {
     "description": "The character mentally hides themselves and their friends.",
     "powerSet": "Telepathy",
@@ -22,7 +22,9 @@
       "concentrationStatus": "mentally-concealed",
       "concentrationStatusIncludesSource": true
     },
-    "effectProfiles": { "activation": "telepathy.mirage" },
+    "effectProfiles": {
+      "activation": "telepathy.mirage"
+    },
     "events": [
       {
         "id": "cloak-group-rules",

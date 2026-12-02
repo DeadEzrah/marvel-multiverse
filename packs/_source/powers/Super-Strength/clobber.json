@@ -2,7 +2,7 @@
   "_id": "dyJhq11QekwA3kIx",
   "name": "Clobber",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/fist/punch-dagger-curved-purple.webp",
   "system": {
     "description": "The character pummels their foe with enough force ot knock them flat.",
     "powerSet": "Super-Strength",

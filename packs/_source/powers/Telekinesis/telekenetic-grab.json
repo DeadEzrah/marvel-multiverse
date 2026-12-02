@@ -2,7 +2,7 @@
   "_id": "wXQmhsbKLoRIs1j3",
   "name": "Telekinetic Grab",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/control-influence-rally-purple.webp",
   "system": {
     "description": "The character can grab a foe with their mind.",
     "powerSet": "Telekinesis",

@@ -2,7 +2,7 @@
   "_id": "8UD0MCKM7dyfKwIQ",
   "name": "Understand Spoken Language",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/books/book-backed-wood-tan.webp",
   "system": {
     "description": "The character can get what someone is saying.",
     "powerSet": "Translation",
@@ -16,8 +16,13 @@
     "ability": "log",
     "targetNumber": 13,
     "attack": false,
-    "damage": { "enabled": false },
-    "translation": { "kind": "spoken-language", "permanentOnFantastic": true },
+    "damage": {
+      "enabled": false
+    },
+    "translation": {
+      "kind": "spoken-language",
+      "permanentOnFantastic": true
+    },
     "rollModifiers": [
       {
         "id": "related-language",
@@ -27,14 +32,20 @@
         "label": "Edge: knows another version of this spoken language"
       }
     ],
-    "effectProfiles": { "activation": "translation.comprehend" },
+    "effectProfiles": {
+      "activation": "translation.comprehend"
+    },
     "events": [
       {
         "id": "spoken-language-understood",
         "trigger": "source-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "spoken-language-record", "type": "manual", "label": "Record the spoken language understood for this use." }
+          {
+            "id": "spoken-language-record",
+            "type": "manual",
+            "label": "Record the spoken language understood for this use."
+          }
         ]
       },
       {
@@ -42,7 +53,11 @@
         "trigger": "source-fantastic-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "spoken-language-record-permanent", "type": "manual", "label": "Fantastic success: record permanent understanding and use of this spoken language." }
+          {
+            "id": "spoken-language-record-permanent",
+            "type": "manual",
+            "label": "Fantastic success: record permanent understanding and use of this spoken language."
+          }
         ]
       }
     ]

@@ -2,7 +2,7 @@
   "_id": "o5RpcWtwpi2LDW4X",
   "name": "Webtrapping",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-casting-caught-purple.webp",
   "system": {
     "description": "The character creates a giant web to trap those within it.",
     "powerSet": "Spider-Powers",

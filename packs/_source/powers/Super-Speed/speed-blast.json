@@ -2,7 +2,7 @@
   "_id": "iIdSnxWEbckUMfpE",
   "name": "Speed Blast",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/acceleration-speed-tech-blue.webp",
   "system": {
     "description": "The character fans their arms fast enough to blast a targes a a gust of air!",
     "powerSet": "Super-Speed",

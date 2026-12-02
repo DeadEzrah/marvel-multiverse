@@ -2,7 +2,7 @@
   "_id": "wLM3trea4fzYsw8Q",
   "name": "Rico-Shield",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/melee/shield-damaged-broken-orange.webp",
   "system": {
     "description": "The character ricochets their shield from target to target.",
     "powerSet": "Shield Bearer",

@@ -2,7 +2,7 @@
   "_id": "ZiB55TNRRltPNFLi",
   "name": "Postcognition 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-green.webp",
   "system": {
     "description": "The character knows what just happened.",
     "powerSet": "Sixth Sense",

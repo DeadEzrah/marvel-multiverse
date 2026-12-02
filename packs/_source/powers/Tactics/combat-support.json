@@ -2,7 +2,7 @@
   "_id": "n7LkZDiJaeOk3ChY",
   "name": "Combat Support",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/flags/banner-standard-purple.webp",
   "system": {
     "description": "The character gives a friend a hand.",
     "powerSet": "Tactics",

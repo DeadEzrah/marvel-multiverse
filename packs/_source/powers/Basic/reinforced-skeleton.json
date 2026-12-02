@@ -2,7 +2,7 @@
   "_id": "RBtcoWM0U10doVoW",
   "name": "Reinforced Skeleton",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/equipment/chest/vest-reinforced-leather.webp",
   "system": {
     "description": "The character's bones have been reinforced or replaced with a super-strong alloy or metal.",
     "powerSet": "Basic",

@@ -2,7 +2,7 @@
   "_id": "jF9aCTHubhJIXwkb",
   "name": "Animal Communication",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/commodities/tech/communications-dish-tan.webp",
   "system": {
     "description": "The character can communicate with a type of animal.",
     "powerSet": "Telepathy",
@@ -17,7 +17,9 @@
       "mode": "utility",
       "target": "optional"
     },
-    "effectProfiles": { "activation": "telepathy.animal" },
+    "effectProfiles": {
+      "activation": "telepathy.animal"
+    },
     "events": [
       {
         "id": "animal-communication-requirements",

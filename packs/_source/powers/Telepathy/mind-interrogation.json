@@ -2,7 +2,7 @@
   "_id": "IST753LyktCGARIi",
   "name": "Mind Interrogation",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-tendrils-web-purple.webp",
   "system": {
     "description": "The character can root through a target's mind.",
     "powerSet": "Telepathy",
@@ -27,7 +27,9 @@
         }
       ]
     },
-    "effectProfiles": { "cast": "telepathy.sense" },
+    "effectProfiles": {
+      "cast": "telepathy.sense"
+    },
     "events": [
       {
         "id": "mind-interrogation-link-reminder",

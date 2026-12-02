@@ -2,7 +2,7 @@
   "_id": "LZGpOUPnHc7wRNKe",
   "name": "Orchestra of Overkill",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/gun-pistol-brass.webp",
   "system": {
     "description": "The character conducts a symphony of shooting.",
     "powerSet": "Ranged Weapons",
@@ -54,7 +54,9 @@
             "statusId": "bleeding",
             "mode": "apply",
             "stacking": "none",
-            "duration": { "type": "manual" }
+            "duration": {
+              "type": "manual"
+            }
           }
         ]
       }

@@ -2,7 +2,7 @@
   "_id": "Ox3Tjne8x754MzIK",
   "name": "Mirage",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
   "system": {
     "description": "The character can make mirages appear in a target's mind.",
     "powerSet": "Telepathy",
@@ -18,7 +18,9 @@
       "target": "required",
       "maxTargets": 1
     },
-    "effectProfiles": { "activation": "telepathy.mirage" },
+    "effectProfiles": {
+      "activation": "telepathy.mirage"
+    },
     "events": [
       {
         "id": "mirage-rules",

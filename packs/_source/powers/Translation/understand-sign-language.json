@@ -2,7 +2,7 @@
   "_id": "gwPRnmAGd75Qlo3l",
   "name": "Understand Sign Language",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/books/book-tooled-green.webp",
   "system": {
     "description": "The character can get what someone is signing.",
     "powerSet": "Translation",
@@ -16,8 +16,13 @@
     "ability": "log",
     "targetNumber": 13,
     "attack": false,
-    "damage": { "enabled": false },
-    "translation": { "kind": "sign-language", "permanentOnFantastic": true },
+    "damage": {
+      "enabled": false
+    },
+    "translation": {
+      "kind": "sign-language",
+      "permanentOnFantastic": true
+    },
     "rollModifiers": [
       {
         "id": "related-language",
@@ -27,14 +32,20 @@
         "label": "Edge: knows another version of this sign language"
       }
     ],
-    "effectProfiles": { "activation": "translation.comprehend" },
+    "effectProfiles": {
+      "activation": "translation.comprehend"
+    },
     "events": [
       {
         "id": "sign-language-understood",
         "trigger": "source-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "sign-language-record", "type": "manual", "label": "Record the sign language understood for this use." }
+          {
+            "id": "sign-language-record",
+            "type": "manual",
+            "label": "Record the sign language understood for this use."
+          }
         ]
       },
       {
@@ -42,7 +53,11 @@
         "trigger": "source-fantastic-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "sign-language-record-permanent", "type": "manual", "label": "Fantastic success: record permanent understanding and use of this sign language." }
+          {
+            "id": "sign-language-record-permanent",
+            "type": "manual",
+            "label": "Fantastic success: record permanent understanding and use of this sign language."
+          }
         ]
       }
     ]

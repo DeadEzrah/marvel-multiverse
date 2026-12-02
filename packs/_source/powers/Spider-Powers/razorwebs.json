@@ -2,7 +2,7 @@
   "_id": "8b6b6w1QGZ5LUYJ7",
   "name": "Razorwebs",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-thin-red.webp",
   "system": {
     "description": "The character's webbing can cut!",
     "powerSet": "Spider-Powers",

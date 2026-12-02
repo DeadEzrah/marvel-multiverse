@@ -2,7 +2,7 @@
   "_id": "rYtGi1b1KbSc9JP6",
   "name": "Teleport 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/chevrons-down-yellow.webp",
   "system": {
     "description": "The character teleports someplace else.",
     "powerSet": "Teleportation",

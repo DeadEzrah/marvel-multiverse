@@ -2,7 +2,7 @@
   "_id": "2w1akyvVeKByYxYM",
   "name": "Speed Swim",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/acceleration-speed-tech-blue.webp",
   "system": {
     "description": "The character can swim faster than a dolphin!",
     "powerSet": "Super-Speed",

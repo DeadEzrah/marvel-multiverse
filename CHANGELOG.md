@@ -4,6 +4,12 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+### Added
+- Added `scripts/assign-power-icons.mjs`, which deterministically assigns themed icons from Foundry's bundled CC-licensed icon library to power records, using curated concept rules, name-token matching, element mapping, and power-set fallbacks.
+
+### Changed
+- Replaced the generic shared power icon on 233 compendium powers with themed Foundry core icons (fire, webs, shields, crosshairs, flight, and so on); the 151 powers that already had custom icons are untouched.
+
 ## [3.17.1] - 2026-12-02
 
 ### Fixed

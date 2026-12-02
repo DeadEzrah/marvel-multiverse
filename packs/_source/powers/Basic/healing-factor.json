@@ -2,7 +2,7 @@
   "_id": "w0JXTcF5QKfGbpYA",
   "name": "Healing Factor",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/nature/root-vine-caduceus-healing.webp",
   "system": {
     "description": "The character heals amazingly fast.",
     "powerSet": "Basic",

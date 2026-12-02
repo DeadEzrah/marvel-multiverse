@@ -2,7 +2,7 @@
   "_id": "PKoTFUXu1YHRKHN8",
   "name": "Teleport Blind",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/eyes/humanoid-single-blind.webp",
   "system": {
     "description": "The character teleports someplace new to them.",
     "powerSet": "Teleportation",

@@ -2,7 +2,7 @@
   "_id": "P7n1zCUzTaosWBS1",
   "name": "Sturdy 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/equipment/chest/breastplate-sculpted-blue.webp",
   "system": {
     "description": "The character has protection from physical damage.",
     "powerSet": "Basic",

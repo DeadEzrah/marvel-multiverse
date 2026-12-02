@@ -2,7 +2,7 @@
   "_id": "mXIb03zwBJSJ2IAW",
   "name": "Slow-Motion Shoot-Dodge",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/rifle-sniper-energy-gauss.webp",
   "system": {
     "description": "The character dives sideways, weapons blazing, hanging in midair for a split second.",
     "powerSet": "Ranged Weapons",

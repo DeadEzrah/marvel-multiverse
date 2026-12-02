@@ -2,7 +2,7 @@
   "_id": "YJHm4A0kJqEr2f6A",
   "name": "Jump 3",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-moving-blue.webp",
   "system": {
     "description": "The character can leap into the sky with a single bound.",
     "powerSet": "Spider-Powers",

@@ -2,7 +2,7 @@
   "_id": "uIJ1JmZb4EvA3mRv",
   "name": "Blink Defense",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/portal-vortex-orange.webp",
   "system": {
     "description": "The character teleports a short distance away.",
     "powerSet": "Teleportation",

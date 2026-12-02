@@ -2,7 +2,7 @@
   "_id": "909yho4GgMb4QRlE",
   "name": "Additional Limbs",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/symbols/star-inverted-yellow.webp",
   "system": {
     "description": "The character has extra limbs that can grab objects and attack foes.",
     "powerSet": "Basic",

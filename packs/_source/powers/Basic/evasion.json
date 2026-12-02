@@ -2,7 +2,7 @@
   "_id": "DEpW2tZg8a68twPH",
   "name": "Evasion",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "system": {
     "description": "The character can dodge fists quickly.",
     "powerSet": "Basic",

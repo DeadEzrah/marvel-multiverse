@@ -2,7 +2,7 @@
   "_id": "40tLCuK4uHYERhs3",
   "name": "Group Flight",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
   "system": {
     "description": "The character can carry others with them into the sky.",
     "powerSet": "Basic",

@@ -2,7 +2,7 @@
   "_id": "LITXsmWgnP5DJTGu",
   "name": "Detect Supers",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
   "system": {
     "description": "The character can sense super-powered people.",
     "powerSet": "Sixth Sense",

@@ -2,7 +2,7 @@
   "_id": "nUNd8X07l6V8s8Dj",
   "name": "Telekinetic Sphere",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/debuff-energy-snare-purple-pink.webp",
   "system": {
     "description": "The character can create a protective sphere with their mind.",
     "powerSet": "Telekinesis",

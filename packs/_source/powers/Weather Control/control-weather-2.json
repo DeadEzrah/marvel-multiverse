@@ -2,7 +2,7 @@
   "_id": "jz2nCbcHIvpy40DM",
   "name": "Control Weather 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/air/weather-clouds-sunlight.webp",
   "system": {
     "description": "The character can make it storm.",
     "powerSet": "Weather Control",

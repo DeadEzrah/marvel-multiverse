@@ -2,7 +2,7 @@
   "_id": "g74G4MepJ5yOxIec",
   "name": "Understand Body Language",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/unholy/strike-body-life-soul-purple.webp",
   "system": {
     "description": "The character can read how a person holds themself.",
     "powerSet": "Translation",
@@ -16,8 +16,13 @@
     "ability": "log",
     "targetNumber": 13,
     "attack": false,
-    "damage": { "enabled": false },
-    "translation": { "kind": "body-language", "permanentOnFantastic": true },
+    "damage": {
+      "enabled": false
+    },
+    "translation": {
+      "kind": "body-language",
+      "permanentOnFantastic": true
+    },
     "rollModifiers": [
       {
         "id": "related-language",
@@ -27,14 +32,20 @@
         "label": "Edge: knows another version of this culture's language"
       }
     ],
-    "effectProfiles": { "activation": "translation.comprehend" },
+    "effectProfiles": {
+      "activation": "translation.comprehend"
+    },
     "events": [
       {
         "id": "body-language-understood",
         "trigger": "source-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "body-language-record", "type": "manual", "label": "Record the body language understood for this use." }
+          {
+            "id": "body-language-record",
+            "type": "manual",
+            "label": "Record the body language understood for this use."
+          }
         ]
       },
       {
@@ -42,7 +53,11 @@
         "trigger": "source-fantastic-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "body-language-record-permanent", "type": "manual", "label": "Fantastic success: record permanent understanding and use of this body language." }
+          {
+            "id": "body-language-record-permanent",
+            "type": "manual",
+            "label": "Fantastic success: record permanent understanding and use of this body language."
+          }
         ]
       }
     ]

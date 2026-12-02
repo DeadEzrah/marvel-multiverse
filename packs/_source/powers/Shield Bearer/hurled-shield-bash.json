@@ -2,7 +2,7 @@
   "_id": "7dDgUbWjmIsdI6G8",
   "name": "Hurled Shield Bash",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-orange.webp",
   "system": {
     "description": "The character hurls their mighty shield at an enemy.",
     "powerSet": "Shield Bearer",

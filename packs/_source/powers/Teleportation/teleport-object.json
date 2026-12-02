@@ -2,7 +2,7 @@
   "_id": "nqWsBAIXvdT0fGUE",
   "name": "Teleport Object",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/movement/chevrons-down-yellow.webp",
   "system": {
     "description": "The character can teleport something else with them.",
     "powerSet": "Teleportation",

@@ -2,7 +2,7 @@
   "_id": "LF3gjytfeigeXwOJ",
   "name": "Shield Wall",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/defensive/shield-barrier-flaming-diamond-magenta.webp",
   "system": {
     "description": "The character stands like an impenetrable wall.",
     "powerSet": "Shield Bearer",

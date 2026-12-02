@@ -2,7 +2,7 @@
   "_id": "mCxCY7qZZw1XlEST",
   "name": "Dampen Power",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/debuff-chains-red.webp",
   "system": {
     "description": "The character tamps down another character's power.",
     "powerSet": "Power Control",

@@ -2,7 +2,7 @@
   "_id": "GF7lJpFuhHF2EpRS",
   "name": "Shield 3",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/defensive/shield-barrier-flaming-diamond-red.webp",
   "system": {
     "description": "The character's shield protects better than a tank.",
     "powerSet": "Shield Bearer",

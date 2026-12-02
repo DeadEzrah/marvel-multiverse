@@ -2,7 +2,7 @@
   "_id": "fACRzzePyGZk7Oj1",
   "name": "Telepathic Link",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/energy-stream-link-orange.webp",
   "system": {
     "description": "The character can speak with another telepathically.",
     "powerSet": "Telepathy",
@@ -19,7 +19,9 @@
     "targeting": {
       "defense": "vig"
     },
-    "effectProfiles": { "cast": "telepathy.link" },
+    "effectProfiles": {
+      "cast": "telepathy.link"
+    },
     "events": [
       {
         "id": "telepathic-link-requirements",

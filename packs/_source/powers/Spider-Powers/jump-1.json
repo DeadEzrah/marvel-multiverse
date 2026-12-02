@@ -2,7 +2,7 @@
   "_id": "7FP7kE6VVzbJYeCy",
   "name": "Jump 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-glowing-pink.webp",
   "system": {
     "description": "The character can leap about like a frog.",
     "powerSet": "Spider-Powers",

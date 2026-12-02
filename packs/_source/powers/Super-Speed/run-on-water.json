@@ -2,7 +2,7 @@
   "_id": "POmZq28ocIhnO6Hn",
   "name": "Run on Water",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/water/barrier-ice-water-cube.webp",
   "system": {
     "description": "The character has lightning-fast moves.",
     "powerSet": "Super-Speed",

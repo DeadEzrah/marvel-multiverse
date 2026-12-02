@@ -2,7 +2,7 @@
   "_id": "vzDUZpppmO6hT1W5",
   "name": "Control Weather 1",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/air/weather-clouds-snow.webp",
   "system": {
     "description": "The character can make it rain.",
     "powerSet": "Weather Control",

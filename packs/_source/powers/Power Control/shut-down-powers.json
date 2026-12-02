@@ -2,7 +2,7 @@
   "_id": "Hy1zEysfam1HDWSZ",
   "name": "Shut Down Powers",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/social/thumbs-down.webp",
   "system": {
     "description": "The character removes all of a target's powers!",
     "powerSet": "Power Control",

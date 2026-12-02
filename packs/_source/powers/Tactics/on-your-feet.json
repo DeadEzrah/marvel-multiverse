@@ -2,7 +2,7 @@
   "_id": "cyTvEpX8ksmKkRRJ",
   "name": "On Your Feet",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
   "system": {
     "description": "The character stands their friends on their feet.",
     "powerSet": "Tactics",

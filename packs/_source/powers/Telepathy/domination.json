@@ -2,7 +2,7 @@
   "_id": "iROA9RYQ5970rls2",
   "name": "Domination",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
   "system": {
     "description": "The character forces someone to follow their orders-permanently.",
     "powerSet": "Telepathy",
@@ -20,21 +20,62 @@
     "targeting": {
       "defense": "log",
       "prerequisites": [
-        { "type": "resource", "resource": "focus", "operator": "eq", "value": 0, "message": "Domination requires the target to have 0 Focus." },
-        { "type": "source-link", "itemName": "Telepathic Link", "message": "Domination requires an active Telepathic Link with the target." }
+        {
+          "type": "resource",
+          "resource": "focus",
+          "operator": "eq",
+          "value": 0,
+          "message": "Domination requires the target to have 0 Focus."
+        },
+        {
+          "type": "source-link",
+          "itemName": "Telepathic Link",
+          "message": "Domination requires an active Telepathic Link with the target."
+        }
       ]
     },
-    "effectProfiles": { "cast": "telepathy.command" },
+    "effectProfiles": {
+      "cast": "telepathy.command"
+    },
     "events": [
-      { "id": "domination-declared", "trigger": "action-declared", "recipient": "source", "outcomes": [
-        { "id": "domination-prerequisite-reminder", "type": "manual", "label": "This initial Logic check has Trouble." }
-      ] },
-      { "id": "domination-success", "trigger": "target-hit", "recipient": "target", "outcomes": [
-        { "id": "domination-resistance-reminder", "type": "manual", "label": "Record this roll result as the permanent domination's resistance TN. Harmful orders permit a Logic resistance check; self-harm grants Edge, or double Edge if Heroic." }
-      ] },
-      { "id": "domination-fantastic", "trigger": "target-fantastic-hit", "recipient": "source", "outcomes": [
-        { "id": "domination-fantastic-reminder", "type": "future-roll-modifier", "mode": "edge", "count": 1, "label": "Fantastic Domination: Edge against this target" }
-      ] }
+      {
+        "id": "domination-declared",
+        "trigger": "action-declared",
+        "recipient": "source",
+        "outcomes": [
+          {
+            "id": "domination-prerequisite-reminder",
+            "type": "manual",
+            "label": "This initial Logic check has Trouble."
+          }
+        ]
+      },
+      {
+        "id": "domination-success",
+        "trigger": "target-hit",
+        "recipient": "target",
+        "outcomes": [
+          {
+            "id": "domination-resistance-reminder",
+            "type": "manual",
+            "label": "Record this roll result as the permanent domination's resistance TN. Harmful orders permit a Logic resistance check; self-harm grants Edge, or double Edge if Heroic."
+          }
+        ]
+      },
+      {
+        "id": "domination-fantastic",
+        "trigger": "target-fantastic-hit",
+        "recipient": "source",
+        "outcomes": [
+          {
+            "id": "domination-fantastic-reminder",
+            "type": "future-roll-modifier",
+            "mode": "edge",
+            "count": 1,
+            "label": "Fantastic Domination: Edge against this target"
+          }
+        ]
+      }
     ]
   },
   "flags": {},

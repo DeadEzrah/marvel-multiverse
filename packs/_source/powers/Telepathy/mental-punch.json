@@ -2,7 +2,7 @@
   "_id": "gqEPne2OBGlUEjf4",
   "name": "Mental Punch",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/fire/elemental-creature-horse.webp",
   "system": {
     "description": "The character can blast a foe's mind in melee.",
     "powerSet": "Telepathy",
@@ -38,7 +38,10 @@
             "statusId": "stunned",
             "mode": "apply",
             "stacking": "none",
-            "duration": { "type": "rounds", "value": 1 }
+            "duration": {
+              "type": "rounds",
+              "value": 1
+            }
           }
         ]
       }

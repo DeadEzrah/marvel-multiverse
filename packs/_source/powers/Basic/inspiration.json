@@ -2,7 +2,7 @@
   "_id": "2R91cvYJiOvcpkgy",
   "name": "Inspiration",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/flags/banner-green.webp",
   "system": {
     "description": "The character's words inspire their allies.",
     "powerSet": "Basic",

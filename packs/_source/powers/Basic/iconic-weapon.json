@@ -2,7 +2,7 @@
   "_id": "fignqKXlBvAnD4xy",
   "name": "Iconic Weapon",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
   "system": {
     "description": "The character owns a unique and powerful signature weapon.",
     "powerSet": "Basic",

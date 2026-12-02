@@ -2,7 +2,7 @@
   "_id": "aXtJVLJTC69Hk3Hb",
   "name": "Shield 4",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp",
   "system": {
     "description": "The character's shield protects like a concrete barrier.",
     "powerSet": "Shield Bearer",

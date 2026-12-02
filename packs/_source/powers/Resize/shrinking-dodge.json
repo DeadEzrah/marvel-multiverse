@@ -2,7 +2,7 @@
   "_id": "AgfTMeLAADgDBA6K",
   "name": "Shrinking Dodge",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/voodoo-doll-pain-damage-yellow.webp",
   "system": {
     "description": "The character shrinks to avoid an attack.",
     "powerSet": "Resize",

@@ -2,7 +2,7 @@
   "_id": "LawMsb09eUEiG8FE",
   "name": "Shield Bash",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/water/barrier-ice-shield.webp",
   "system": {
     "description": "The character bashes a foe with their shield.",
     "powerSet": "Shield Bearer",

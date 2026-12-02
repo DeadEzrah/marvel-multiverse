@@ -2,7 +2,7 @@
   "_id": "oWfZhXcWwdBn3bA8",
   "name": "Information Upload",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/hand-eye-pink.webp",
   "system": {
     "description": "The character can transmit loads of information straight into another's mind.",
     "powerSet": "Telepathy",
@@ -18,7 +18,9 @@
       "target": "required",
       "maxTargets": 1
     },
-    "effectProfiles": { "activation": "telepathy.memory" },
+    "effectProfiles": {
+      "activation": "telepathy.memory"
+    },
     "events": [
       {
         "id": "information-upload-requirements",

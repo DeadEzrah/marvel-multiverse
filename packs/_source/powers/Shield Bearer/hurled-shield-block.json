@@ -2,7 +2,7 @@
   "_id": "327efF8NUh544gW0",
   "name": "Hurled Shield Block",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
   "system": {
     "description": "The character hurls their mighty shield to protect an ally from an attack.",
     "powerSet": "Shield Bearer",

@@ -2,7 +2,7 @@
   "_id": "491xrGpqoQAbGdGo",
   "name": "Dance of Death",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/rifle-assault-heavy.webp",
   "system": {
     "description": "The character spins about, shooting at every enemy around them.",
     "powerSet": "Ranged Weapons",
@@ -54,7 +54,9 @@
             "statusId": "bleeding",
             "mode": "apply",
             "stacking": "none",
-            "duration": { "type": "manual" }
+            "duration": {
+              "type": "manual"
+            }
           }
         ]
       }

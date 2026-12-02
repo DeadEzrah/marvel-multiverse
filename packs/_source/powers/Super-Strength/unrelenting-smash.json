@@ -2,7 +2,7 @@
   "_id": "XzTh6gejjmBpBDJk",
   "name": "Unrelenting Smash",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/fist/punch-dagger-curved-purple.webp",
   "system": {
     "description": "The character smashes everything in reach.",
     "powerSet": "Super-Strength",

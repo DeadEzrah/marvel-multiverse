@@ -2,7 +2,7 @@
   "_id": "vvAff82Tqkg2SS1q",
   "name": "Accuracy 4",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
   "system": {
     "description": "The character can out-target almost anyone.",
     "powerSet": "Basic",

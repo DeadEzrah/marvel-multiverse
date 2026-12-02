@@ -2,7 +2,7 @@
   "_id": "NsZQLqH4WzCq0lux",
   "name": "Animal Bond",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/staves/staff-animal-bull.webp",
   "system": {
     "description": "The character can communicate with an animal friend.",
     "powerSet": "Telepathy",
@@ -19,7 +19,9 @@
       "maxTargets": 1,
       "willing": true
     },
-    "effectProfiles": { "activation": "telepathy.animal" },
+    "effectProfiles": {
+      "activation": "telepathy.animal"
+    },
     "events": [
       {
         "id": "animal-bond-requirements",

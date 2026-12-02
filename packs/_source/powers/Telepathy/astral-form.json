@@ -2,7 +2,7 @@
   "_id": "PFBiZRmjgWY9PxMK",
   "name": "Astral Form",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/commodities/tech/platform-spring.webp",
   "system": {
     "description": "The character can enter the Astral Plane.",
     "powerSet": "Telepathy",

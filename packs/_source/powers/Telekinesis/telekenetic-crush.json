@@ -2,7 +2,7 @@
   "_id": "8elilDtJsBDU3gBl",
   "name": "Telekinetic Crush",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/buff-strength-muscle-damage-red.webp",
   "system": {
     "description": "The character can grab a foe with their mind.",
     "powerSet": "Telekinesis",

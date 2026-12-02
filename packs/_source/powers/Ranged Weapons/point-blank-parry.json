@@ -2,7 +2,7 @@
   "_id": "wFTyQv5mjVnEk97k",
   "name": "Point-Blank Parry",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
   "system": {
     "description": "When the enemy steps in, the character lets loose.",
     "powerSet": "Ranged Weapons",

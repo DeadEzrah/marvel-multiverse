@@ -2,7 +2,7 @@
   "_id": "ody1G0sSPcvPumiu",
   "name": "Disguise",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/symbols/cog-orange-red.webp",
   "system": {
     "description": "The character appears to be someone else.",
     "powerSet": "Basic",

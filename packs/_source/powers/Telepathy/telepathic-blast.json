@@ -2,7 +2,7 @@
   "_id": "addyb3GrdpUqjB1J",
   "name": "Telepathic Blast",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/weapons/guns/rifle-energy-blaster.webp",
   "system": {
     "description": "The character can mentally blast a foe's mind.",
     "powerSet": "Telepathy",
@@ -36,7 +36,10 @@
             "statusId": "stunned",
             "mode": "apply",
             "stacking": "none",
-            "duration": { "type": "rounds", "value": 1 }
+            "duration": {
+              "type": "rounds",
+              "value": 1
+            }
           }
         ]
       }

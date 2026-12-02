@@ -2,7 +2,7 @@
   "_id": "KleJpemhmxJs6r7b",
   "name": "Accuracy 2",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/targeting/crosshair-hex-red.webp",
   "system": {
     "description": "The character is a sharpshooter.",
     "powerSet": "Basic",

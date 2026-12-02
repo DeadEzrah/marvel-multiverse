@@ -2,7 +2,7 @@
   "_id": "eibjarClZ2FAwEl8",
   "name": "Shield Deflection",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/melee/shield-block-bash-blue.webp",
   "system": {
     "description": "The character uses their shield to deflect attacks.",
     "powerSet": "Shield Bearer",

@@ -2,7 +2,7 @@
   "_id": "j9lS4vUptRActg2k",
   "name": "Operations Center",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/flags/banner-flag-white.webp",
   "system": {
     "description": "The character directs their allies in combat.",
     "powerSet": "Tactics",

@@ -2,7 +2,7 @@
   "_id": "U9a1HC2Pyw10QB6D",
   "name": "Webgliding",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/webs/web-spider-caught-hand-purple.webp",
   "system": {
     "description": "The character can glide through the air on their webbing.",
     "powerSet": "Spider-Powers",

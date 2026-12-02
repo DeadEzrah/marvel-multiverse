@@ -2,7 +2,7 @@
   "_id": "18oT9RRXIGyZnSiY",
   "name": "Understand Code",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/sundries/books/book-symbol-spiral-silver-blue.webp",
   "system": {
     "description": "The character can figure out any kind of code.",
     "powerSet": "Translation",
@@ -16,8 +16,13 @@
     "ability": "log",
     "targetNumber": 13,
     "attack": false,
-    "damage": { "enabled": false },
-    "translation": { "kind": "code", "permanentOnFantastic": true },
+    "damage": {
+      "enabled": false
+    },
+    "translation": {
+      "kind": "code",
+      "permanentOnFantastic": true
+    },
     "rollModifiers": [
       {
         "id": "related-language",
@@ -27,14 +32,20 @@
         "label": "Edge: knows another version of the code's base language"
       }
     ],
-    "effectProfiles": { "activation": "translation.comprehend" },
+    "effectProfiles": {
+      "activation": "translation.comprehend"
+    },
     "events": [
       {
         "id": "code-understood",
         "trigger": "source-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "code-record", "type": "manual", "label": "Record the code understood for this use." }
+          {
+            "id": "code-record",
+            "type": "manual",
+            "label": "Record the code understood for this use."
+          }
         ]
       },
       {
@@ -42,7 +53,11 @@
         "trigger": "source-fantastic-success",
         "recipient": "source",
         "outcomes": [
-          { "id": "code-record-permanent", "type": "manual", "label": "Fantastic success: record permanent understanding and use of this code." }
+          {
+            "id": "code-record-permanent",
+            "type": "manual",
+            "label": "Fantastic success: record permanent understanding and use of this code."
+          }
         ]
       }
     ]

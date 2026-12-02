@@ -2,7 +2,7 @@
   "_id": "nnmvCBn8OGU03QvH",
   "name": "Swipe Power",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/creatures/claws/claw-bear-paw-swipe-brown.webp",
   "system": {
     "description": "The character removes a target's power and takes it for their own!",
     "powerSet": "Power Control",

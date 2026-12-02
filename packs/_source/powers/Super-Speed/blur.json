@@ -2,7 +2,7 @@
   "_id": "H3W9CEnugIldggLw",
   "name": "Blur",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/skills/movement/arrow-down-pink.webp",
   "system": {
     "description": "The character moves like a blur!",
     "powerSet": "Super-Speed",

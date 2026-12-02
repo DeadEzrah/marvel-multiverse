@@ -2,7 +2,7 @@
   "_id": "lbIak9xp5RO0clFP",
   "name": "ESP",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
   "system": {
     "description": "The character can sense the presence of others.",
     "powerSet": "Telepathy",
@@ -22,7 +22,9 @@
       "range": 100,
       "rangeScaling": "rank"
     },
-    "effectProfiles": { "cast": "telepathy.sense" },
+    "effectProfiles": {
+      "cast": "telepathy.sense"
+    },
     "events": [
       {
         "id": "esp-resisting-targets-reminder",

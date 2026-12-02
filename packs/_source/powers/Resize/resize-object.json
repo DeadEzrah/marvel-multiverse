@@ -2,7 +2,7 @@
   "_id": "fIYIWtQcvFzwnjNg",
   "name": "Resize Object",
   "type": "power",
-  "img": "systems/marvel-multiverse/icons/super-powers.svg",
+  "img": "icons/magic/control/debuff-energy-hold-yellow.webp",
   "system": {
     "description": "The character can change the size of an object within reach.",
     "powerSet": "Resize",
