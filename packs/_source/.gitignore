@@ -4,6 +4,8 @@
 !.gitignore
 !destructibles/
 !destructibles/**
+!starter-adventures/
+!starter-adventures/**
 # Expansion power scaffolds (canonical sources; unpacker churn stays ignored)
 !powers/
 !powers/Stunts/

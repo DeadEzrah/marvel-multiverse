@@ -1,0 +1,108 @@
+{
+  "_id": "6hf1QOxSPS2mxhZi",
+  "_key": "!journal!6hf1QOxSPS2mxhZi",
+  "name": "Last Stop - Campaign Guide: Rank 2 to 6",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "pages": [
+    {
+      "_id": "Ww3hqwnHkcZqh6tr",
+      "name": "1. Start Here",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Start Here: Your First Campaign</h1><p>This is an original Narrator guide. It connects a homegrown opening to a separately published adventure, then offers original directions for continuing. It is not official campaign or advancement guidance.</p><h2>One sentence pitch</h2><p>A team of new heroes investigates a disrupted subway signal, discovers a network hunting unusual technology, and grows from local protectors into heroes able to confront a far-reaching threat.</p><h2>What you need</h2><ul><li>Your Marvel Multiverse core rules and rank-2 character sheets.</li><li><strong>Last Stop: Signal Lost - Narrator</strong> and <strong>Player Briefing</strong> for the first session.</li><li>Marvel's free <a href=\"https://cdn.marvel.com/u/prod/marvel/i/pdf/MMRPG_Enter-Hydra_20230918.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Enter: Hydra PDF</a>, or the <a href=\"https://app.demiplane.com/nexus/marvelrpg/sources/enter-hydra\" target=\"_blank\" rel=\"noopener noreferrer\">Demiplane reader</a>. Consult the original for its complete adventure and profiles; this guide does not reproduce them.</li></ul><h2>Your first session, step by step</h2><ol><li>Ask each player why their hero cares about the neighborhood, and how they know one other hero. Agree the group starts at rank 2 and can eventually reach rank 6, subject to each character's rank cap.</li><li>Open the subway Narrator journal. Import the player briefing, grant players Observer permission, and share it; do not share the Narrator journal.</li><li>Read the opening aloud, ask each hero what they do, and keep the four rescue groups and train clock visible to yourself.</li><li>Use normal system checks only when a result is uncertain. Explain stakes before rolling. Use the story clock as pressure, not a substitute for the game rules.</li><li>End when the train and people are safe or the consequences are clear. Ask each player what their hero wants to investigate next. Write down names, choices, and unresolved consequences.</li></ol><p><strong>Prep note:</strong> The official adventure recommends 3-6 heroes at rank 3-4. Advance the group to rank 3 before running it, or deliberately adjust its opponents and challenges for rank 2 using the core rules. Do not assume it is balanced unchanged for a rank-2 party.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!6hf1QOxSPS2mxhZi.Ww3hqwnHkcZqh6tr"
+    },
+    {
+      "_id": "gglU83fJz6leWEhp",
+      "name": "2. Rank 2 to 3 - Local Heroes",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Rank 2 to 3: Local Heroes</h1><p><strong>Suggested pace:</strong> one to three sessions, including Last Stop. The group controls the pace; this is a proposal, not a required number of sessions.</p><h2>Episode A: Last Stop</h2><p>Run the subway rescue. The signal relay or an anonymous buyer provides a lead only if it follows from play. If the crew or relay escapes, the lead might instead be a witness or a partial transmission.</p><h2>Episode B: The Missing Shipment</h2><p>A second relay is due at a research lab. A worried employee asks the heroes to protect the shipment while a broker tries to claim it. Ask players to choose between escorting it, investigating the buyer, or preparing the lab. Reveal the broker's plan through questioning, observation, or intercepted communications; don't require one specific roll or clue.</p><p><strong>Complication:</strong> a frightened courier believes the heroes are stealing the package. They can be reassured. If fighting begins, choose existing appropriately ranked actors and use the core rules rather than assuming the scene's difficulty.</p><p><strong>Resolution:</strong> the team protects the shipment, traces it, or learns from the loss. A contact can introduce an organization seeking similar research, providing a bridge to the published adventure without changing its plot.</p><h2>Milestone</h2><p>When the team completes the local rescue and resolves the shipment lead—or reaches an equivalent satisfying turning point—discuss advancing to rank 3 between sessions. A failed operation can still be a meaningful milestone if the group agrees.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!6hf1QOxSPS2mxhZi.gglU83fJz6leWEhp"
+    },
+    {
+      "_id": "NLBI8cmscACYi1if",
+      "name": "3. Rank 3 to 4 - Enter Hydra",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Rank 3 to 4: A Wider Threat</h1><p><strong>Official adventure:</strong> <a href=\"https://cdn.marvel.com/u/prod/marvel/i/pdf/MMRPG_Enter-Hydra_20230918.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Enter: Hydra, free PDF from Marvel</a>. Marvel describes it as an introductory adventure for 3-6 characters of rank 3-4. Use the PDF for its scenes, opponents, and exact rules; this journal is an original companion, not a replacement for the source.</p><h2>Connect it to your team</h2><p>Between sessions, have the research contact from the previous episode introduce the heroes to a response team. Let the official adventure's opening happen as written, or use that contact to explain why your particular heroes are called. No earlier clue is mandatory: if the relay was lost, an eyewitness or a recovered message can make the introduction instead.</p><h2>Run it confidently</h2><ol><li>Read the full adventure before the session and note each scene's goal, likely opposition, and what the heroes can learn.</li><li>Prepare the actors from the source or your existing library. Confirm their ranks and capabilities; use the PDF as the authority, not the subway encounter's actors.</li><li>Start with the players' objective, then ask what they try. Follow the published material and the players' choices rather than assuming a single solution.</li><li>Use the system to roll, select targets before an attack starts, and apply or undo outcomes as needed. Review any manual reminders and adjudicate unautomated effects.</li></ol><h2>Milestone</h2><p>After the published adventure and any immediate aftermath have reached a satisfying conclusion, consider rank 4. Ask each player what changed about their hero, allies, or responsibilities.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!6hf1QOxSPS2mxhZi.NLBI8cmscACYi1if"
+    },
+    {
+      "_id": "WTJVYQVCDktPGHDI",
+      "name": "4. Rank 4 to 6 - Campaign Arcs",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Rank 4 to 6: Build on Their Choices</h1><p>These are original campaign outlines, not published scenarios or automatic rules. Aim for two to four sessions per arc if that feels right; milestones are a table decision, not an XP schedule.</p><h2>Arc 1: Citywide Signal (rank 4 to 5)</h2><p><strong>Situation:</strong> a network of stolen relays begins interfering with emergency communications across several neighborhoods. The same buyer may be involved, if that fits your group's previous choices.</p><ol><li><strong>Investigate:</strong> an emergency dispatcher and a local engineer each have a different piece of the picture. Either can lead the team to a relay site.</li><li><strong>Divide the danger:</strong> two sites activate at once. Let heroes recruit allies, split up, or invent a way to handle both. Track the consequences of their choice without assuming either site must fail.</li><li><strong>Confront:</strong> the broker offers to disable the network in exchange for immunity. Decide what the broker actually controls and let the heroes negotiate, investigate, or intervene.</li></ol><p><strong>Milestone to rank 5:</strong> the citywide threat is resolved or transformed into a new situation the group understands. Success or a costly compromise can both count.</p><h2>Arc 2: Beyond the Signal (rank 5 to 6)</h2><p><strong>Situation:</strong> the signal was answered from beyond Earth. An arriving vessel believes Earth holds a dangerous device and demands it back; local authorities have incomplete information.</p><ol><li><strong>First contact:</strong> give the heroes an opportunity to speak with the visitors and hear their concerns before combat begins.</li><li><strong>Discover:</strong> the device's true origin has two independent leads, such as a ship log and an expert witness. Either can reveal that destroying it has consequences.</li><li><strong>Decide:</strong> an escalating deadline forces a choice: negotiate custody, stabilize the device, relocate it, or propose another solution. Set consequences based on the heroes' actions rather than a fixed ending.</li></ol><p><strong>Milestone to rank 6:</strong> the group reaches a decisive resolution to the off-world crisis and agrees that cosmic-scale stories fit their campaign. Rank 6 is an optional destination, not a requirement for every character or campaign.</p><h2>Preparing each session</h2><p>Write one urgent problem, two or three useful people or clues, one complication, and a consequence for delay. Reuse existing Foundry scenes where suitable. Select foes and hazards using the rulebook and actual party capabilities; no fixed challenge numbers are implied here.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!6hf1QOxSPS2mxhZi.WTJVYQVCDktPGHDI"
+    },
+    {
+      "_id": "aPhFKYAb4ZPtQ9ud",
+      "name": "5. Advancing a Character",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Advancing a Character</h1><p>Published rules use Narrator-and-group milestones rather than a fixed number of fights. Discuss a character's rank cap and how quickly the group wants to advance. Advancement normally happens between sessions, although a dramatic in-session change may fit the story. Read <a href=\"https://roll20.net/compendium/marvel616/Gaining%20Ranks\" target=\"_blank\" rel=\"noopener noreferrer\">Gaining Ranks</a> and consult your core rulebook for the complete rank table, limits, and prerequisites.</p><h2>Practical checklist at each milestone</h2><ol><li>Agree the next rank and confirm that it does not exceed the character's rank cap. Start with a copy or export of the character if you want an easy reference.</li><li>In Foundry, open the character sheet and change the standard <strong>Rank</strong> value by one. The system recalculates some rank-dependent values, including damage multipliers; verify the sheet after the update.</li><li>Use the rulebook's new-rank totals and applicable limits to update ability scores, powers, and traits. Check prerequisites and power-set restrictions. Do not assume changing the rank field automatically grants or selects these.</li><li>Review derived defenses, Health, Focus, damage multipliers, Karma, and any rank-dependent powers against the rules and the sheet. Adjust current resources as the table and rules require; do not silently assume they refill.</li><li>Test one ordinary roll and one relevant power with the Narrator. Confirm targets, Focus costs, effects, and any manual steps before the next session.</li><li>Record the milestone and one story change: a new ally, obligation, technique, or relationship. Repeat at each agreed milestone: 2 to 3, 3 to 4, 4 to 5, and 5 to 6.</li></ol><p>Exact later-rank totals and choices must come from the rulebook. A power can require manual adjudication even when its roll or damage is automated; the 90 pending expansion placeholders are not ready to use.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!6hf1QOxSPS2mxhZi.aPhFKYAb4ZPtQ9ud"
+    }
+  ]
+}

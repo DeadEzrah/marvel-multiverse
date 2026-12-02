@@ -10,7 +10,7 @@ This maintained fork provides character and item sheets, Marvel dice, action wor
 
 | Component | Current target |
 |---|---|
-| Marvel Multiverse system | 3.17.3 |
+| Marvel Multiverse system | 3.17.4 |
 | Foundry VTT | 12-14; verified on 14.365 |
 | Primary branch | [`main`](https://github.com/DeadEzrah/marvel-multiverse/tree/main) |
 | Issue tracker | [GitHub issues](https://github.com/DeadEzrah/marvel-multiverse/issues) |
@@ -56,6 +56,12 @@ The public Character Library contains only original, generic, or redistribution-
 The **Destructible Objects** Actor compendium provides neutral, unlinked NPC token profiles for walls and doors, street objects, vehicles, and large structure sections. Import a profile, place its token, and target it with ordinary attacks; Health, Damage Reduction, defenses, token bars, and damage application use the same workflow as every other NPC.
 
 The supplied durability values are editable Narrator-ready starting points, not a replacement for an official ruling. Destroying a token does not automatically delete Foundry Wall or Tile documents, trigger a collapse, or create debris. The Narrator should hide or remove matching scene geometry when appropriate.
+
+## Starter Adventure
+
+The GM-only **Starter Adventures (Narrator)** journal compendium includes the original *Last Stop: Signal Lost* rescue, a player briefing, and a rank 2–6 campaign guide. Import the journals into your world from the compendium. The imported journals default to no player access: grant players Observer permission on the player briefing only, leaving the Narrator and campaign journals private.
+
+The subway scene and optional clock require the separately installed Marvel Encounter Framework and Marvel Encounter Packs; otherwise use a suitable scene and track the clock manually. The guide links to Marvel's free *Enter: Hydra* PDF rather than redistributing it. That adventure recommends rank 3–4 characters; the original starter begins at rank 2.
 
 ## Quick Actions HUD
 

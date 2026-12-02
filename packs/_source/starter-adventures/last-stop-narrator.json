@@ -1,0 +1,89 @@
+{
+  "_id": "ojjt3OGnItZvtJOx",
+  "_key": "!journal!ojjt3OGnItZvtJOx",
+  "name": "Last Stop: Signal Lost - Narrator",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "pages": [
+    {
+      "_id": "lF4KCKuhBzlMgOcd",
+      "name": "1. Preparation",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Last Stop: Signal Lost</h1><p><strong>Narrator only.</strong> Original adventure; not an adaptation of or reproduction from an official Marvel adventure. Designed for one session of roughly 60-90 minutes; scale obstacles and opposition to the heroes and table.</p><h2>Premise</h2><p>A crew trying to steal an experimental signal relay has jammed the station controls. Their leader thinks a timed diversion will keep responders away; the crew did not expect an occupied train to enter the affected tunnel. The heroes can rescue passengers, negotiate with the crew, restore communications, or use another reasonable plan. Failure should create a new complication, not end the session.</p><h2>Before play</h2><ol><li>Open <strong>Subway Station Attack</strong> in your Scenes directory (activate it through Marvel Encounter Framework first if it has not been created). Do not activate it until your group is ready.</li><li>Place heroes and any opponents you choose. This adventure does not include stat blocks or automatically spawn this crew; select existing actors appropriate to the party or run the crew narratively.</li><li>In the Marvel Encounter Framework dashboard, optionally activate <strong>Subway Station Attack</strong>. It provides a four-step <em>Clear the Platform</em> objective and a six-step <em>Incoming Train</em> clock.</li><li>Import the <strong>Player Briefing</strong> from the Starter Adventures compendium, grant players Observer permission on the imported journal, and share it. Narrator notes are private by default.</li></ol><h2>Rules at the table</h2><p>Choose difficulties and consequences using your rulebook and the heroes' capabilities. Let players describe approaches; call for checks only when the outcome is uncertain. Use the system's normal rolls, damage, conditions, and Focus controls. This journal does not add automated rules, set target numbers, or assume a Fantastic result automatically succeeds.</p><p><strong>Continue the campaign:</strong> <strong>Campaign Guide: Rank 2 to 6</strong>, including the official free Enter: Hydra link and advancement checklist.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!ojjt3OGnItZvtJOx.lF4KCKuhBzlMgOcd"
+    },
+    {
+      "_id": "f8likTwchCl8mJPf",
+      "name": "2. Opening and rescue",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Opening: A Station Goes Quiet</h1><p>Read or paraphrase: <em>The departure board freezes. A burst of static replaces the announcement, then the platform lights dim. A station employee waves from the far side of the crowd: \"The next train isn't answering, and the signal room is locked!\"</em></p><h2>Four groups to help</h2><p>Use the encounter's four-step objective as a simple visual tracker. Advance it once when the heroes meaningfully secure each group, by evacuation, protection in place, or another credible solution. Do this manually in the dashboard; the adventure does not automate rescue credit.</p><ol><li><strong>Turnstiles:</strong> commuters are bottlenecked at the exit. Organizing a calm flow or opening another route helps.</li><li><strong>Platform edge:</strong> an injured passenger and a friend need a safe path away from the track.</li><li><strong>Access lift:</strong> a family is stranded by a stalled lift. Repair, alternate access, or a safe carry can work.</li><li><strong>Service door:</strong> a station employee is trapped behind a jammed door near the controls.</li></ol><p>Allow teamwork and creative powers. A setback can cost time, split the party, or put a group in a new position; avoid declaring civilians harmed without giving heroes an opportunity to intervene.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!ojjt3OGnItZvtJOx.f8likTwchCl8mJPf"
+    },
+    {
+      "_id": "5wEGbvu6FmX9Pyvs",
+      "name": "3. Signal room and clock",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>The Signal Room</h1><p>The crew's portable jammer is connected to a stolen relay case beside the station control panel. Three flexible roles are enough: a nervous lookout, a technician carrying the case, and the crew leader. Choose a suitable number and strength of actors for your party. They want the relay, not civilian casualties; the technician may cooperate if shown the danger or offered a safe exit.</p><h2>Possible approaches</h2><ul><li><strong>Talk:</strong> persuade the crew to disconnect the jammer or buy time while another hero reaches the panel.</li><li><strong>Technical:</strong> disconnect or isolate the jammer and contact the train operator. A setback may draw attention or require an alternate route rather than destroy the controls.</li><li><strong>Physical:</strong> secure the relay and move the crew away from the panel. Use normal combat rules if fighting breaks out.</li><li><strong>Creative:</strong> communication, movement, or protective powers may solve part of the crisis. Judge the actual power's rules and limitations.</li></ul><h2>Incoming Train: 0-6</h2><p>If the encounter is active, its clock advances by one at each combat round end. Outside combat, advance it manually when a significant attempt or delay warrants it; avoid counting the same interval twice. At 4 the framework changes the phase to <em>Power Failure</em>; at 6 it changes to <em>Tunnel Crisis</em>. The phase names do not automatically carry out the story consequences below.</p><ul><li><strong>0-3:</strong> station systems flicker; people can still move through most exits.</li><li><strong>4-5:</strong> the lights fail and the controls become harder to access. Describe the change and let the heroes respond; apply only rules you determine are appropriate.</li><li><strong>6:</strong> the train reaches the danger point. Give the heroes a clear final opportunity to warn, stop, divert, or protect it. Adjudicate the outcome; do not assume the framework stops or crashes the train.</li></ul><p>Once the train is safely stopped or warned, stop advancing the clock. If you have enabled the encounter's round trigger, manage combat/clock advancement accordingly; the journal does not switch that trigger off.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!ojjt3OGnItZvtJOx.5wEGbvu6FmX9Pyvs"
+    },
+    {
+      "_id": "M21rT8d5OR7Wp63z",
+      "name": "4. Resolution and follow-up",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Resolution</h1><p>When the train is safe and the four groups have been accounted for, describe the rescue, allow the crew to surrender or escape according to play, and ask each hero how they help afterward. A partial success can leave a damaged station or a missing relay without negating the lives saved. If the crew escapes, the technician can leave a clue without forcing a particular next adventure.</p><h2>Loose ends</h2><ul><li>The relay bears a maintenance label from a research facility. Who ordered it moved?</li><li>The technician received conflicting instructions from an anonymous buyer.</li><li>A passenger recorded a strange transmission just before the jammer activated.</li></ul><h2>Narrator checklist</h2><ul><li>Confirm the train and civilians are accounted for.</li><li>Record consequences and any lead the players want to follow.</li><li>End or reset the encounter only when appropriate for your world; resetting can affect encounter state.</li></ul>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!ojjt3OGnItZvtJOx.M21rT8d5OR7Wp63z"
+    }
+  ]
+}

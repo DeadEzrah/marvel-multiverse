@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.17.4] - 2026-12-02
+
+### Added
+- Added a GM-only Starter Adventures journal compendium containing the original Last Stop rescue, player briefing, and rank 2–6 campaign guide, with a link to Marvel's free Enter: Hydra PDF.
+
 ## [3.17.3] - 2026-12-02
 
 ### Changed

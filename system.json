@@ -25,7 +25,7 @@
             "thumbnail": "systems/marvel-multiverse/ui/official/mmrpg-setup-thumbnail.png"
         }
     ],
-    "version": "3.17.3",
+    "version": "3.17.4",
     "compatibility": {
         "minimum": 12,
         "verified": "14.365"
@@ -150,6 +150,19 @@
             "type": "Actor",
             "private": false,
             "flags": {}
+        },
+        {
+            "name": "starter-adventures",
+            "label": "Starter Adventures (Narrator)",
+            "system": "marvel-multiverse",
+            "path": "packs/starter-adventures",
+            "type": "JournalEntry",
+            "private": true,
+            "ownership": {
+                "PLAYER": "NONE",
+                "ASSISTANT": "OWNER"
+            },
+            "flags": {}
         }
     ],
     "packFolders": [
@@ -164,13 +177,14 @@
                 "occupations",
                 "items",
                 "powers",
-                "destructibles"
+                "destructibles",
+                "starter-adventures"
             ]
         }
     ],
     "socket": true,
     "manifest": "https://raw.githubusercontent.com/DeadEzrah/marvel-multiverse/main/system.json",
-    "download": "https://github.com/DeadEzrah/marvel-multiverse/releases/download/release-3.17.3/marvel-multiverse-3.17.3.zip",
+    "download": "https://github.com/DeadEzrah/marvel-multiverse/releases/download/release-3.17.4/marvel-multiverse-3.17.4.zip",
     "background": "systems/marvel-multiverse/ui/official/mmrpg-background.webp",
     "grid": {
         "distance": 5,

@@ -1,0 +1,32 @@
+{
+  "_id": "VQe38mPmEojF0jZO",
+  "_key": "!journal!VQe38mPmEojF0jZO",
+  "name": "Last Stop: Signal Lost - Player Briefing",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "pages": [
+    {
+      "_id": "UcTPyUT6OTMWbNSz",
+      "name": "The Call",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<h1>Last Stop: Signal Lost</h1><p><em>An original one-session subway rescue for Marvel Multiverse heroes.</em></p><p>Rush hour stops without warning. A station announcement cuts off, the lights flicker, and a crowd begins to push toward a single working exit. Someone has jammed the emergency signal while a train approaches the platform.</p><p>Your heroes are nearby when a station employee calls for help. Get people to safety, discover who is interfering with the signal, and stop a bad situation from becoming a disaster.</p><h2>What your heroes know</h2><ul><li>A train is approaching, but the station cannot contact its operator.</li><li>People are scattered across the platform and need help getting out.</li><li>The station has emergency controls, but access may be obstructed.</li></ul><p>Tell the Narrator how your hero reaches the station and what they do first. There are several ways to help; combat is not the only solution.</p>"
+      },
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_key": "!journal.pages!VQe38mPmEojF0jZO.UcTPyUT6OTMWbNSz"
+    }
+  ]
+}
