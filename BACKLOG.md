@@ -13,7 +13,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Remove only tracked test actors/messages and restore the original 108 actors and 123 messages.
 - [x] Pass 336 automated tests, full build, and lint (zero errors; one existing unused-variable warning).
 - [ ] Complete the every-power and two-client player/GM permission/socket matrices; representative gates do not certify every game rule.
-- [ ] Investigate target-state/range revalidation after dialog confirmation, without silently changing captured targets.
+- [x] Recheck captured targets' defense, eligibility, prerequisites, Focus limits, range, separation, and line of sight after dialog confirmation; cancel before spending Focus if invalid, without silently changing targets.
+- [ ] Live-check post-dialog target revalidation, including deleted tokens and asynchronous multi-client changes.
 - [ ] Clean up the existing 1,698 unknown live effect-profile references and finish external visual gates.
 
 ## Power Family Follow-up (3.18.0)

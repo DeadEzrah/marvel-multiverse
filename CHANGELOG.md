@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.23.0] - 2026-12-02
+
+### Fixed
+- Action rolls recheck captured targets after the configuration dialog and cancel before spending Focus if their defense or eligibility changed, or if range, line of sight, or other target requirements no longer pass. Changing the user's selected targets still requires reopening the action.
+
 ## [3.22.0] - 2026-12-02
 
 ### Fixed

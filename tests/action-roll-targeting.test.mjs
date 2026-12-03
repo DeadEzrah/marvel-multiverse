@@ -4,12 +4,67 @@ import assert from "node:assert/strict";
 const {
   applyPostAttackDefensivePowers,
   buildActionRollRequest,
+  requestRoll,
   expireTargetDefensiveRollModifiers,
   resolveActorEffectRollModifiers,
   resolveDefensiveTargetResults,
   resolveTargetDefensiveRollModifiers,
   resolveTargetingConfig
 } = await import("../lib/services/action-roll.mjs");
+
+test("roll confirmation rechecks captured targets before spending Focus without retargeting", async () => {
+  const previous = { game: globalThis.game, foundry: globalThis.foundry, canvas: globalThis.canvas, ui: globalThis.ui, CONFIG: globalThis.CONFIG };
+  try {
+    for (const change of ["range", "defense", "sight", "prerequisite", "retarget"]) {
+      const sourceActor = {
+        uuid: "Actor.source", name: "Source",
+        system: { abilities: { mle: { value: 3 } }, focus: { value: 20 } },
+        items: [], effects: [],
+        async update() { throw new Error("Focus must not be spent for changed targets"); },
+      };
+      const targetActor = { uuid: "Actor.target", name: "Target", system: { abilities: { mle: { defense: 13 } } }, statuses: new Set(["prone"]) };
+      const sourceToken = { x: 0, y: 0, width: 1, height: 1, actor: sourceActor };
+      const target = { x: 100, y: 0, width: 1, height: 1, actor: targetActor };
+      const replacement = { x: 100, y: 0, width: 1, height: 1, actor: { ...targetActor, uuid: "Actor.other" } };
+      let rolls = 0;
+      class TestRoll {
+        constructor() { rolls += 1; this.total = 15; this.dice = []; this._evaluated = true; }
+      }
+      let blockedSight = false;
+      globalThis.CONFIG = { Dice: { MarvelMultiverseRoll: TestRoll }, Canvas: { polygonBackends: { sight: { testCollision: () => blockedSight } } } };
+      globalThis.canvas = { grid: { size: 100 } };
+      globalThis.ui = { notifications: { warn() {}, error() {} } };
+      globalThis.game = { user: { targets: new Set([target]) }, settings: { get: () => false } };
+      globalThis.foundry = { applications: { api: { DialogV2: {
+        async wait() {
+          if (change === "range") target.x = 500;
+          if (change === "defense") targetActor.system.abilities.mle.defense = 15;
+          if (change === "sight") blockedSight = true;
+          if (change === "prerequisite") targetActor.statuses.clear();
+          if (change === "retarget") globalThis.game.user.targets = new Set([replacement]);
+          return { confirmed: true };
+        },
+      } } } };
+      const source = {
+        name: "Test attack", type: "power",
+        system: { ability: "mle", attack: true, attackTarget: "mle", cost: change === "retarget" ? "" : "5 Focus", targeting: { required: true, count: 1, range: 2, requiresLineOfSight: true, prerequisites: [{ type: "status", value: "prone" }] } },
+      };
+      const result = await requestRoll({ actor: sourceActor, token: sourceToken, source, postMessage: false, effectsEnabled: false });
+      if (change === "retarget") {
+        assert.equal(result.cancelled, false);
+        assert.equal(result.request.target.actorUuid, "Actor.target");
+        assert.equal(rolls, 1);
+      } else {
+        assert.equal(result.error, "target-state-changed", change);
+        assert.equal(result.cancelled, true);
+        assert.equal(sourceActor.system.focus.value, 20);
+        assert.equal(rolls, 0);
+      }
+    }
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
 
 function luckModifierEffect(overrides = {}) {
   return {
