@@ -58,6 +58,7 @@ See [POWER-CHECKS.md](./POWER-CHECKS.md) for the source-identified power invento
   - 2026-12-02, installed 3.34.0: a player-authored Keep Moving card targeting a GM-owned unlinked token raised an unhandled permission error when the player clicked Apply; the condition remained. The GM applied and undid the same outcome via the API, restoring the original effect ID. Temporary fixtures and onboarding message were removed and baseline counts restored.
   - 2026-12-02, installed 3.37.0: repeated the GM-owned unlinked-token case. The player's actual chat buttons reported permission denials for Apply and Undo without changing the condition or losing the pending undo transaction. The GM's rendered buttons were invoked programmatically on the hidden GM page: Apply removed stunned and Undo restored its original effect ID and persisted the undone transaction on both clients. This verifies handlers, not physical GM UI clicks; other conditions and broader combinations remain to be checked. All disposable fixtures and the onboarding message were removed, restoring baseline document counts.
 - [ ] Verify remaining power families individually; do not infer mechanics from unverified expansion candidates.
+  - The 90 pending Secret Wars expansion candidates are deferred at the user's request; they remain blocked from activation and are not part of the current verification queue.
 
 ## Next Session
 
