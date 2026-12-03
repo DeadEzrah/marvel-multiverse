@@ -56,6 +56,8 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
    where offered. A condition may require a hit, Fantastic success, or damage actually
    dealt; follow the power's trigger rather than assuming every hit causes it. If some
    outcomes fail, a warning identifies the failure even if others were applied.
+   For conditions on a recipient you do not own, ask the GM to apply or undo the
+   outcome. If an update fails, inspect the recipient before retrying.
 6. To reverse an action, use the appropriate separate controls: **Undo Damage**,
    **Undo Power Outcomes** or condition undo, and **Refund Focus**. Undo Damage alone
    does not reverse the other parts of an action. Newly removed conditions retain their

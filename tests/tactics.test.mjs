@@ -250,6 +250,60 @@ test("Keep Moving reports failed condition removal without recording a false tra
   }
 });
 
+test("condition outcomes handle recipient permissions and deletion failures without losing partial work", async () => {
+  const previous = { game: globalThis.game, fromUuidSync: globalThis.fromUuidSync };
+  const source = { uuid: "Actor.source", documentName: "Actor", isOwner: true };
+  const target = {
+    uuid: "Scene.test.Token.ally.Actor.synthetic", documentName: "Actor", isOwner: false,
+    effects: [{ id: "stun", statuses: new Set(["stunned"]) }],
+    async deleteEmbeddedDocuments() { throw new Error("Permission denied"); },
+  };
+  const message = {
+    isOwner: true,
+    flags: { "marvel-multiverse": { rollContext: { actorUuid: source.uuid, targetUuids: [target.uuid] } } },
+    getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+    async update(payload) { this.flags = structuredClone(payload.flags); },
+  };
+  globalThis.game = { user: { id: "player", isGM: false }, settings: { get: () => false } };
+  globalThis.fromUuidSync = (uuid) => uuid === target.uuid ? target : uuid === source.uuid ? source : null;
+  const options = { item: powers["keep-moving.json"], eventIds: ["keep-moving-recovery"], triggers: ["action-declared"] };
+  try {
+    const denied = await applyPowerOutcomes(message, options);
+    assert.equal(denied.success, false);
+    assert.equal(denied.issues.filter((issue) => issue.code === "EVENT_RECIPIENT_PERMISSION_DENIED").length, 2);
+    assert.equal(message.flags["marvel-multiverse"].resolution, undefined);
+    assert.equal(target.effects.length, 1);
+
+    target.isOwner = true;
+    const partial = await applyPowerOutcomes(message, options);
+    assert.equal(partial.issues.some((issue) => issue.reason === "condition-update-failed"), true);
+    assert.equal(partial.applied.length, 1);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions.length, 1);
+    assert.equal(target.effects.length, 1);
+
+    target.deleteEmbeddedDocuments = async () => { target.effects.length = 0; };
+    const applied = await applyPowerOutcomes(message, options);
+    assert.equal(applied.applied.some((entry) => entry.removedEffectIds.includes("stun")), true);
+    target.isOwner = false;
+    const undo = await undoPowerOutcomes(message);
+    assert.equal(undo.success, false);
+    assert.equal(undo.issues.some((issue) => issue.code === "EVENT_UNDO_RECIPIENT_PERMISSION_DENIED"), true);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions.find((entry) => entry.removedEffectIds.includes("stun")).undone, false);
+    assert.equal(target.effects.length, 0);
+    globalThis.game.user.isGM = true;
+    target.createEmbeddedDocuments = async () => { throw new Error("Permission changed"); };
+    const failedRestore = await undoPowerOutcomes(message);
+    assert.equal(failedRestore.success, false);
+    assert.equal(failedRestore.issues.some((issue) => issue.code === "EVENT_UNDO_RESTORE_INCOMPLETE"), true);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions.find((entry) => entry.removedEffectIds.includes("stun")).undone, false);
+    target.createEmbeddedDocuments = async (_type, data) => { target.effects.push(...data); return data; };
+    assert.equal((await undoPowerOutcomes(message)).success, true);
+    assert.equal(target.effects[0]._id, "stun");
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
 test("Keep Moving restores the original condition safely and persists undo", async () => {
   const previousGame = globalThis.game;
   const previousFromUuidSync = globalThis.fromUuidSync;

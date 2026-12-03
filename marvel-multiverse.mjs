@@ -2116,7 +2116,7 @@ class ChatMessageMarvel extends ChatMessage {
       }
       return;
     }
-    ui.notifications.warn(result?.issues?.[0]?.message || game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesApplyFailed") || "No power outcomes could be applied.");
+    ui.notifications.warn(result?.issues?.map((issue) => issue.message).filter(Boolean).join(" ") || game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesApplyFailed") || "No power outcomes could be applied.");
   }
 
   async _handleUndoPowerOutcomes(message, button) {
@@ -2126,7 +2126,7 @@ class ChatMessageMarvel extends ChatMessage {
       ui.notifications.info(game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesUndone") || "Power outcomes undone.");
       return;
     }
-    ui.notifications.warn(result?.issues?.[0]?.message || game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesUndoFailed") || "Nothing to undo.");
+    ui.notifications.warn(result?.issues?.map((issue) => issue.message).filter(Boolean).join(" ") || game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesUndoFailed") || "Nothing to undo.");
   }
 
   _renderConsumedFutureRollModifierActions(html) {

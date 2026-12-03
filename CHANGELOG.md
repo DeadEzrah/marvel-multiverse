@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.37.0] - 2026-12-02
+
+### Fixed
+- Applying or undoing condition outcomes now checks recipient permissions, reports document errors, and preserves pending undo transactions for retry. Players can ask the GM to operate outcomes for recipients they do not own.
+
 ## [3.36.0] - 2026-12-02
 
 ### Fixed
