@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 globalThis.game = {
+  user: { id: "gm", isGM: true },
   settings: {
     get: () => false
   }

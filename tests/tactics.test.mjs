@@ -7,7 +7,7 @@ const {
   grantFutureRollModifier,
   resolveFutureRollModifiers,
 } = await import("../lib/services/future-roll-modifiers.mjs");
-const { applyPowerOutcomes, validatePowerEvents } = await import("../lib/services/power-events.mjs");
+const { applyPowerOutcomes, undoPowerOutcomes, validatePowerEvents } = await import("../lib/services/power-events.mjs");
 
 async function loadPower(fileName) {
   const url = new URL(`../packs/_source/powers/Tactics/${fileName}`, import.meta.url);
@@ -146,6 +146,87 @@ test("Keep Moving reports failed condition removal without recording a false tra
     assert.equal(failed.success, false);
     assert.equal(failed.applied.length, 0);
     assert.equal(flags.resolution.eventTransactions.length, 1);
+  } finally {
+    globalThis.game = previousGame;
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
+});
+
+test("Keep Moving restores the original condition safely and persists undo", async () => {
+  const previousGame = globalThis.game;
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  const original = { _id: "stun1", name: "Stunned by blast", statuses: ["stunned"], flags: { custom: { source: "blast" } } };
+  const effects = [structuredClone(original)];
+  const actor = {
+    uuid: "Actor.ally", documentName: "Actor", effects,
+    async deleteEmbeddedDocuments(_type, ids) {
+      for (const id of ids) effects.splice(effects.findIndex((effect) => effect._id === id), 1);
+    },
+    async createEmbeddedDocuments(_type, data, options) {
+      assert.equal(options.keepId, true);
+      effects.push(...structuredClone(data));
+      return data;
+    },
+  };
+  const flags = { rollContext: { actorUuid: "Actor.source", targetUuids: [actor.uuid] } };
+  const message = {
+    getFlag: (_scope, key) => key ? flags[key] : flags,
+    async update(payload) { Object.assign(flags, structuredClone(payload.flags["marvel-multiverse"])); },
+  };
+  globalThis.game = { user: { id: "gm", isGM: true }, settings: { get: () => false } };
+  globalThis.fromUuidSync = (uuid) => uuid === actor.uuid ? actor : null;
+  try {
+    const item = powers["keep-moving.json"];
+    const applied = await applyPowerOutcomes(message, { item, eventIds: ["keep-moving-recovery"], triggers: ["action-declared"] });
+    assert.equal(applied.success, true);
+    assert.equal(effects.length, 0);
+    effects.push({ _id: "new-stun", statuses: ["stunned"] });
+    const conflict = await undoPowerOutcomes(message);
+    assert.equal(conflict.success, false);
+    assert.equal(conflict.issues.some((issue) => issue.code === "EVENT_UNDO_STATUS_CONFLICT"), true);
+    assert.equal(flags.resolution.eventTransactions.find((entry) => entry.removedEffectIds.length).undone, false);
+    effects.splice(0, 1);
+    const undone = await undoPowerOutcomes(message);
+    assert.equal(undone.success, true);
+    assert.deepEqual(effects, [original]);
+    assert.equal(flags.resolution.eventTransactions.every((entry) => entry.undone), true);
+    assert.equal((await undoPowerOutcomes(message)).success, false);
+  } finally {
+    globalThis.game = previousGame;
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
+});
+
+test("legacy removal transactions without snapshots cannot claim a successful undo", async () => {
+  const previousGame = globalThis.game;
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  const flags = { resolution: { eventTransactions: [{ id: "old", outcomeType: "remove-status", targetActorUuid: "Actor.ally", removedEffectIds: ["old-effect"], undone: false }] } };
+  const message = { getFlag: (_scope, key) => key ? flags[key] : flags, async update() {} };
+  globalThis.game = { user: { id: "gm", isGM: true } };
+  globalThis.fromUuidSync = () => ({ documentName: "Actor" });
+  try {
+    const result = await undoPowerOutcomes(message);
+    assert.equal(result.success, false);
+    assert.equal(result.issues[0].code, "EVENT_UNDO_SNAPSHOT_MISSING");
+    assert.equal(flags.resolution.eventTransactions[0].undone, false);
+  } finally {
+    globalThis.game = previousGame;
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
+});
+
+test("players without message or actor permission cannot undo power outcomes", async () => {
+  const previousGame = globalThis.game;
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  const flags = { rollContext: { actorUuid: "Actor.source" }, resolution: { eventTransactions: [{ id: "transaction", undone: false }] } };
+  const message = { isOwner: false, getFlag: (_scope, key) => key ? flags[key] : flags, async update() { throw new Error("unauthorized update"); } };
+  globalThis.game = { user: { id: "player", isGM: false } };
+  globalThis.fromUuidSync = () => ({ documentName: "Actor", isOwner: false });
+  try {
+    const result = await undoPowerOutcomes(message);
+    assert.equal(result.success, false);
+    assert.equal(result.issues[0].code, "EVENT_UNDO_PERMISSION_DENIED");
+    assert.equal(flags.resolution.eventTransactions[0].undone, false);
   } finally {
     globalThis.game = previousGame;
     globalThis.fromUuidSync = previousFromUuidSync;

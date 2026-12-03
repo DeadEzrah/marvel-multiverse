@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.19.0] - 2026-12-02
+
+### Fixed
+- Power-outcome undo restores newly removed condition effects, including their original IDs and metadata. Conflicting conditions and older transactions without saved snapshots warn instead of silently claiming success; undo also checks message/actor permissions.
+
 ## [3.18.0] - 2026-12-02
 
 ### Fixed

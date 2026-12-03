@@ -49,7 +49,9 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
    outcomes fail, a warning identifies the failure even if others were applied.
 6. To reverse an action, use the appropriate separate controls: **Undo Damage**,
    **Undo Power Outcomes** or condition undo, and **Refund Focus**. Undo Damage alone
-   does not reverse the other parts of an action.
+   does not reverse the other parts of an action. Newly removed conditions retain their
+   original effects for undo; a conflicting reapplication or an older transaction
+   without a saved effect requires manual resolution.
 
 Pending expansion candidates cannot execute. Subjective or unsupported effects remain
 manual reminders. Optional opposed-roll comparison is unverified automation, not a

@@ -21,7 +21,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
 - [ ] Tactics: resolve the Operations Center duration discrepancy between its concentration metadata and its one-turn effect before changing expiration behavior.
-- [ ] Power-event undo does not recreate conditions removed by a remove-status outcome; do not rely on Undo Power Outcomes to restore removed conditions until a safe restoration workflow is implemented.
+- [x] Power-event undo restores newly removed condition effects from saved snapshots, preserving IDs and rejecting conflicting reapplications. Older transactions lacking snapshots warn and require manual restoration.
+- [ ] Live-test condition removal and undo with a GM and a player on separate clients, including unlinked-token actors.
 - [ ] Verify remaining power families individually; do not infer mechanics from unverified expansion candidates.
 
 ## Next Session
