@@ -2109,7 +2109,11 @@ class ChatMessageMarvel extends ChatMessage {
     const result = await applyPowerOutcomes(message, { item });
     if (result?.success) {
       button.textContent = game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesApplied") || "Power Outcomes Applied";
-      ui.notifications.info(game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesApplied") || "Power outcomes applied.");
+      if (result.issues?.length) {
+        ui.notifications.warn(result.issues.map((issue) => issue.message).filter(Boolean).join(" "));
+      } else {
+        ui.notifications.info(game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesApplied") || "Power outcomes applied.");
+      }
       return;
     }
     ui.notifications.warn(result?.issues?.[0]?.message || game.i18n.localize("MARVEL_MULTIVERSE.PowerOutcomesApplyFailed") || "No power outcomes could be applied.");

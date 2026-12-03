@@ -45,7 +45,8 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
    not extra automatic Fantastic multipliers.
 5. Apply eligible conditions or other structured events with **Apply Power Outcomes**
    where offered. A condition may require a hit, Fantastic success, or damage actually
-   dealt; follow the power's trigger rather than assuming every hit causes it.
+   dealt; follow the power's trigger rather than assuming every hit causes it. If some
+   outcomes fail, a warning identifies the failure even if others were applied.
 6. To reverse an action, use the appropriate separate controls: **Undo Damage**,
    **Undo Power Outcomes** or condition undo, and **Refund Focus**. Undo Damage alone
    does not reverse the other parts of an action.

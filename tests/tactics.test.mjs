@@ -7,7 +7,7 @@ const {
   grantFutureRollModifier,
   resolveFutureRollModifiers,
 } = await import("../lib/services/future-roll-modifiers.mjs");
-const { validatePowerEvents } = await import("../lib/services/power-events.mjs");
+const { applyPowerOutcomes, validatePowerEvents } = await import("../lib/services/power-events.mjs");
 
 async function loadPower(fileName) {
   const url = new URL(`../packs/_source/powers/Tactics/${fileName}`, import.meta.url);
@@ -107,6 +107,49 @@ test("condition-response powers mutate only the selected allies", () => {
   assert.equal(powers["on-your-feet.json"].system.events[0].outcomes[0].statusId, "prone");
   assert.equal(powers["hit-the-dirt.json"].system.events[0].outcomes[0].statusId, "prone");
   assert.equal(powers["scatter.json"].system.events[0].outcomes[0].statusId, "prone");
+});
+
+test("Keep Moving reports failed condition removal without recording a false transaction", async () => {
+  const previousGame = globalThis.game;
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  const target = {
+    uuid: "Actor.ally",
+    documentName: "Actor",
+    effects: [{ id: "stunned-effect", statuses: new Set(["stunned"]) }],
+  };
+  const item = powers["keep-moving.json"];
+  const flags = { rollContext: { actorUuid: "Actor.source", targetUuids: [target.uuid] } };
+  const message = {
+    getFlag: (_scope, key) => key ? flags[key] : flags,
+    async update(payload) { Object.assign(flags, structuredClone(payload.flags["marvel-multiverse"])); },
+  };
+  globalThis.game = { user: { id: "gm", isGM: true }, settings: { get: () => false } };
+  globalThis.fromUuidSync = (uuid) => uuid === target.uuid ? target : null;
+  try {
+    const result = await applyPowerOutcomes(message, {
+      item,
+      eventIds: ["keep-moving-recovery"],
+      triggers: ["action-declared"],
+    });
+    assert.equal(result.issues.some((issue) => issue.code === "EVENT_OUTCOME_APPLY_FAILED"
+      && issue.reason === "actor-unsupported"), true);
+    assert.equal(result.applied.some((entry) => entry.outcomeType === "remove-status"
+      && entry.removedEffectIds.includes("stunned-effect")), false);
+    assert.equal(flags.resolution.eventTransactions.length, 1);
+    const onlyStunned = structuredClone(item);
+    onlyStunned.system.events[0].outcomes = [onlyStunned.system.events[0].outcomes[1]];
+    const failed = await applyPowerOutcomes(message, {
+      item: onlyStunned,
+      eventIds: ["keep-moving-recovery"],
+      triggers: ["action-declared"],
+    });
+    assert.equal(failed.success, false);
+    assert.equal(failed.applied.length, 0);
+    assert.equal(flags.resolution.eventTransactions.length, 1);
+  } finally {
+    globalThis.game = previousGame;
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
 });
 
 test("unsupported Tactics rules remain explicit structured boundaries", () => {

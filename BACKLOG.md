@@ -16,6 +16,14 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [ ] Investigate target-state/range revalidation after dialog confirmation, without silently changing captured targets.
 - [ ] Clean up the existing 1,698 unknown live effect-profile references and finish external visual gates.
 
+## Power Family Follow-up (3.18.0)
+
+- [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
+- [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
+- [ ] Tactics: resolve the Operations Center duration discrepancy between its concentration metadata and its one-turn effect before changing expiration behavior.
+- [ ] Power-event undo does not recreate conditions removed by a remove-status outcome; do not rely on Undo Power Outcomes to restore removed conditions until a safe restoration workflow is implemented.
+- [ ] Verify remaining power families individually; do not infer mechanics from unverified expansion candidates.
+
 ## Next Session
 
 - [x] Live-gate **Memory Blip** against a valid target.

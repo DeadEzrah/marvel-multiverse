@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.18.0] - 2026-12-02
+
+### Fixed
+- Prevent failed power outcomes from being recorded as applied; report failures even when other outcomes succeed. Tactics condition removal now reports an unsupported recipient instead of claiming the condition was removed.
+
 ## [3.17.4] - 2026-12-02
 
 ### Added
