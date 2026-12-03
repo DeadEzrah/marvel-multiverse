@@ -4,6 +4,12 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.33.0] - 2026-12-02
+
+### Fixed
+- Concentration cleanup detects markers and owned statuses that remain after an attempted deletion, keeping their state available for retry.
+- Maintained Region lookup or deletion failures are reported and preserve concentration for retry; deleting one maintained Region also cleans up any other linked Regions. Optional visual cleanup errors do not prevent rules cleanup.
+
 ## [3.32.0] - 2026-12-02
 
 ### Fixed

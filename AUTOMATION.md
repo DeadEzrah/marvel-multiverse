@@ -293,6 +293,11 @@ outcomes are rolled back; inspect and manually undo any outcomes reported as inc
 Concentration marker creation must be confirmed before concentration is recorded as
 active; inspect the character and any statuses identified in a cleanup warning before retrying.
 If the marker cannot be removed, concentration remains active for cleanup retry.
+When the actor's effects are observable, cleanup also checks that a deleted marker or
+owned status is actually gone. Region lookup or deletion failures likewise preserve
+concentration for retry; inspect the Region and resolve access before ending it again.
+Already-removed Regions are treated as cleaned up. A cosmetic Sequencer failure is
+logged but does not prevent rules cleanup.
 If a concentration-owned status cannot be applied to every selected recipient, the
 start fails and earlier statuses are removed where possible. Failed status cleanup
 is reported and requires recovery before retrying.

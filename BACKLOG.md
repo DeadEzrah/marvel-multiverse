@@ -31,6 +31,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Reject unconfirmed concentration markers and clean up newly created statuses when possible; report cleanup failures.
 - [x] Concentration-owned status creation reports failures and rolls back partial multi-target creation; removal failures preserve concentration for retry.
 - [x] Concentration marker deletion failures are reported without falsely marking concentration ended; already-removed markers can be retried.
+- [x] Detect no-op marker and concentration-owned status deletion when the actor's effects are observable; preserve state for retry.
+- [x] Report maintained Region lookup and deletion failures, retry incomplete cleanup, and remove other linked Regions when a maintained Region is deleted.
 - [ ] Live-check concentration cleanup failure and retry across GM/player clients, including marker deletion and unlinked actors.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
 - [x] Tactics: Operations Center's Edge expires at the source's next turn or when concentration ends; movement-action breaks remain a Narrator decision.

@@ -189,6 +189,7 @@ test("linked and unlinked source tokens end maintained concentration through the
     canvas: globalThis.canvas,
     Hooks: globalThis.Hooks,
     ui: globalThis.ui,
+    fromUuid: globalThis.fromUuid,
   };
   globalThis.Hooks = { callAll() {} };
   globalThis.ui = { notifications: { warn() {} } };
@@ -221,7 +222,9 @@ test("linked and unlinked source tokens end maintained concentration through the
         },
       };
       const sourceToken = { uuid: tokenUuid, actor, x: 0, y: 0, width: 1, height: 1 };
-      const region = { uuid: regionUuid, shapes: [{ x: 6000, y: 50 }], async delete() {} };
+      let regionPresent = true;
+      const region = { uuid: regionUuid, shapes: [{ x: 6000, y: 50 }], async delete() { regionPresent = false; } };
+      globalThis.fromUuid = async (uuid) => uuid === regionUuid && regionPresent ? region : null;
       globalThis.canvas = {
         grid: { size: 100, measurePath: () => ({ distance: 6000 }) },
         scene: { grid: { distance: 1 }, regions: [region] },
@@ -237,6 +240,7 @@ test("linked and unlinked source tokens end maintained concentration through the
     globalThis.canvas = previous.canvas;
     globalThis.Hooks = previous.Hooks;
     globalThis.ui = previous.ui;
+    globalThis.fromUuid = previous.fromUuid;
   }
 });
 
@@ -250,7 +254,7 @@ test("maintained zone replacement and end remove Regions and undo concentration 
   const deletedEffects = [];
   const regions = new Map(["one", "two"].map((id) => [
     `Scene.test.Region.${id}`,
-    { async delete() { deletedRegions.push(id); } },
+    { async delete() { deletedRegions.push(id); regions.delete(`Scene.test.Region.${id}`); } },
   ]));
   const target = {
     uuid: "Actor.target",
@@ -316,6 +320,32 @@ test("maintained zone replacement and end remove Regions and undo concentration 
     globalThis.fromUuid = previous.fromUuid;
     globalThis.fromUuidSync = previous.fromUuidSync;
     globalThis.Hooks = previous.Hooks;
+  }
+});
+
+test("deleting a maintained area cleans up any other concentration Regions", async () => {
+  const previous = { game: globalThis.game, canvas: globalThis.canvas, fromUuid: globalThis.fromUuid, Hooks: globalThis.Hooks };
+  const removed = "Scene.test.Region.removed";
+  const other = "Scene.test.Region.other";
+  const actor = {
+    uuid: "Actor.source",
+    flags: { "marvel-multiverse": { concentration: {
+      active: true, regionUuids: [removed, other], areaMaintenance: { regionUuid: removed },
+    } } },
+  };
+  let otherPresent = true;
+  const otherRegion = { async delete() { otherPresent = false; } };
+  globalThis.game = { user: { id: "gm", isGM: true }, users: { activeGM: { id: "gm" } }, actors: [actor] };
+  globalThis.canvas = { tokens: { placeables: [] } };
+  globalThis.fromUuid = async (uuid) => uuid === other && otherPresent ? otherRegion : null;
+  globalThis.Hooks = { callAll() {} };
+  try {
+    const result = await handleConcentrationAreaBoundaryChange({ uuid: removed }, { deleted: true });
+    assert.equal(result.result.success, true);
+    assert.equal(otherPresent, false);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
+  } finally {
+    Object.assign(globalThis, previous);
   }
 });
 
@@ -426,6 +456,11 @@ test("concentration keeps status cleanup pending when a recipient is unavailable
     assert.equal(source.flags["marvel-multiverse"].concentration.active, true);
     assert.equal(source.markerDeleted, undefined);
     available = true;
+    target.deleteEmbeddedDocuments = async () => {};
+    const unconfirmed = await endConcentration(source);
+    assert.equal(unconfirmed.issues[0].code, "CONCENTRATION_STATUS_CLEANUP_FAILED");
+    assert.equal(source.flags["marvel-multiverse"].concentration.active, true);
+    target.deleteEmbeddedDocuments = async (_type, ids) => { for (const id of ids) effects.delete(id); };
     assert.equal((await endConcentration(source)).success, true);
     assert.equal(effects.size, 0);
     assert.equal(source.markerDeleted, true);
@@ -454,14 +489,55 @@ test("concentration marker cleanup failure preserves state for retry", async () 
     result = await endConcentration(actor);
     assert.equal(result.success, false);
     assert.equal(effects.has("marker"), true);
+    actor.deleteEmbeddedDocuments = async () => {};
+    result = await endConcentration(actor);
+    assert.equal(result.issues[0].code, "CONCENTRATION_MARKER_CLEANUP_FAILED");
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, true);
     actor.deleteEmbeddedDocuments = async (_type, ids) => { for (const id of ids) effects.delete(id); };
     assert.equal((await endConcentration(actor)).success, true);
     assert.equal(effects.size, 0);
     assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
-    assert.equal(warnings.length, 2);
+    assert.equal(warnings.length, 3);
     actor.flags["marvel-multiverse"].concentration = { active: true, effectId: "already-removed" };
     actor.deleteEmbeddedDocuments = undefined;
     assert.equal((await endConcentration(actor)).success, true);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
+test("region cleanup failures preserve concentration for retry without blocking on optional visuals", async () => {
+  const previous = { fromUuid: globalThis.fromUuid, Sequencer: globalThis.Sequencer, Hooks: globalThis.Hooks, ui: globalThis.ui };
+  const effects = new Map([["marker", { id: "marker" }]]);
+  let region = { async delete() { throw new Error("Permission denied"); } };
+  let markerCreations = 0;
+  const actor = {
+    uuid: "Actor.source", effects,
+    flags: { "marvel-multiverse": { concentration: { active: true, effectId: "marker", regionUuids: ["Scene.test.Region.one"] } } },
+    async deleteEmbeddedDocuments(_type, ids) { for (const id of ids) effects.delete(id); },
+    async createEmbeddedDocuments() { markerCreations += 1; return [{ id: "new-marker" }]; },
+  };
+  globalThis.Hooks = { callAll() {} };
+  globalThis.ui = { notifications: { warn() {} } };
+  globalThis.fromUuid = async () => region;
+  globalThis.Sequencer = { EffectManager: { async endEffects() { throw new Error("Visual unavailable"); } } };
+  try {
+    const failed = await endConcentration(actor);
+    assert.equal(failed.issues[0].code, "CONCENTRATION_REGION_CLEANUP_FAILED");
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, true);
+    assert.equal(effects.size, 0);
+    const replacement = await startConcentration(actor, { itemName: "Replacement" });
+    assert.equal(replacement.success, false);
+    assert.equal(markerCreations, 0);
+    region = { async delete() {} };
+    assert.equal((await endConcentration(actor)).issues[0].code, "CONCENTRATION_REGION_CLEANUP_FAILED");
+    globalThis.fromUuid = undefined;
+    assert.equal((await endConcentration(actor)).issues[0].code, "CONCENTRATION_REGION_CLEANUP_FAILED");
+    globalThis.fromUuid = async () => region;
+    region = { async delete() { region = null; } };
+    assert.equal((await endConcentration(actor)).success, true);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
+    assert.equal(region, null);
   } finally {
     Object.assign(globalThis, previous);
   }
