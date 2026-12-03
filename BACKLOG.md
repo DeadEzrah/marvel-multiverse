@@ -2,6 +2,8 @@
 
 This document is the working list of known remaining tasks as of September 5, 2026. `AUTOMATION.md` describes the architecture and completed capabilities; this file tracks unfinished work.
 
+See [POWER-CHECKS.md](./POWER-CHECKS.md) for the source-identified power inventory, documented partial live checks, and open verification status.
+
 ## Roll UI Safety Pass (3.17.3)
 
 - [x] Live-check required-target rejection before a roll, Focus spend, or chat creation; target-free checks remain supported.
@@ -25,6 +27,7 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Basic: Inspiration's temporary Edge now feeds the actual action-roll workflow for all six abilities, without stacking an additional Edge; tested with existing Edge and disabled effects.
 - [ ] Live-check Inspiration after updating the installed system and refreshing embedded power copies.
   - Installed 3.38.0: a disposable fresh compendium copy activated and applied its outcome to an unlinked ally. The installed action-roll request builder returned non-stacking Edge for all six abilities, and undo removed the effect and Edge. This API-level check did not refresh existing actor copies or exercise an actual roll dialog.
+  - 2026-12-03, installed 3.38.0: a fresh Inspiration copy embedded on a disposable unlinked source activated through the GM API, and its outcome was applied to an unlinked ally. The ally's actual Melee Configure Roll dialog showed one Edge and a checked Inspiration circumstance; its Roll button was invoked programmatically on the hidden GM page, producing a chat roll with `hasEdge: true`. API undo removed the Inspired effect, and a subsequent dialog showed zero Edge. Temporary actors, scene, tokens, and messages were removed and baseline counts restored. This did not test a player client, physical clicks, a real turn expiration, or existing embedded copies.
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
 - [x] Tactics: Battle Plan and Rally on Me respect zero or negative Vigilance target caps and reject missing ability values before Focus spend.
 - [x] Utility activation rechecks captured targets after placement or Focus selection and before spending Focus; automated checks cover changed eligibility, range, sight, prerequisites, caps, and deleted or replaced tokens.
