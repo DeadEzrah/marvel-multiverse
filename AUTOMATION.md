@@ -41,6 +41,8 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
    prerequisites, Focus limits, range, separation, and line of sight. Deleted or
    replaced captured tokens also cancel the roll. If a check fails, reopen the action;
    Focus is not spent.
+   Ability-based utility target caps also block activation before Focus is spent if
+   the ability permits no targets or its value cannot be calculated.
 3. Read the resolved outcome. Setting or updating difficulty compares the existing
    roll; it does not reroll the dice. Fantastic does not turn a failed check into a hit.
 4. Check whether damage was already applied before using **Apply Damage**. The

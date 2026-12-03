@@ -48,6 +48,14 @@ test("required utility targets use a minimum of one without an explicit targetin
   assert.equal(limits.maximum, 1);
 });
 
+test("explicit target maximum takes precedence over an unavailable ability cap", () => {
+  const limits = resolveUtilityTargetLimits({
+    system: { activation: { target: "required", maxTargets: 2, maxTargetsAbility: "vig.value" } }
+  }, {});
+  assert.equal(limits.maximum, 2);
+  assert.equal(limits.invalidAbilityMaximum, false);
+});
+
 test("variable utility Focus accepts a selected amount within actor limits", async () => {
   const source = {
     name: "Do This All Day",

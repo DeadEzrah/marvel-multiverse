@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const { resolveUtilityTargetLimits } = await import("../lib/services/utility-activation.mjs");
+const { activateUtilityPower, resolveUtilityTargetLimits } = await import("../lib/services/utility-activation.mjs");
 const {
   grantFutureRollModifier,
   resolveFutureRollModifiers,
@@ -52,6 +52,34 @@ test("Tactics utility caps use the exact Rank, ability, or defense value", () =>
   assert.equal(resolveUtilityTargetLimits(powers["operations-center.json"], actor).maximum, 15);
   assert.equal(resolveUtilityTargetLimits(powers["rally-on-me.json"], actor).maximum, 5);
   assert.equal(resolveUtilityTargetLimits(powers["scatter.json"], actor).maximum, 4);
+});
+
+test("Battle Plan and Rally on Me reject zero or unavailable Vigilance before Focus is spent", async () => {
+  const previousUi = globalThis.ui;
+  const warnings = [];
+  globalThis.ui = { notifications: { warn: (message) => warnings.push(message) } };
+  try {
+    for (const file of ["battle-plan.json", "rally-on-me.json"]) {
+      for (const value of [0, -1, undefined]) {
+        const actor = actorWithAbilities();
+        actor.system.abilities.vig.value = value;
+        actor.system.focus = { value: 30 };
+        actor.update = async () => { throw new Error("Focus should not be spent"); };
+        const target = { actor: { uuid: "Actor.ally" } };
+        const limits = resolveUtilityTargetLimits(powers[file], actor);
+        assert.equal(limits.invalidAbilityMaximum, value === undefined);
+        if (value !== undefined) assert.equal(limits.maximum, 0);
+        const result = await activateUtilityPower({ actor, source: powers[file], targets: [target] });
+        assert.equal(result.cancelled, true);
+        assert.equal(result.error, value === undefined ? "target-cap-unavailable" : "invalid-target-count");
+        assert.equal(actor.system.focus.value, 30);
+      }
+    }
+    assert.ok(warnings.some((message) => message.includes("cannot affect any targets")));
+    assert.ok(warnings.some((message) => message.includes("could not be calculated")));
+  } finally {
+    globalThis.ui = previousUi;
+  }
 });
 
 test("Battle Plan and Operations Center grant universal non-stacking Edge", () => {

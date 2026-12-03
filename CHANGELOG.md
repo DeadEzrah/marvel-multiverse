@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.31.0] - 2026-12-02
+
+### Fixed
+- Ability-based utility target caps now respect zero or negative abilities and reject unavailable ability values before spending Focus. This prevents Battle Plan and Rally on Me from affecting an ally when the character's Vigilance allows none.
+
 ## [3.30.0] - 2026-12-02
 
 ### Fixed

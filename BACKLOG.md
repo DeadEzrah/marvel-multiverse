@@ -23,6 +23,7 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Basic: Inspiration's temporary Edge now feeds the actual action-roll workflow for all six abilities, without stacking an additional Edge; tested with existing Edge and disabled effects.
 - [ ] Live-check Inspiration after updating the installed system and refreshing embedded power copies.
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
+- [x] Tactics: Battle Plan and Rally on Me respect zero or negative Vigilance target caps and reject missing ability values before Focus spend.
 - [x] Condition and Active Effect outcomes report unconfirmed creation instead of recording a successful transaction; retries are tested.
 - [x] Undo and expiration keep created-effect transactions pending when the recipient or effect-deletion API is unavailable.
 - [x] Propagate failed linked-outcome cleanup through concentration end and replacement; preserve state for retry when an actor or source chat message is unavailable.
