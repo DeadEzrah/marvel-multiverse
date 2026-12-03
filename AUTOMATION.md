@@ -290,6 +290,9 @@ before replacing it. If starting concentration fails, newly applied linked power
 outcomes are rolled back; inspect and manually undo any outcomes reported as incomplete.
 Concentration marker creation must be confirmed before concentration is recorded as
 active; inspect the character and any statuses identified in a cleanup warning before retrying.
+If a concentration-owned status cannot be applied to every selected recipient, the
+start fails and earlier statuses are removed where possible. Failed status cleanup
+is reported and requires recovery before retrying.
 
 ## One-Use Roll Modifiers
 

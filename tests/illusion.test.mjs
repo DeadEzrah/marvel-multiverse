@@ -354,7 +354,7 @@ test("concentration refuses an unconfirmed marker and cleans up created statuses
     assert.equal(incomplete.success, false);
     assert.equal(incomplete.issues.some((issue) => issue.code === "CONCENTRATION_STATUS_CLEANUP_FAILED"), true);
     assert.equal(statusEffects.size, 1);
-    assert.match(warnings.at(-1), /remove it manually/);
+    assert.match(warnings.at(-1), /inspect it before retrying/);
 
     target.deleteEmbeddedDocuments = async (_type, ids) => { for (const id of ids) statusEffects.delete(id); };
     actor.createEmbeddedDocuments = async () => { throw new Error("Permission denied"); };
@@ -367,6 +367,69 @@ test("concentration refuses an unconfirmed marker and cleans up created statuses
     const preflight = await startConcentration(unsupported, {});
     assert.equal(preflight.issues[0].code, "CONCENTRATION_MARKER_UNAVAILABLE");
     assert.equal(unsupported.flags["marvel-multiverse"].concentration.itemName, "Original");
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
+test("concentration rejects partial status creation and rolls back earlier recipients", async () => {
+  const previous = { fromUuid: globalThis.fromUuid, Hooks: globalThis.Hooks, ui: globalThis.ui };
+  const effects = new Map();
+  const first = {
+    effects,
+    async createEmbeddedDocuments() { const effect = { id: "status" }; effects.set(effect.id, effect); return [effect]; },
+    async deleteEmbeddedDocuments(_type, ids) { for (const id of ids) effects.delete(id); },
+  };
+  let markerCalls = 0;
+  const source = { uuid: "Actor.source", flags: {}, async createEmbeddedDocuments() { markerCalls += 1; return [{ id: "marker" }]; } };
+  let second = null;
+  globalThis.fromUuid = async (uuid) => uuid === "Actor.first" ? first : second;
+  globalThis.Hooks = { callAll() {} };
+  globalThis.ui = { notifications: { warn() {} } };
+  const options = { concentrationStatus: "mentally-concealed", concentrationStatusActorUuids: ["Actor.first", "Actor.second"] };
+  try {
+    for (const failedActor of [null, { async createEmbeddedDocuments() { return []; } }, { async createEmbeddedDocuments() { throw new Error("Permission denied"); } }]) {
+      second = failedActor;
+      const result = await startConcentration(source, options);
+      assert.equal(result.success, false);
+      assert.equal(result.issues[0].code, "CONCENTRATION_STATUS_CREATE_FAILED");
+      assert.equal(effects.size, 0);
+      assert.equal(markerCalls, 0);
+      assert.equal(source.flags["marvel-multiverse"]?.concentration?.active, undefined);
+    }
+    first.deleteEmbeddedDocuments = undefined;
+    const incomplete = await startConcentration(source, options);
+    assert.equal(incomplete.issues.some((issue) => issue.code === "CONCENTRATION_STATUS_CLEANUP_FAILED"), true);
+    assert.equal(effects.size, 1);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
+test("concentration keeps status cleanup pending when a recipient is unavailable", async () => {
+  const previous = { fromUuid: globalThis.fromUuid, Hooks: globalThis.Hooks, ui: globalThis.ui };
+  let available = false;
+  const effects = new Map([["status", { id: "status" }]]);
+  const target = { effects, async deleteEmbeddedDocuments(_type, ids) { for (const id of ids) effects.delete(id); } };
+  const source = {
+    uuid: "Actor.source",
+    flags: { "marvel-multiverse": { concentration: { active: true, effectId: "marker", statusEffectRefs: [{ actorUuid: "Actor.target", effectId: "status" }] } } },
+    async deleteEmbeddedDocuments() { this.markerDeleted = true; },
+  };
+  globalThis.fromUuid = async () => available ? target : null;
+  globalThis.Hooks = { callAll() {} };
+  globalThis.ui = { notifications: { warn() {} } };
+  try {
+    const failed = await endConcentration(source);
+    assert.equal(failed.success, false);
+    assert.equal(failed.issues[0].code, "CONCENTRATION_STATUS_CLEANUP_FAILED");
+    assert.equal(source.flags["marvel-multiverse"].concentration.active, true);
+    assert.equal(source.markerDeleted, undefined);
+    available = true;
+    assert.equal((await endConcentration(source)).success, true);
+    assert.equal(effects.size, 0);
+    assert.equal(source.markerDeleted, true);
+    assert.equal(source.flags["marvel-multiverse"].concentration.active, null);
   } finally {
     Object.assign(globalThis, previous);
   }

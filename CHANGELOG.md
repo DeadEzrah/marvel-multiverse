@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.30.0] - 2026-12-02
+
+### Fixed
+- Concentration status creation now fails explicitly if any recipient cannot receive its status, rolling back earlier statuses when possible. Cleanup failures are reported, and concentration remains available for retry when an existing status cannot be removed.
+
 ## [3.29.0] - 2026-12-02
 
 ### Fixed
