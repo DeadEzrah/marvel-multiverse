@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.35.0] - 2026-12-02
+
+### Fixed
+- Undo and lifecycle cleanup of experimental resource changes, movement, and resizing now report missing documents, failed or unconfirmed updates, and invalid snapshots instead of marking them undone. Transactions remain pending for retry.
+
 ## [3.34.0] - 2026-12-02
 
 ### Fixed

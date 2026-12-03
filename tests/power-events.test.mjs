@@ -780,6 +780,59 @@ test("lifecycle cleanup retries partially deleted effect transactions", async ()
   }
 });
 
+test("resource and token snapshot undo reports failures and retries without losing transactions", async () => {
+  const previous = { fromUuidSync: globalThis.fromUuidSync, foundry: globalThis.foundry };
+  const cases = [
+    { snapshot: { kind: "resource", actorUuid: "Actor.target", path: "system.focus.value", previousValue: 9 }, document: { documentName: "Actor", system: { focus: { value: 3 } } } },
+    { snapshot: { kind: "token-position", tokenUuid: "Scene.test.Token.target", previousX: 10, previousY: 20 }, document: { x: 30, y: 40 } },
+    { snapshot: { kind: "token-size", tokenUuid: "Scene.test.Token.target", previousWidth: 1, previousHeight: 2 }, document: { width: 3, height: 4 } }
+  ];
+  globalThis.foundry = { utils: { getProperty: (object, path) => path.split(".").reduce((value, key) => value?.[key], object) } };
+  try {
+    for (const { snapshot, document } of cases) {
+      let available = null;
+      globalThis.fromUuidSync = () => available;
+      const message = {
+        flags: { "marvel-multiverse": { resolution: { eventTransactions: [{
+          id: "snapshot", restoreState: snapshot, duration: { type: "concentration" }, undone: false
+        }] } } },
+        getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+        async update(payload) { this.flags = structuredClone(payload.flags); }
+      };
+      for (const mode of ["missing", "unsupported", "throws", "no-op"]) {
+        available = mode === "missing" ? null : document;
+        if (mode === "unsupported") delete document.update;
+        if (mode === "throws") document.update = async () => { throw new Error("Permission denied"); };
+        if (mode === "no-op") document.update = async () => {};
+        const result = await undoPowerOutcomeTransactions(message, { durationType: "concentration" });
+        assert.equal(result.issues[0].code, "EVENT_UNDO_SNAPSHOT_RESTORE_FAILED", `${snapshot.kind}: ${mode}`);
+        assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+      }
+      document.update = async (changes) => {
+        for (const [path, value] of Object.entries(changes)) {
+          if (path === "system.focus.value") document.system.focus.value = value;
+          else document[path] = value;
+        }
+      };
+      const result = await undoPowerOutcomes(message);
+      assert.equal(result.success, true, snapshot.kind);
+      assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
+    }
+    const invalid = {
+      flags: { "marvel-multiverse": { resolution: { eventTransactions: [{
+        id: "invalid", restoreState: { kind: "resource", actorUuid: "Actor.target", path: "system.other", previousValue: 3 }, undone: false
+      }] } } },
+      getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+      async update(payload) { this.flags = structuredClone(payload.flags); }
+    };
+    const failed = await undoPowerOutcomes(invalid);
+    assert.equal(failed.issues[0].code, "EVENT_UNDO_SNAPSHOT_RESTORE_FAILED");
+    assert.equal(invalid.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
 test("concurrent duration sweeps delete an expired effect only once", async () => {
   const transaction = {
     id: "timed-status",
