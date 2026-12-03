@@ -24,6 +24,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [ ] Live-check Inspiration after updating the installed system and refreshing embedded power copies.
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
 - [x] Tactics: Battle Plan and Rally on Me respect zero or negative Vigilance target caps and reject missing ability values before Focus spend.
+- [x] Utility activation rechecks captured targets after placement or Focus selection and before spending Focus; automated checks cover changed eligibility, range, sight, prerequisites, caps, and deleted or replaced tokens.
+- [ ] Live-check utility target revalidation across clients, including unlinked tokens.
 - [x] Condition and Active Effect outcomes report unconfirmed creation instead of recording a successful transaction; retries are tested.
 - [x] Undo and expiration keep created-effect transactions pending when the recipient or effect-deletion API is unavailable.
 - [x] Undo and lifecycle cleanup report thrown, partial, or no-op effect deletion and preserve the transaction for retry.

@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.36.0] - 2026-12-02
+
+### Fixed
+- Utility powers recheck captured targets after interactive placement or Focus selection and before spending Focus. Deleted or replaced tokens, changed recipients, targeting limits, eligibility, range, line of sight, or prerequisites cancel the activation instead of affecting stale targets.
+
 ## [3.35.0] - 2026-12-02
 
 ### Fixed

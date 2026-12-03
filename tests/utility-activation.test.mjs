@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 const {
+  activateUtilityPower,
   resolveConcentrationStatusActorUuids,
   resolveLatestDamageReactionContext,
   resolveUtilityTargetLimits,
@@ -100,6 +101,63 @@ test("variable utility Focus rejects values outside the allowed range", async ()
     await resolveUtilityFocusAmount(source, actor, 13),
     { success: false, reason: "invalid-focus-amount" }
   );
+});
+
+test("utility activation rechecks captured targets after Focus selection", async () => {
+  const previous = { game: globalThis.game, foundry: globalThis.foundry, canvas: globalThis.canvas, CONFIG: globalThis.CONFIG, ui: globalThis.ui, fromUuidSync: globalThis.fromUuidSync, ChatMessage: globalThis.ChatMessage };
+  try {
+    for (const change of ["deleted", "replaced", "actor", "document-actor", "range", "sight", "prerequisite", "disposition", "cap", "retarget", "unchanged"]) {
+      const actor = {
+        uuid: "Actor.source", isOwner: true, effects: [],
+        system: { focus: { value: 20 }, abilities: { vig: { value: 2 } } },
+        async update(changes) { this.system.focus.value = changes.system.focus.value; },
+      };
+      const targetActor = { uuid: "Actor.target", statuses: new Set(["prone"]) };
+      const sourceToken = { x: 0, y: 0, width: 1, height: 1, actor, disposition: 1 };
+      const document = { uuid: "Scene.test.Token.target", documentName: "Token", x: 100, y: 0, width: 1, height: 1, actor: targetActor, disposition: 1 };
+      const target = { document, actor: targetActor };
+      const source = {
+        name: "Test utility", system: {
+          cost: "5 or more Focus",
+          activation: { target: "required", maxTargetsAbility: "vig.value" },
+          targeting: { required: true, targetFilter: "allies", range: 2, requiresLineOfSight: true, prerequisites: [{ type: "status", value: "prone" }] },
+        },
+      };
+      let resolved = document;
+      let blocked = false;
+      globalThis.fromUuidSync = () => resolved;
+      globalThis.canvas = { grid: { size: 100 } };
+      globalThis.CONFIG = { Canvas: { polygonBackends: { sight: { testCollision: () => blocked } } } };
+      globalThis.ui = { notifications: { warn() {} } };
+      globalThis.game = { user: { isGM: true, targets: new Set([target]) }, settings: { get: () => false } };
+      globalThis.ChatMessage = undefined;
+      globalThis.foundry = { applications: { api: { DialogV2: {
+        async prompt() {
+          if (change === "deleted") resolved = null;
+          if (change === "replaced") resolved = { ...document };
+          if (change === "actor") target.actor = { uuid: "Actor.other" };
+          if (change === "document-actor") document.actor = { uuid: "Actor.other" };
+          if (change === "range") document.x = 500;
+          if (change === "sight") blocked = true;
+          if (change === "prerequisite") targetActor.statuses.clear();
+          if (change === "disposition") document.disposition = -1;
+          if (change === "cap") actor.system.abilities.vig.value = 0;
+          if (change === "retarget") globalThis.game.user.targets = new Set();
+          return 5;
+        },
+      } } } };
+      const result = await activateUtilityPower({ actor, token: sourceToken, source, targets: [target], effectsEnabled: false });
+      if (change === "unchanged" || change === "retarget") {
+        assert.equal(result.cancelled, false, change);
+        assert.equal(actor.system.focus.value, 15, change);
+      } else {
+        assert.equal(result.error, "target-state-changed", change);
+        assert.equal(actor.system.focus.value, 20, change);
+      }
+    }
+  } finally {
+    Object.assign(globalThis, previous);
+  }
 });
 
 test("Fast Hands grants one additional Ranged Weapons reaction", () => {

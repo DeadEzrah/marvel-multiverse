@@ -43,6 +43,9 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
    Focus is not spent.
    Ability-based utility target caps also block activation before Focus is spent if
    the ability permits no targets or its value cannot be calculated.
+   Utility powers recheck their captured targets after placement or Focus selection
+   and before spending Focus. If a target is deleted, replaced, or no longer eligible,
+   cancel and reopen the power; changing the current selection does not retarget it.
 3. Read the resolved outcome. Setting or updating difficulty compares the existing
    roll; it does not reroll the dice. Fantastic does not turn a failed check into a hit.
 4. Check whether damage was already applied before using **Apply Damage**. The
