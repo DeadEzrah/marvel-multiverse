@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.27.0] - 2026-12-02
+
+### Fixed
+- Concentration cleanup reports unavailable linked recipients or chat messages, preserves the existing state for retry, and blocks replacement until cleanup succeeds. If a new power outcome was already applied when concentration could not start, inspect and undo it before retrying.
+
 ## [3.26.0] - 2026-12-02
 
 ### Fixed

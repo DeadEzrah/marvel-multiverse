@@ -284,6 +284,10 @@ If effect creation cannot be confirmed, the outcome reports a failure without re
 a successful transaction. Check the recipient for an unexpected effect before retrying.
 Undo keeps a created-effect transaction pending if its recipient or deletion API is
 unavailable; resolve the recipient and retry rather than assuming cleanup succeeded.
+Concentration cleanup warns and preserves its prior state when linked transactions or
+their chat message cannot be recovered. Resolve the cause and end concentration again
+before replacing it. If a new power outcome was already applied, inspect and undo it
+before retrying concentration.
 
 ## One-Use Roll Modifiers
 

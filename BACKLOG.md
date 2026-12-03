@@ -25,7 +25,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
 - [x] Condition and Active Effect outcomes report unconfirmed creation instead of recording a successful transaction; retries are tested.
 - [x] Undo and expiration keep created-effect transactions pending when the recipient or effect-deletion API is unavailable.
-- [ ] Propagate failed linked-outcome cleanup through concentration end and replacement, and validate recovery when an actor is unavailable.
+- [x] Propagate failed linked-outcome cleanup through concentration end and replacement; preserve state for retry when an actor or source chat message is unavailable.
+- [ ] Live-check concentration cleanup failure and retry across GM/player clients, including marker deletion and unlinked actors.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
 - [x] Tactics: Operations Center's Edge expires at the source's next turn or when concentration ends; movement-action breaks remain a Narrator decision.
 - [ ] Live-check Operations Center's timed and early concentration cleanup after updating the system and refreshing embedded power copies.

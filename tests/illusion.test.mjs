@@ -319,6 +319,59 @@ test("maintained zone replacement and end remove Regions and undo concentration 
   }
 });
 
+test("concentration preserves failed linked cleanup for retry and blocks replacement", async () => {
+  const previous = { fromUuidSync: globalThis.fromUuidSync, Hooks: globalThis.Hooks, ui: globalThis.ui };
+  const warnings = [];
+  const effects = new Map([["effect", { id: "effect" }]]);
+  const target = {
+    uuid: "Actor.target", documentName: "Actor", effects,
+    async deleteEmbeddedDocuments(_type, ids) { for (const id of ids) effects.delete(id); },
+  };
+  let targetAvailable = false;
+  const actor = {
+    uuid: "Actor.source", flags: {}, markerCount: 0,
+    async createEmbeddedDocuments() { this.markerCount += 1; return [{ id: `marker-${this.markerCount}` }]; },
+    async deleteEmbeddedDocuments() {},
+  };
+  const message = {
+    uuid: "ChatMessage.concentration",
+    flags: { "marvel-multiverse": { resolution: { eventTransactions: [{
+      id: "linked", targetActorUuid: target.uuid, createdEffectIds: ["effect"],
+      duration: { type: "start-of-source-turn", requiresConcentration: true }, undone: false,
+    }] } } },
+    getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+    async update(payload) { this.flags = structuredClone(payload.flags); },
+  };
+  globalThis.Hooks = { callAll() {} };
+  globalThis.ui = { notifications: { warn: (warning) => warnings.push(warning) } };
+  globalThis.fromUuidSync = (uuid) => uuid === message.uuid ? message : uuid === target.uuid && targetAvailable ? target : null;
+  try {
+    assert.equal((await startConcentration(actor, { itemName: "Original", message, statusTransactionIds: ["linked"], source: "power-outcome" })).success, true);
+    const failed = await endConcentration(actor, { reason: "test" });
+    assert.equal(failed.success, false);
+    assert.equal(failed.issues[0].code, "EVENT_UNDO_RECIPIENT_UNAVAILABLE");
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, true);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+    const replacement = await startConcentration(actor, { itemName: "Replacement" });
+    assert.equal(replacement.success, false);
+    assert.equal(actor.markerCount, 1);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.itemName, "Original");
+    assert.ok(warnings.length >= 2);
+    globalThis.fromUuidSync = () => null;
+    const missingMessage = await endConcentration(actor, { reason: "message-missing" });
+    assert.equal(missingMessage.success, false);
+    assert.equal(missingMessage.issues[0].code, "CONCENTRATION_MESSAGE_UNAVAILABLE");
+    globalThis.fromUuidSync = (uuid) => uuid === message.uuid ? message : uuid === target.uuid && targetAvailable ? target : null;
+    targetAvailable = true;
+    assert.equal((await endConcentration(actor, { reason: "retry" })).success, true);
+    assert.equal(effects.size, 0);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
 test("Mirror Images and Silence Self preserve safe manual boundaries", () => {
   const mirror = powers["mirror-images.json"];
   assert.equal(mirror.name, "Mirror Images");
