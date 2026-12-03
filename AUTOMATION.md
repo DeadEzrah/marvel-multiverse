@@ -288,6 +288,8 @@ Concentration cleanup warns and preserves its prior state when linked transactio
 their chat message cannot be recovered. Resolve the cause and end concentration again
 before replacing it. If starting concentration fails, newly applied linked power
 outcomes are rolled back; inspect and manually undo any outcomes reported as incomplete.
+Concentration marker creation must be confirmed before concentration is recorded as
+active; inspect the character and any statuses identified in a cleanup warning before retrying.
 
 ## One-Use Roll Modifiers
 

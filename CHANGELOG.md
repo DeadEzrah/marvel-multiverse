@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.29.0] - 2026-12-02
+
+### Fixed
+- Concentration no longer starts without a confirmed marker. Marker creation failures are reported, newly created concentration statuses are removed when possible, and incomplete cleanup is identified for manual recovery.
+
 ## [3.28.0] - 2026-12-02
 
 ### Fixed

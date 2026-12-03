@@ -27,6 +27,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Undo and expiration keep created-effect transactions pending when the recipient or effect-deletion API is unavailable.
 - [x] Propagate failed linked-outcome cleanup through concentration end and replacement; preserve state for retry when an actor or source chat message is unavailable.
 - [x] Roll back newly applied concentration outcomes if concentration cannot start; report incomplete rollback without touching earlier transactions.
+- [x] Reject unconfirmed concentration markers and clean up newly created statuses when possible; report cleanup failures.
+- [ ] Verify and harden concentration-owned status creation and removal failures, including partial multi-target creation.
 - [ ] Live-check concentration cleanup failure and retry across GM/player clients, including marker deletion and unlinked actors.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
 - [x] Tactics: Operations Center's Edge expires at the source's next turn or when concentration ends; movement-action breaks remain a Narrator decision.

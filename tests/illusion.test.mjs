@@ -319,6 +319,59 @@ test("maintained zone replacement and end remove Regions and undo concentration 
   }
 });
 
+test("concentration refuses an unconfirmed marker and cleans up created statuses", async () => {
+  const previous = { fromUuid: globalThis.fromUuid, Hooks: globalThis.Hooks, ui: globalThis.ui };
+  const warnings = [];
+  const statusEffects = new Map();
+  const target = {
+    async createEmbeddedDocuments() {
+      const effect = { id: "status-1" };
+      statusEffects.set(effect.id, effect);
+      return [effect];
+    },
+    async deleteEmbeddedDocuments(_type, ids) { for (const id of ids) statusEffects.delete(id); },
+  };
+  const actor = {
+    uuid: "Actor.source", flags: {},
+    async createEmbeddedDocuments() { return []; },
+  };
+  let hookCalls = 0;
+  globalThis.fromUuid = async () => target;
+  globalThis.Hooks = { callAll() { hookCalls += 1; } };
+  globalThis.ui = { notifications: { warn: (warning) => warnings.push(warning) } };
+  try {
+    const options = { concentrationStatus: "mentally-concealed", concentrationStatusActorUuids: ["Actor.target"] };
+    const result = await startConcentration(actor, options);
+    assert.equal(result.success, false);
+    assert.equal(result.issues[0].code, "CONCENTRATION_MARKER_UNCONFIRMED");
+    assert.equal(statusEffects.size, 0);
+    assert.equal(actor.flags["marvel-multiverse"]?.concentration?.active, undefined);
+    assert.equal(hookCalls, 0);
+    assert.ok(warnings.length);
+
+    target.deleteEmbeddedDocuments = undefined;
+    const incomplete = await startConcentration(actor, options);
+    assert.equal(incomplete.success, false);
+    assert.equal(incomplete.issues.some((issue) => issue.code === "CONCENTRATION_STATUS_CLEANUP_FAILED"), true);
+    assert.equal(statusEffects.size, 1);
+    assert.match(warnings.at(-1), /remove it manually/);
+
+    target.deleteEmbeddedDocuments = async (_type, ids) => { for (const id of ids) statusEffects.delete(id); };
+    actor.createEmbeddedDocuments = async () => { throw new Error("Permission denied"); };
+    const thrown = await startConcentration(actor, options);
+    assert.equal(thrown.success, false);
+    assert.match(thrown.issues[0].message, /Permission denied/);
+    assert.equal(statusEffects.size, 0);
+
+    const unsupported = { flags: { "marvel-multiverse": { concentration: { active: true, itemName: "Original" } } } };
+    const preflight = await startConcentration(unsupported, {});
+    assert.equal(preflight.issues[0].code, "CONCENTRATION_MARKER_UNAVAILABLE");
+    assert.equal(unsupported.flags["marvel-multiverse"].concentration.itemName, "Original");
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
 test("concentration preserves failed linked cleanup for retry and blocks replacement", async () => {
   const previous = { fromUuidSync: globalThis.fromUuidSync, Hooks: globalThis.Hooks, ui: globalThis.ui };
   const warnings = [];
