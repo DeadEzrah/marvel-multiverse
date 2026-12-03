@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 
-const { getDefenseValue } = await import("../lib/services/action-roll.mjs");
+const { buildActionRollRequest, getDefenseValue } = await import("../lib/services/action-roll.mjs");
 const { applyPowerOutcomes, validatePowerEvents } = await import("../lib/services/power-events.mjs");
 const { resolveUtilityTargetLimits } = await import("../lib/services/utility-activation.mjs");
 
@@ -109,8 +109,27 @@ test("Group Flight and Inspiration enforce ally targeting and maintained effects
   assert.equal(groupFlight.system.targeting.rangeScaling, "rank");
   assert.equal(groupFlight.system.events[0].outcomes[0].duration.type, "concentration");
   assert.deepEqual([inspirationLimits.minimum, inspirationLimits.maximum], [1, 1]);
-  assert.equal(inspiration.system.events[0].outcomes[0].effect.changes.length, 6);
+  assert.deepEqual(inspiration.system.events[0].outcomes[0].effect.changes, []);
   assert.equal(inspiration.system.events[0].outcomes[0].duration.type, "start-of-source-turn");
+});
+
+test("Inspiration gives every ability check non-stacking Edge in the actual roll request", () => {
+  const effect = structuredClone(powers["inspiration.json"].system.events[0].outcomes[0].effect);
+  effect.id = "inspiration-effect";
+  const actor = {
+    uuid: "Actor.inspired",
+    system: { abilities: Object.fromEntries(["mle", "agl", "res", "vig", "ego", "log"].map((key) => [key, { value: 2 }])) },
+    effects: [effect],
+    items: [],
+  };
+  for (const ability of ["mle", "agl", "res", "vig", "ego", "log"]) {
+    const request = buildActionRollRequest({ actor, ability });
+    assert.equal(request.edge, 1, ability);
+    assert.deepEqual(request.rollModifierReasons, ["Inspiration"]);
+    assert.equal(buildActionRollRequest({ actor, ability, edgeCount: 1 }).edge, 1, ability);
+  }
+  effect.disabled = true;
+  assert.equal(buildActionRollRequest({ actor, ability: "mle" }).edge, 0);
 });
 
 test("Energy Absorption converts the latest Health damage up to double Focus maximum", () => {

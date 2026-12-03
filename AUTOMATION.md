@@ -62,6 +62,10 @@ duplicate prevention, and undo across the existing power families. Representativ
 live checks do not certify every book rule, power, module combination, or player/GM
 permission path; outstanding gates are tracked in `BACKLOG.md`.
 
+Basic's Inspiration grants non-stacking Edge using the shared action-roll modifier
+workflow until the source's next turn. Existing embedded copies should be refreshed
+from the updated power compendium; updating the system does not replace them.
+
 The action workflow creates an `EffectProfileSession` for the item and plays configured phases as the action progresses.
 
 1. Read `system.effectProfile` and `system.effectProfiles`.

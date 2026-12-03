@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.20.0] - 2026-12-02
+
+### Fixed
+- Basic power Inspiration now grants its Edge through the active action-roll modifier workflow instead of unused ability fields. Existing embedded power copies must be refreshed from the updated compendium.
+
 ## [3.19.0] - 2026-12-02
 
 ### Fixed

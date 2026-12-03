@@ -18,6 +18,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 
 ## Power Family Follow-up (3.18.0)
 
+- [x] Basic: Inspiration's temporary Edge now feeds the actual action-roll workflow for all six abilities, without stacking an additional Edge; tested with existing Edge and disabled effects.
+- [ ] Live-check Inspiration after updating the installed system and refreshing embedded power copies.
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
 - [ ] Tactics: resolve the Operations Center duration discrepancy between its concentration metadata and its one-turn effect before changing expiration behavior.
