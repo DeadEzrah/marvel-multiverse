@@ -13,19 +13,22 @@ const {
 } = await import("../lib/services/action-roll.mjs");
 
 test("roll confirmation rechecks captured targets before spending Focus without retargeting", async () => {
-  const previous = { game: globalThis.game, foundry: globalThis.foundry, canvas: globalThis.canvas, ui: globalThis.ui, CONFIG: globalThis.CONFIG };
+  const previous = { game: globalThis.game, foundry: globalThis.foundry, canvas: globalThis.canvas, ui: globalThis.ui, CONFIG: globalThis.CONFIG, fromUuidSync: globalThis.fromUuidSync };
   try {
-    for (const change of ["range", "defense", "sight", "prerequisite", "retarget"]) {
+    for (const change of ["range", "defense", "sight", "prerequisite", "deleted", "replaced", "retarget", "unlinked", "unlinked-deleted"]) {
       const sourceActor = {
         uuid: "Actor.source", name: "Source",
         system: { abilities: { mle: { value: 3 } }, focus: { value: 20 } },
         items: [], effects: [],
         async update() { throw new Error("Focus must not be spent for changed targets"); },
       };
-      const targetActor = { uuid: "Actor.target", name: "Target", system: { abilities: { mle: { defense: 13 } } }, statuses: new Set(["prone"]) };
+      const targetActor = { uuid: change.startsWith("unlinked") ? "Scene.test.Token.target.Actor.synthetic" : "Actor.target", name: "Target", system: { abilities: { mle: { defense: 13 } } }, statuses: new Set(["prone"]) };
       const sourceToken = { x: 0, y: 0, width: 1, height: 1, actor: sourceActor };
-      const target = { x: 100, y: 0, width: 1, height: 1, actor: targetActor };
+      const targetDocument = { uuid: "Scene.test.Token.target", documentName: "Token", x: 100, y: 0, width: 1, height: 1, actor: targetActor };
+      const target = { document: targetDocument, actor: targetActor };
       const replacement = { x: 100, y: 0, width: 1, height: 1, actor: { ...targetActor, uuid: "Actor.other" } };
+      let resolvedTarget = targetDocument;
+      globalThis.fromUuidSync = (uuid) => uuid === targetDocument.uuid ? resolvedTarget : null;
       let rolls = 0;
       class TestRoll {
         constructor() { rolls += 1; this.total = 15; this.dice = []; this._evaluated = true; }
@@ -37,22 +40,24 @@ test("roll confirmation rechecks captured targets before spending Focus without 
       globalThis.game = { user: { targets: new Set([target]) }, settings: { get: () => false } };
       globalThis.foundry = { applications: { api: { DialogV2: {
         async wait() {
-          if (change === "range") target.x = 500;
+          if (change === "range") targetDocument.x = 500;
           if (change === "defense") targetActor.system.abilities.mle.defense = 15;
           if (change === "sight") blockedSight = true;
           if (change === "prerequisite") targetActor.statuses.clear();
+          if (change === "deleted" || change === "unlinked-deleted") resolvedTarget = null;
+          if (change === "replaced") resolvedTarget = { ...targetDocument };
           if (change === "retarget") globalThis.game.user.targets = new Set([replacement]);
           return { confirmed: true };
         },
       } } } };
       const source = {
         name: "Test attack", type: "power",
-        system: { ability: "mle", attack: true, attackTarget: "mle", cost: change === "retarget" ? "" : "5 Focus", targeting: { required: true, count: 1, range: 2, requiresLineOfSight: true, prerequisites: [{ type: "status", value: "prone" }] } },
+        system: { ability: "mle", attack: true, attackTarget: "mle", cost: ["retarget", "unlinked"].includes(change) ? "" : "5 Focus", targeting: { required: true, count: 1, range: 2, requiresLineOfSight: true, prerequisites: [{ type: "status", value: "prone" }] } },
       };
       const result = await requestRoll({ actor: sourceActor, token: sourceToken, source, postMessage: false, effectsEnabled: false });
-      if (change === "retarget") {
+      if (change === "retarget" || change === "unlinked") {
         assert.equal(result.cancelled, false);
-        assert.equal(result.request.target.actorUuid, "Actor.target");
+        assert.equal(result.request.target.actorUuid, targetActor.uuid);
         assert.equal(rolls, 1);
       } else {
         assert.equal(result.error, "target-state-changed", change);

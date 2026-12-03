@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.24.0] - 2026-12-02
+
+### Fixed
+- Action-roll confirmation now rejects captured tokens deleted or replaced while the dialog is open, before Focus is spent or dice are rolled.
+
 ## [3.23.0] - 2026-12-02
 
 ### Fixed

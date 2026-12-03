@@ -38,8 +38,9 @@ The world setting `enableSequencerEffects` must be enabled before semantic effec
    Attack targets normally supply their defense. For a Narrator-called check, enter
    the difficulty now or leave it blank and use **Set Difficulty** on the chat card.
    At confirmation the captured targets are rechecked for defense, eligibility,
-   prerequisites, Focus limits, range, separation, and line of sight. If they no
-   longer pass, the roll is cancelled before Focus is spent; reopen the action.
+   prerequisites, Focus limits, range, separation, and line of sight. Deleted or
+   replaced captured tokens also cancel the roll. If a check fails, reopen the action;
+   Focus is not spent.
 3. Read the resolved outcome. Setting or updating difficulty compares the existing
    roll; it does not reroll the dice. Fantastic does not turn a failed check into a hit.
 4. Check whether damage was already applied before using **Apply Damage**. The
