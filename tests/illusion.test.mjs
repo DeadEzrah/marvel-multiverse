@@ -435,6 +435,38 @@ test("concentration keeps status cleanup pending when a recipient is unavailable
   }
 });
 
+test("concentration marker cleanup failure preserves state for retry", async () => {
+  const previous = { Hooks: globalThis.Hooks, ui: globalThis.ui };
+  const warnings = [];
+  const effects = new Map([["marker", { id: "marker" }]]);
+  const actor = {
+    uuid: "Actor.source", effects,
+    flags: { "marvel-multiverse": { concentration: { active: true, effectId: "marker", statusEffectRefs: [] } } },
+  };
+  globalThis.Hooks = { callAll() {} };
+  globalThis.ui = { notifications: { warn: (message) => warnings.push(message) } };
+  try {
+    let result = await endConcentration(actor);
+    assert.equal(result.success, false);
+    assert.equal(result.issues[0].code, "CONCENTRATION_MARKER_CLEANUP_FAILED");
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, true);
+    actor.deleteEmbeddedDocuments = async () => { throw new Error("Permission denied"); };
+    result = await endConcentration(actor);
+    assert.equal(result.success, false);
+    assert.equal(effects.has("marker"), true);
+    actor.deleteEmbeddedDocuments = async (_type, ids) => { for (const id of ids) effects.delete(id); };
+    assert.equal((await endConcentration(actor)).success, true);
+    assert.equal(effects.size, 0);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
+    assert.equal(warnings.length, 2);
+    actor.flags["marvel-multiverse"].concentration = { active: true, effectId: "already-removed" };
+    actor.deleteEmbeddedDocuments = undefined;
+    assert.equal((await endConcentration(actor)).success, true);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
 test("concentration preserves failed linked cleanup for retry and blocks replacement", async () => {
   const previous = { fromUuidSync: globalThis.fromUuidSync, Hooks: globalThis.Hooks, ui: globalThis.ui };
   const warnings = [];

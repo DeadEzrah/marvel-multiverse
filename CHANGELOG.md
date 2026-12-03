@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.32.0] - 2026-12-02
+
+### Fixed
+- Concentration remains available for retry and reports an error when its marker cannot be removed, rather than silently claiming cleanup succeeded. Already-removed markers remain safe to clean up.
+
 ## [3.31.0] - 2026-12-02
 
 ### Fixed
