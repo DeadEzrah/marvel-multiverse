@@ -44,6 +44,7 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Power-event undo restores newly removed condition effects from saved snapshots, preserving IDs and rejecting conflicting reapplications. Older transactions lacking snapshots warn and require manual restoration.
 - [x] Chat flag serialization preserves repeated shared values and handles object and array cycles.
 - [ ] Live-test condition removal and undo with a GM and a player on separate clients, including unlinked-token actors.
+  - 2026-12-02, installed 3.34.0: a disposable player activated Keep Moving via the utility API against a player-owned unlinked token in an inactive test scene, then used the rendered chat-card Apply Power Outcomes and Undo Power Outcomes buttons. The GM client verified the original stunned effect ID and the undone transaction were restored. This is a representative player-owned case; GM-owned recipients, GM-operated controls, and other conditions still need coverage. Temporary user, scene, actor, and messages were removed and baseline counts restored.
 - [ ] Verify remaining power families individually; do not infer mechanics from unverified expansion candidates.
 
 ## Next Session
