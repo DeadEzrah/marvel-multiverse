@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.25.0] - 2026-12-02
+
+### Fixed
+- Power outcomes no longer claim a condition or Active Effect was applied when its creation cannot be confirmed with an effect ID. The failure is reported and can be retried after checking the recipient.
+
 ## [3.24.0] - 2026-12-02
 
 ### Fixed

@@ -81,6 +81,48 @@ function createMessage({ targets, damageContext = { targets: [] }, damageApplica
   };
 }
 
+test("unconfirmed condition and active effect creation is reported and can be retried", async () => {
+  const previousGame = globalThis.game;
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  try {
+    for (const [type, response] of [["status", []], ["active-effect", [{}]]]) {
+      let creationResult = response;
+      const target = {
+        uuid: "Actor.target", documentName: "Actor", effects: [],
+        async createEmbeddedDocuments() { return creationResult; }
+      };
+      const source = { uuid: "Actor.source", documentName: "Actor" };
+      const outcome = type === "status"
+        ? { id: "outcome", type, statusId: "prone" }
+        : { id: "outcome", type, effect: { name: "Test", changes: [], statuses: [] }, duration: { type: "concentration" } };
+      const item = { system: { events: [{ id: "event", trigger: "action-declared", recipient: "target", outcomes: [outcome] }] } };
+      const message = {
+        flags: { "marvel-multiverse": { rollContext: { actorUuid: "Actor.source", targetUuids: [target.uuid] } } },
+        getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+        async update(payload) { this.flags = structuredClone(payload.flags); }
+      };
+      globalThis.game = { user: { id: "gm", isGM: true }, settings: { get: () => false } };
+      globalThis.fromUuidSync = (uuid) => uuid === target.uuid ? target : uuid === source.uuid ? source : null;
+      let concentrationCalls = 0;
+      const options = { item, triggers: ["action-declared"], startConcentration: async () => { concentrationCalls += 1; } };
+      const failed = await applyPowerOutcomes(message, options);
+      assert.equal(failed.success, false, type);
+      assert.equal(failed.applied.length, 0, type);
+      assert.equal(failed.issues.some((issue) => issue.code === "EVENT_OUTCOME_APPLY_FAILED" && issue.reason === "effect-creation-unconfirmed"), true, type);
+      assert.equal(message.flags["marvel-multiverse"].resolution, undefined, type);
+      assert.equal(concentrationCalls, 0, type);
+      creationResult = [{ id: "effect-created" }];
+      const retried = await applyPowerOutcomes(message, options);
+      assert.equal(retried.applied.length, 1, type);
+      assert.deepEqual(retried.applied[0].createdEffectIds, ["effect-created"], type);
+      assert.equal(concentrationCalls, type === "active-effect" ? 1 : 0, type);
+    }
+  } finally {
+    globalThis.game = previousGame;
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
+});
+
 test("source outcomes appear once regardless of target count", () => {
   const item = {
     system: {

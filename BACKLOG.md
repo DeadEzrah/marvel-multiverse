@@ -23,6 +23,7 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Basic: Inspiration's temporary Edge now feeds the actual action-roll workflow for all six abilities, without stacking an additional Edge; tested with existing Edge and disabled effects.
 - [ ] Live-check Inspiration after updating the installed system and refreshing embedded power copies.
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
+- [x] Condition and Active Effect outcomes report unconfirmed creation instead of recording a successful transaction; retries are tested.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
 - [x] Tactics: Operations Center's Edge expires at the source's next turn or when concentration ends; movement-action breaks remain a Narrator decision.
 - [ ] Live-check Operations Center's timed and early concentration cleanup after updating the system and refreshing embedded power copies.

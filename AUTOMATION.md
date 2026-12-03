@@ -280,6 +280,8 @@ Power-event status and Active Effect outcomes use structured `duration` objects.
 
 Turn and round durations require an active combat when the outcome is applied; otherwise the Narrator must remove them manually. Timed expiry does not itself end concentration. Sleep is an integration hook because the system does not currently own a rest workflow.
 Chat flag serialization preserves repeated references as separate values; circular references are replaced with `null`.
+If effect creation cannot be confirmed, the outcome reports a failure without recording
+a successful transaction. Check the recipient for an unexpected effect before retrying.
 
 ## One-Use Roll Modifiers
 
