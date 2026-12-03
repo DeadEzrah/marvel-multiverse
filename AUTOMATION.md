@@ -286,8 +286,8 @@ Undo keeps a created-effect transaction pending if its recipient or deletion API
 unavailable; resolve the recipient and retry rather than assuming cleanup succeeded.
 Concentration cleanup warns and preserves its prior state when linked transactions or
 their chat message cannot be recovered. Resolve the cause and end concentration again
-before replacing it. If a new power outcome was already applied, inspect and undo it
-before retrying concentration.
+before replacing it. If starting concentration fails, newly applied linked power
+outcomes are rolled back; inspect and manually undo any outcomes reported as incomplete.
 
 ## One-Use Roll Modifiers
 

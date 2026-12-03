@@ -123,18 +123,25 @@ test("unconfirmed condition and active effect creation is reported and can be re
   }
 });
 
-test("power outcome application reports concentration start failure", async () => {
+test("power outcome application rolls back only new outcomes when concentration fails", async () => {
   const previousFromUuidSync = globalThis.fromUuidSync;
+  const effects = new Map([["old", { id: "old" }]]);
   const actor = {
-    uuid: "Actor.source", documentName: "Actor",
-    async createEmbeddedDocuments() { return [{ id: "created" }]; }
+    uuid: "Actor.source", documentName: "Actor", effects,
+    async createEmbeddedDocuments() { const effect = { id: "created" }; effects.set(effect.id, effect); return [effect]; },
+    async deleteEmbeddedDocuments(_type, ids) { for (const id of ids) effects.delete(id); }
   };
   const item = { system: { events: [{
     id: "event", trigger: "action-declared", recipient: "source",
     outcomes: [{ id: "effect", type: "active-effect", effect: { name: "Test", changes: [], statuses: [] }, duration: { type: "concentration" } }]
   }] } };
   const message = {
-    flags: { "marvel-multiverse": { rollContext: { actorUuid: actor.uuid } } },
+    flags: { "marvel-multiverse": {
+      rollContext: { actorUuid: actor.uuid },
+      resolution: { eventTransactions: [{
+        id: "old-transaction", targetActorUuid: actor.uuid, createdEffectIds: ["old"], duration: { type: "concentration" }, undone: false
+      }] }
+    } },
     getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
     async update(payload) { this.flags = structuredClone(payload.flags); }
   };
@@ -144,10 +151,22 @@ test("power outcome application reports concentration start failure", async () =
       item, triggers: ["action-declared"],
       startConcentration: async () => ({ success: false, issues: [{ code: "OLD_CLEANUP_FAILED", message: "Previous effect remains." }] })
     });
-    assert.equal(result.applied.length, 1);
+    assert.equal(result.success, false);
+    assert.equal(result.applied.length, 0);
     assert.equal(result.issues.some((issue) => issue.code === "EVENT_CONCENTRATION_START_FAILED"), true);
     assert.equal(result.issues.some((issue) => issue.code === "OLD_CLEANUP_FAILED"), true);
-    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+    const transactions = message.flags["marvel-multiverse"].resolution.eventTransactions;
+    assert.equal(transactions[0].undone, false);
+    assert.equal(transactions[1].undone, true);
+    assert.deepEqual([...effects.keys()], ["old"]);
+    actor.deleteEmbeddedDocuments = undefined;
+    const rollbackFailed = await applyPowerOutcomes(message, {
+      item, triggers: ["action-declared"],
+      startConcentration: async () => ({ success: false, issues: [] })
+    });
+    assert.equal(rollbackFailed.success, false);
+    assert.equal(rollbackFailed.issues.some((issue) => issue.code === "EVENT_CONCENTRATION_ROLLBACK_FAILED"), true);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions.at(-1).undone, false);
   } finally {
     globalThis.fromUuidSync = previousFromUuidSync;
   }

@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.28.0] - 2026-12-02
+
+### Fixed
+- When concentration fails to start for power outcomes, roll back the newly applied concentration outcomes without touching older transactions. Incomplete rollback is reported for manual recovery.
+
 ## [3.27.0] - 2026-12-02
 
 ### Fixed
