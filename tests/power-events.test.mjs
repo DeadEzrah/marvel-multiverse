@@ -659,6 +659,39 @@ test("undo without a transaction id reverses every applied target outcome", asyn
   }
 });
 
+test("undo keeps created effects pending when the recipient or deletion API is unavailable", async () => {
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  const effects = [{ id: "effect-a" }];
+  const actor = { documentName: "Actor", effects };
+  let recipient = null;
+  const message = {
+    flags: { "marvel-multiverse": { resolution: { eventTransactions: [{
+      id: "pending-effect", targetActorUuid: "Actor.target", createdEffectIds: ["effect-a"], undone: false
+    }] } } },
+    getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+    async update(payload) { this.flags = structuredClone(payload.flags); }
+  };
+  globalThis.fromUuidSync = () => recipient;
+  try {
+    for (const available of [null, actor]) {
+      recipient = available;
+      const result = await undoPowerOutcomes(message);
+      assert.equal(result.success, false);
+      assert.equal(result.issues[0].code, "EVENT_UNDO_RECIPIENT_UNAVAILABLE");
+      assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+    }
+    actor.deleteEmbeddedDocuments = async (_type, ids) => {
+      for (const id of ids) effects.splice(effects.findIndex((effect) => effect.id === id), 1);
+    };
+    const retried = await undoPowerOutcomes(message);
+    assert.equal(retried.success, true);
+    assert.equal(effects.length, 0);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
+  } finally {
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
+});
+
 test("concurrent duration sweeps delete an expired effect only once", async () => {
   const transaction = {
     id: "timed-status",

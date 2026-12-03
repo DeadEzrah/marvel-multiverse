@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.26.0] - 2026-12-02
+
+### Fixed
+- Undo and expiration no longer mark created effects as removed when the recipient or effect-deletion API is unavailable; the transaction remains available for retry.
+
 ## [3.25.0] - 2026-12-02
 
 ### Fixed

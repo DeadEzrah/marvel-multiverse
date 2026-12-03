@@ -282,6 +282,8 @@ Turn and round durations require an active combat when the outcome is applied; o
 Chat flag serialization preserves repeated references as separate values; circular references are replaced with `null`.
 If effect creation cannot be confirmed, the outcome reports a failure without recording
 a successful transaction. Check the recipient for an unexpected effect before retrying.
+Undo keeps a created-effect transaction pending if its recipient or deletion API is
+unavailable; resolve the recipient and retry rather than assuming cleanup succeeded.
 
 ## One-Use Roll Modifiers
 
