@@ -285,7 +285,8 @@ Chat flag serialization preserves repeated references as separate values; circul
 If effect creation cannot be confirmed, the outcome reports a failure without recording
 a successful transaction. Check the recipient for an unexpected effect before retrying.
 Undo keeps a created-effect transaction pending if its recipient or deletion API is
-unavailable; resolve the recipient and retry rather than assuming cleanup succeeded.
+unavailable, deletion fails, or observable effects remain after deletion; resolve the
+problem and retry rather than assuming cleanup succeeded.
 Concentration cleanup warns and preserves its prior state when linked transactions or
 their chat message cannot be recovered. Resolve the cause and end concentration again
 before replacing it. If starting concentration fails, newly applied linked power

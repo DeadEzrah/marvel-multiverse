@@ -260,7 +260,7 @@ test("maintained zone replacement and end remove Regions and undo concentration 
     uuid: "Actor.target",
     documentName: "Actor",
     effects: new Set(["illusion-effect"]),
-    async deleteEmbeddedDocuments(_type, ids) { deletedEffects.push(...ids); },
+    async deleteEmbeddedDocuments(_type, ids) { deletedEffects.push(...ids); for (const id of ids) this.effects.delete(id); },
   };
   const transactions = [{
     id: "tx-one",

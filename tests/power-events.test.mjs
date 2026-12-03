@@ -13,6 +13,7 @@ const {
   previewPowerOutcomes,
   sweepActorTurnDefensiveEffects,
   sweepExpiredPowerEffects,
+  undoPowerOutcomeTransactions,
   undoPowerOutcomes,
   validatePowerEvents
 } = await import("../lib/services/power-events.mjs");
@@ -729,12 +730,50 @@ test("undo keeps created effects pending when the recipient or deletion API is u
       assert.equal(result.issues[0].code, "EVENT_UNDO_RECIPIENT_UNAVAILABLE");
       assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
     }
+    actor.deleteEmbeddedDocuments = async () => {};
+    let failed = await undoPowerOutcomes(message);
+    assert.equal(failed.issues[0].code, "EVENT_UNDO_EFFECT_CLEANUP_FAILED");
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+    actor.deleteEmbeddedDocuments = async () => { throw new Error("Permission denied"); };
+    failed = await undoPowerOutcomes(message);
+    assert.equal(failed.issues[0].code, "EVENT_UNDO_EFFECT_CLEANUP_FAILED");
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
     actor.deleteEmbeddedDocuments = async (_type, ids) => {
       for (const id of ids) effects.splice(effects.findIndex((effect) => effect.id === id), 1);
     };
     const retried = await undoPowerOutcomes(message);
     assert.equal(retried.success, true);
     assert.equal(effects.length, 0);
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
+  } finally {
+    globalThis.fromUuidSync = previousFromUuidSync;
+  }
+});
+
+test("lifecycle cleanup retries partially deleted effect transactions", async () => {
+  const previousFromUuidSync = globalThis.fromUuidSync;
+  const effects = new Map([["first", { id: "first" }], ["second", { id: "second" }]]);
+  const actor = {
+    documentName: "Actor", effects,
+    async deleteEmbeddedDocuments(_type, ids) { effects.delete(ids[0]); }
+  };
+  const message = {
+    flags: { "marvel-multiverse": { resolution: { eventTransactions: [{
+      id: "linked", targetActorUuid: "Actor.target", createdEffectIds: ["first", "second"],
+      duration: { type: "concentration" }, undone: false
+    }] } } },
+    getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+    async update(payload) { this.flags = structuredClone(payload.flags); }
+  };
+  globalThis.fromUuidSync = () => actor;
+  try {
+    const failed = await undoPowerOutcomeTransactions(message, { durationType: "concentration" });
+    assert.equal(failed.issues[0].code, "EVENT_UNDO_EFFECT_CLEANUP_FAILED");
+    assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, false);
+    assert.deepEqual([...effects.keys()], ["second"]);
+    const retried = await undoPowerOutcomeTransactions(message, { durationType: "concentration" });
+    assert.equal(retried.success, true);
+    assert.equal(effects.size, 0);
     assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions[0].undone, true);
   } finally {
     globalThis.fromUuidSync = previousFromUuidSync;

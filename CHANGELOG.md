@@ -4,6 +4,12 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.34.0] - 2026-12-02
+
+### Fixed
+- Power outcome undo and lifecycle cleanup retain pending transactions and report effect-deletion failures, including partial or no-op deletions, so they can be retried.
+- Removed an unused bootstrap variable without changing the initialization context, leaving lint clean.
+
 ## [3.33.0] - 2026-12-02
 
 ### Fixed
