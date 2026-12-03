@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.22.0] - 2026-12-02
+
+### Fixed
+- Chat flag serialization preserves repeated shared values instead of replacing later occurrences with null, while still breaking circular references.
+
 ## [3.21.0] - 2026-12-02
 
 ### Fixed

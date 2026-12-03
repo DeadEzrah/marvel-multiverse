@@ -275,6 +275,7 @@ Power-event status and Active Effect outcomes use structured `duration` objects.
 - `{ "type": "manual" }`: intentionally requires Narrator cleanup.
 
 Turn and round durations require an active combat when the outcome is applied; otherwise the Narrator must remove them manually. Timed expiry does not itself end concentration. Sleep is an integration hook because the system does not currently own a rest workflow.
+Chat flag serialization preserves repeated references as separate values; circular references are replaced with `null`.
 
 ## One-Use Roll Modifiers
 

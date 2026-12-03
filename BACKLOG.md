@@ -25,6 +25,7 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [x] Tactics: Operations Center's Edge expires at the source's next turn or when concentration ends; movement-action breaks remain a Narrator decision.
 - [ ] Live-check Operations Center's timed and early concentration cleanup after updating the system and refreshing embedded power copies.
 - [x] Power-event undo restores newly removed condition effects from saved snapshots, preserving IDs and rejecting conflicting reapplications. Older transactions lacking snapshots warn and require manual restoration.
+- [x] Chat flag serialization preserves repeated shared values and handles object and array cycles.
 - [ ] Live-test condition removal and undo with a GM and a player on separate clients, including unlinked-token actors.
 - [ ] Verify remaining power families individually; do not infer mechanics from unverified expansion candidates.
 
