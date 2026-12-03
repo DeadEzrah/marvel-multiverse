@@ -4,6 +4,11 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.38.0] - 2026-12-02
+
+### Fixed
+- Concentration-marker deletion cleanup now runs only on the client that deleted the marker, preventing other connected clients from attempting duplicate cleanup without permission.
+
 ## [3.37.0] - 2026-12-02
 
 ### Fixed

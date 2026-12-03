@@ -302,6 +302,8 @@ outcomes are rolled back; inspect and manually undo any outcomes reported as inc
 Concentration marker creation must be confirmed before concentration is recorded as
 active; inspect the character and any statuses identified in a cleanup warning before retrying.
 If the marker cannot be removed, concentration remains active for cleanup retry.
+When a marker is deleted, only the initiating client handles its concentration
+cleanup; if cleanup fails, resolve permissions and retry ending concentration.
 When the actor's effects are observable, cleanup also checks that a deleted marker or
 owned status is actually gone. Region lookup or deletion failures likewise preserve
 concentration for retry; inspect the Region and resolve access before ending it again.

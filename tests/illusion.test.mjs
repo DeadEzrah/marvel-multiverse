@@ -9,6 +9,7 @@ const {
   endConcentration,
   evaluateConcentrationAreaBoundary,
   handleConcentrationAreaBoundaryChange,
+  handleConcentrationMarkerDeleted,
   startConcentration,
 } = await import("../lib/concentration.mjs");
 
@@ -501,6 +502,31 @@ test("concentration marker cleanup failure preserves state for retry", async () 
     actor.flags["marvel-multiverse"].concentration = { active: true, effectId: "already-removed" };
     actor.deleteEmbeddedDocuments = undefined;
     assert.equal((await endConcentration(actor)).success, true);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
+
+test("only the user who deleted a concentration marker handles its cleanup", async () => {
+  const previous = { game: globalThis.game, Hooks: globalThis.Hooks };
+  const actor = {
+    uuid: "Actor.source",
+    flags: { "marvel-multiverse": { concentration: { active: true, effectId: "marker" } } },
+  };
+  const effect = { id: "marker", parent: actor, flags: { "marvel-multiverse": { concentrationMarker: true } } };
+  globalThis.Hooks = { callAll() {} };
+  try {
+    globalThis.game = { user: { id: "player", isGM: false }, users: { activeGM: { id: "gm" } } };
+    assert.equal((await handleConcentrationMarkerDeleted(effect, "gm")).handled, false);
+    assert.equal((await handleConcentrationMarkerDeleted(effect)).handled, false);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, true);
+    globalThis.game.user = { id: "gm", isGM: true };
+    assert.equal((await handleConcentrationMarkerDeleted(effect, "gm")).handled, true);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
+    actor.flags["marvel-multiverse"].concentration = { active: true, effectId: "marker" };
+    globalThis.game = { user: { id: "player", isGM: false }, users: { activeGM: null } };
+    assert.equal((await handleConcentrationMarkerDeleted(effect, "player")).handled, true);
+    assert.equal(actor.flags["marvel-multiverse"].concentration.active, null);
   } finally {
     Object.assign(globalThis, previous);
   }
