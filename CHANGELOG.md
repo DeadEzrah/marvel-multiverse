@@ -4,6 +4,12 @@ All notable changes to the Marvel Multiverse Foundry system should be documented
 
 ## [Unreleased]
 
+## [3.21.0] - 2026-12-02
+
+### Fixed
+- Operations Center's Edge now expires at the source's next turn or when concentration ends, whichever comes first. Movement-action concentration breaks still require Narrator action. Refresh existing embedded power copies from the compendium.
+- Preserve duration metadata for every target in a multi-target outcome and clean up all linked concentration outcomes when one is manually undone.
+
 ## [3.20.0] - 2026-12-02
 
 ### Fixed

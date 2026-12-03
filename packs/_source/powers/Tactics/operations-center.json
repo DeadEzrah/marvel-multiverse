@@ -59,7 +59,8 @@
               }
             },
             "duration": {
-              "type": "concentration"
+              "type": "start-of-source-turn",
+              "requiresConcentration": true
             }
           }
         ]

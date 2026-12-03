@@ -22,7 +22,8 @@ This document is the working list of known remaining tasks as of September 5, 20
 - [ ] Live-check Inspiration after updating the installed system and refreshing embedded power copies.
 - [x] Tactics: verify Keep Moving's condition-removal failure handling; failed outcomes no longer create success-shaped transactions and partial failures are reported.
 - [ ] Tactics: review remaining manual boundaries, including Combat Support, Focus Fire, and Rally on Me, against verified rules before expanding automation.
-- [ ] Tactics: resolve the Operations Center duration discrepancy between its concentration metadata and its one-turn effect before changing expiration behavior.
+- [x] Tactics: Operations Center's Edge expires at the source's next turn or when concentration ends; movement-action breaks remain a Narrator decision.
+- [ ] Live-check Operations Center's timed and early concentration cleanup after updating the system and refreshing embedded power copies.
 - [x] Power-event undo restores newly removed condition effects from saved snapshots, preserving IDs and rejecting conflicting reapplications. Older transactions lacking snapshots warn and require manual restoration.
 - [ ] Live-test condition removal and undo with a GM and a player on separate clients, including unlinked-token actors.
 - [ ] Verify remaining power families individually; do not infer mechanics from unverified expansion candidates.
@@ -280,7 +281,7 @@ The 13 weapon records are structured locally but still require complete live gat
   - [x] Add exact source-ability target caps: Vigilance for Battle Plan and Rally on Me, Ego defense for Advance, Vigilance defense for Operations Center, and Rank for Scatter.
   - [x] Battle Plan grants selected allies non-stacking Edge until the source's next turn. Change of Plans grants a selected ally one universal Edge that is consumed by the triggering check.
   - [x] Keep Moving removes `demoralized` and `stunned`; On Your Feet removes `prone`; Hit the Dirt and Scatter apply `prone` only to the selected willing allies.
-  - [x] Focus Fire creates a concentration-owned source marker. Operations Center grants concentration-owned non-stacking Edge to selected allies.
+  - [x] Focus Fire creates a concentration-owned source marker. Operations Center grants timed, concentration-owned non-stacking Edge to selected allies.
   - [x] Preserve earshot, once-per-battle use, optional movement, attack invalidation, Combat Support's forced Marvel die, Operations Center's movement-action break, and Rally on Me's post-movement Focus recovery as explicit structured boundaries where the system cannot safely adjudicate them.
   - [x] Eight semantic profiles resolve to live-verified Free JB2A blessing, wind, healing, eyes, and divination entries.
   - Focused gates pass 31/31 and the full repository passes 127/127. The installed matrix verified over-cap rejection before Focus spend, exact spend/refund, Edge and condition outcomes, concentration creation/cleanup, and every profile. All eleven compendium powers and 27 embedded copies were refreshed; temporary data was removed.

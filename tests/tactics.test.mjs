@@ -7,7 +7,8 @@ const {
   grantFutureRollModifier,
   resolveFutureRollModifiers,
 } = await import("../lib/services/future-roll-modifiers.mjs");
-const { applyPowerOutcomes, undoPowerOutcomes, validatePowerEvents } = await import("../lib/services/power-events.mjs");
+const { applyPowerOutcomes, sweepExpiredPowerEffects, undoPowerOutcomes, validatePowerEvents } = await import("../lib/services/power-events.mjs");
+const { startConcentration, endConcentration } = await import("../lib/concentration.mjs");
 
 async function loadPower(fileName) {
   const url = new URL(`../packs/_source/powers/Tactics/${fileName}`, import.meta.url);
@@ -68,8 +69,77 @@ test("Battle Plan and Operations Center grant universal non-stacking Edge", () =
   );
   assert.deepEqual(
     powers["operations-center.json"].system.events[0].outcomes[0].duration,
-    { type: "concentration" },
+    { type: "start-of-source-turn", requiresConcentration: true },
   );
+  const invalid = structuredClone(powers["operations-center.json"].system.events);
+  invalid[0].outcomes[0].duration.requiresConcentration = "true";
+  assert.equal(validatePowerEvents(invalid).valid, false);
+});
+
+test("Operations Center Edge expires on the source turn or when concentration ends", async () => {
+  const previous = { game: globalThis.game, fromUuidSync: globalThis.fromUuidSync, Hooks: globalThis.Hooks };
+  try {
+    for (const ending of ["turn", "concentration", "undo"]) {
+      let nextId = 0;
+      const makeActor = (uuid) => ({
+        uuid, documentName: "Actor", name: uuid, flags: {}, effects: new Map(),
+        async createEmbeddedDocuments(_type, documents) {
+          return documents.map((data) => {
+            const effect = { ...structuredClone(data), id: `effect-${++nextId}` };
+            this.effects.set(effect.id, effect);
+            return effect;
+          });
+        },
+        async deleteEmbeddedDocuments(_type, ids) {
+          for (const id of ids) this.effects.delete(id);
+        },
+      });
+      const source = makeActor("Actor.source");
+      const allies = [makeActor("Actor.one"), makeActor("Actor.two")];
+      const item = { ...powers["operations-center.json"], uuid: "Item.operations" };
+      const combat = {
+        id: "combat", active: true, round: 1, turn: 0,
+        combatants: [{ id: "source-turn", actor: source }, ...allies.map((actor) => ({ id: actor.uuid, actor }))],
+      };
+      const message = {
+        uuid: "ChatMessage.operations",
+        flags: { "marvel-multiverse": { rollContext: { actorUuid: source.uuid, itemUuid: item.uuid, targetUuids: allies.map((actor) => actor.uuid) } } },
+        getFlag(scope, key) { return key ? this.flags[scope][key] : this.flags[scope]; },
+        async update(payload) { this.flags = structuredClone(payload.flags); },
+      };
+      const documents = new Map([source, ...allies, item, message].map((document) => [document.uuid, document]));
+      globalThis.fromUuidSync = (uuid) => documents.get(uuid) ?? null;
+      globalThis.Hooks = { callAll() {} };
+      globalThis.game = {
+        user: { id: "gm", isGM: true }, users: { activeGM: { id: "gm" } },
+        settings: { get: () => false }, combat, messages: [message], actors: [source, ...allies],
+        marvelMultiverse: { startConcentration, endConcentration },
+      };
+      const result = await applyPowerOutcomes(message, {
+        item, triggers: ["action-declared"], eventIds: ["operations-center-edge"],
+      });
+      assert.equal(result.success, true, ending);
+      assert.equal(result.applied.length, 2, ending);
+      assert.equal(source.flags["marvel-multiverse"].concentration.active, true, ending);
+      assert.equal(source.flags["marvel-multiverse"].concentration.statusTransactionIds.length, 2, ending);
+      assert.deepEqual(allies.map((actor) => actor.effects.size), [1, 1], ending);
+      if (ending === "turn") {
+        assert.equal((await sweepExpiredPowerEffects(combat, { boundary: "start", combatantId: "Actor.one" })).sweptCount, 0);
+        assert.equal((await sweepExpiredPowerEffects({ ...combat, round: 2 }, { boundary: "start", combatantId: "source-turn" })).sweptCount, 2, JSON.stringify(message.flags["marvel-multiverse"].resolution.eventTransactions));
+      } else if (ending === "concentration") {
+        await endConcentration(source, { reason: "movement" });
+      } else {
+        assert.equal((await undoPowerOutcomes(message, { transactionId: result.applied[0].id })).success, true);
+      }
+      assert.deepEqual(allies.map((actor) => actor.effects.size), [0, 0], ending);
+      assert.equal(message.flags["marvel-multiverse"].resolution.eventTransactions.every((entry) => entry.undone), true, ending);
+      if (ending !== "turn") assert.equal(source.flags["marvel-multiverse"].concentration.active, null, ending);
+    }
+  } finally {
+    globalThis.game = previous.game;
+    globalThis.fromUuidSync = previous.fromUuidSync;
+    globalThis.Hooks = previous.Hooks;
+  }
 });
 
 test("Change of Plans grants a source-independent one-use Edge", async () => {
